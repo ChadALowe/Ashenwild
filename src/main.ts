@@ -54,6 +54,8 @@ window.addEventListener('keydown',e=>{
 class Valley extends Phaser.Scene {
   preload(){
     this.load.json('echo','./maps/echo.json')
+    this.load.json('sunfall','./maps/sunfall.json')
+    for(const key of ['dunes','relics'])this.load.image(key,'./art/'+key+'.png')
     this.load.json('region','./maps/cindercrest.json')
     this.load.image('ash','./art/ash.png')
     this.load.image('cave','./art/cave.png')
@@ -91,6 +93,7 @@ class Valley extends Phaser.Scene {
     const battle=battles(this.cache.json.get("species"),chime,()=>{room.leave();cave.leave();reset()})
     const echo=cavern(this,this.cache.json.get("echo"),battle.flags)
     const cinder=cindercrest(this,this.cache.json.get("region"),battle.flags)
+    const desert=cindercrest(this,this.cache.json.get('sunfall'),battle.flags,true)
     let cave=echo
     guide=fieldGuide(this.cache.json.get("species"),chime,battle)
     const room=interior(this,battle.flags)
@@ -104,6 +107,7 @@ class Valley extends Phaser.Scene {
       const label:Record<string,string>={beacon:'Lighthouse keeper',sign:'Route 2'}
       if(label[kind])targets.push({x,y:coast.start+row,label:label[kind],kind})
     }
+    for(const y of [13,14])targets.push({x:1,y:y+offset,label:'West pass · Sunfall',kind:'west'})
     for(const y of [13,14])targets.push({x:43,y:y+offset,label:"East pass · Cindercrest",kind:"east"})
     for(const [kind,x,y] of north.objects){
       if(kind==="sign")targets.push({x,y,label:"Trail sign",lines:["North to Echo Cave. South to Bramblevale.","Listen for movement in the tall grass."]})
@@ -158,6 +162,18 @@ class Valley extends Phaser.Scene {
           const kind=a.kind
           speaker=a.label
           if(kind==='enter'||kind==='east'){cave=kind==='east'?cinder:echo;cave.enter();face=4}
+          if(kind==='west'){cave=desert;cave.enter();face=4}
+          if(kind==='gate'){cave.leave();face=8;outside.setFlipX(false)}
+          if(kind==='dawn'||kind==='dusk'){
+            battle.reward(kind)
+            lines=[battle.flags.has('dawn')&&battle.flags.has('dusk')?'Both pillars glow. Return to the temple.':
+              kind==='dawn'?'Dawn stirs. Wake the eastern pillar.':'Dusk stirs. Wake the western pillar.']
+          }
+          if(kind==='temple'){
+            lines=[!battle.flags.has('dawn')||!battle.flags.has('dusk')?
+              'Wake the two pillars beside the temple to break the storm.':
+              battle.reward('sunfall')?'The storm fades. You find 150 gold and 5 prisms.':'The temple is quiet. The dunes are still.']
+          }
           if(kind==='pass'){cave.leave();face=8;outside.setFlipX(true)}
           if(kind==='sign')lines=['Saltwick lies south. Search the grass for three tide creatures.']
           if(kind==='tide'){
@@ -254,9 +270,10 @@ class Valley extends Phaser.Scene {
       const message=cast?(cast>0?'Waiting for a bite…  B Cancel':'A  Bite! Reel in!'):lines.length?speaker+"  ·  A ▶\n"+lines[0]:hint?"A  "+hint.label:""
       speech.hidden=!playing||paused()||inspecting||!message
       const tx=Math.floor(hero.x/tile),ty=Math.floor(hero.y/tile)
+      el('game').classList.toggle('dust',playing&&desert.active&&!battle.flags.has('sunfall')&&!paused())
       el('game').classList.toggle('rain',playing&&!paused()&&!room.active&&!cave.active&&ty<offset)
       zone.hidden=!playing||paused()||room.active||inspecting||!!message||(!cave.active&&ty>=offset&&ty<coast.start)
-      const title=!cave.active&&ty>=coast.start?(ty>=coast.start+south.townRow?'Saltwick · Lantern Bay':'Route 2 · Tideway'):cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')?'Caldera · Return to Vale': 'Caldera · Upper mine'):cave.active?(battle.flags.has('boss')?battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage':battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):inGrass(tx,ty)?"Route 1 · Tall grass":north.name
+      const title=desert.active?(battle.flags.has('sunfall')?'Sunfall · Quiet dunes':'Sunfall · Sandstorm'):!cave.active&&ty>=coast.start?(ty>=coast.start+south.townRow?'Saltwick · Lantern Bay':'Route 2 · Tideway'):cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')?'Caldera · Return to Vale': 'Caldera · Upper mine'):cave.active?(battle.flags.has('boss')?battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage':battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):inGrass(tx,ty)?"Route 1 · Tall grass":north.name
       if(zone.textContent!==title)zone.textContent=title
       if(speech.textContent!==message)speech.textContent=message
       if(!playing){lines=[];if(inspecting)inspect(false);return}
@@ -279,7 +296,7 @@ class Valley extends Phaser.Scene {
             if(clear(hero.x,hero.y+dy*distance))hero.y+=dy*distance
             const nx=Math.floor(hero.x/tile),ny=Math.floor(hero.y/tile)
             if(!room.active&&(nx!==tx||ny!==ty)){
-              if(cave.active?cave.gravel(nx,ny):inGrass(nx,ny)||coast.wild(nx,ny))battle.step(cave.active,cinder.active,!cave.active&&ny>=coast.start)
+              if(cave.active?cave.gravel(nx,ny):inGrass(nx,ny)||coast.wild(nx,ny))battle.step(cave.active,cinder.active,!cave.active&&ny>=coast.start,false,desert.active)
             }
           }else step=0
           hero.setFrame(face+(step?Math.floor(step/24)%4:1))

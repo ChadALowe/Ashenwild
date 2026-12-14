@@ -37,3 +37,9 @@ Beat Nerida to earn the Wave Badge in your field guide and receive Orcrown in yo
 Kit and Ren each bring two monsters. Nerida brings three. Defeat the entire team in one battle to save that trainer victory. The active monster at the end earns the team's combined XP. The enemy panel tracks the current opponent and team size.
 
 Open Select → Badges (or press Up in the guide) for the Wave Badge and trainer progress. Look for Atollin in Route 2 grass and fish for Lumelle and Pyrofin at Saltwick.
+
+### Sunfall
+
+Follow Bramblevale's west road and press A at the west pass. The paved road leads north to Sunfall Temple. Activate the Dawn and Dusk pillars on either side, then return to the temple to clear the storm and claim 150 gold and five prisms. The storm is a visual effect. The temple puzzle takes place outside.
+
+Search the orange dunes for level 12–15 Dunear, Scarabesq and Vespike. Use the southern gate to return to Bramblevale. Run `node desert.test.mjs` to check the route, reward, save and capture.

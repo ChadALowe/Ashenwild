@@ -70,3 +70,9 @@ Edit public/maps/saltwick.json. The map joins the southern edge of Bramblevale a
 The beacon, lodge and fish props use five-cell sprites anchored at the bottom center. Place a walkable tile immediately below each entrance. The zones array defines grass rectangles by left, top, width and height. Run node coast.test.mjs with the built game served on port 5173 to check paths, the lighthouse survey and a capture.
 
 Tide Arena occupies a five-cell-wide plot centered at (17, 21) in Saltwick. Keep the entrance at (17, 22) clear. The arena room uses the existing interior grid and generated banners from public/art/arena.png. The trainer sequence is defined in src/arena.ts.
+
+## Sunfall
+
+Edit public/maps/sunfall.json. Each terrain character occupies one grid cell. Use `.` for sand, `~` for wild dunes, `=` for paving and `#` for impassable gravel. Each material repeats in mirrored three-cell sections using public/art/dunes.png. The spawn pair and object anchors are zero-based [x, y]. Keep the temple entrance and both pillar approaches clear. The gate interaction is one cell north of its anchor.
+
+The temple, two pillars and cacti share public/art/relics.png with the three species. Run node pack.mjs when changing monster artwork.

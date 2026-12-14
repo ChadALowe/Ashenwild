@@ -63,7 +63,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/20+'%'
+   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/21+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
@@ -264,7 +264,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/20+'%'
+     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/21+'%'
      b.prepend(pose)
    })
  }
@@ -349,6 +349,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  function reward(flag:string){
    if(flags.has(flag))return false
    flags.add(flag)
+   if(flag==='sunfall'){wallet.coins+=150;wallet.prisms+=5}
    if(flag==='license')wallet.coins+=120
    if(flag==='forge'||flag==='chest')wallet.prisms+=3
    if(flag==='cache')wallet.potions+=2
@@ -360,6 +361,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  function challenge(kind:string){
    status.clear()
    lineup=[];round=0
+   panel.classList.remove('desert')
    duel=kind
    const contender=contenders.find(c=>c.key===kind)
    if(contender){
@@ -381,7 +383,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    panel.hidden=false
    render();main(kind==='vale'?'Vale sends out Noctveil!':kind==='sentinel'?'Geodread wakes!':kind==='trainer'?'Mara sends out Rivolt!':'Guardian Ferrivore charges!')
  }
- function step(cave=false,hot=false,coast=false,fishing=false){
+ function step(cave=false,hot=false,coast=false,fishing=false,desert=false){
    if(!fishing&&cooldown>0){cooldown--;return}
    if(!fishing&&Math.random()>.27)return
    lineup=[];round=0
@@ -390,8 +392,9 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    panel.classList.toggle('volcano',hot)
    status.clear()
    panel.classList.toggle('shore',coast)
-   const pool=fishing?habitats.fishing:coast?habitats.coast:hot?habitats.caldera:cave?habitats.depths:habitats.grove
-   wild=create(pool[Math.floor(Math.random()*pool.length)],(fishing?8:coast?6:hot?7:2)+Math.floor(Math.random()*4))
+   panel.classList.toggle('desert',desert)
+   const pool=desert?habitats.desert:fishing?habitats.fishing:coast?habitats.coast:hot?habitats.caldera:cave?habitats.depths:habitats.grove
+   wild=create(pool[Math.floor(Math.random()*pool.length)],(desert?12:fishing?8:coast?6:hot?7:2)+Math.floor(Math.random()*4))
    panel.classList.remove('team')
    panel.hidden=false
    render();main('Wild '+name(wild)+' appeared!')

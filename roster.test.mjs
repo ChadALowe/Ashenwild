@@ -12,7 +12,7 @@ for(const id of reachable){
    for(const move of moves)assert.ok(element[move],move)
  }
 }
-assert.equal(reachable.size,62)
+assert.equal(reachable.size,65)
 assert.equal(multiplier('Ember',db[0]),1.5)
 assert.equal(multiplier('Ember',db[6]),.75)
-console.log('62 reachable species and learnsets passed')
+console.log('65 reachable species and learnsets passed')

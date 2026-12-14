@@ -1552,5 +1552,77 @@
       "speed": 78
     },
     "evolution": null
+  },
+  {
+    "id": 63,
+    "name": "Dunear",
+    "types": [
+      "Earth",
+      "Beast"
+    ],
+    "frame": 62,
+    "starter": false,
+    "ability": "Sandstep",
+    "moves": [
+      "Mudslide",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 56,
+      "attack": 62,
+      "defence": 42,
+      "specialAttack": 57,
+      "specialDefence": 52,
+      "speed": 86
+    },
+    "evolution": null
+  },
+  {
+    "id": 64,
+    "name": "Scarabesq",
+    "types": [
+      "Earth",
+      "Insect"
+    ],
+    "frame": 63,
+    "starter": false,
+    "ability": "Sun Mirror",
+    "moves": [
+      "Mudslide",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 62,
+      "attack": 58,
+      "defence": 89,
+      "specialAttack": 62,
+      "specialDefence": 74,
+      "speed": 40
+    },
+    "evolution": null
+  },
+  {
+    "id": 65,
+    "name": "Vespike",
+    "types": [
+      "Earth",
+      "Toxic"
+    ],
+    "frame": 64,
+    "starter": false,
+    "ability": "Sting",
+    "moves": [
+      "Mudslide",
+      "Venom Bite"
+    ],
+    "stats": {
+      "hp": 70,
+      "attack": 86,
+      "defence": 72,
+      "specialAttack": 54,
+      "specialDefence": 53,
+      "speed": 64
+    },
+    "evolution": null
   }
 ]
