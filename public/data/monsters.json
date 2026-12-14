@@ -1624,5 +1624,77 @@
       "speed": 64
     },
     "evolution": null
+  },
+  {
+    "id": 66,
+    "name": "Urnlet",
+    "types": [
+      "Spirit",
+      "Earth"
+    ],
+    "frame": 65,
+    "starter": false,
+    "ability": "Echo Vessel",
+    "moves": [
+      "Wisp",
+      "Mudslide"
+    ],
+    "stats": {
+      "hp": 61,
+      "attack": 41,
+      "defence": 72,
+      "specialAttack": 77,
+      "specialDefence": 70,
+      "speed": 34
+    },
+    "evolution": null
+  },
+  {
+    "id": 67,
+    "name": "Shroubat",
+    "types": [
+      "Shadow",
+      "Toxic"
+    ],
+    "frame": 66,
+    "starter": false,
+    "ability": "Night Watch",
+    "moves": [
+      "Ambush",
+      "Venom Bite"
+    ],
+    "stats": {
+      "hp": 55,
+      "attack": 77,
+      "defence": 45,
+      "specialAttack": 62,
+      "specialDefence": 52,
+      "speed": 86
+    },
+    "evolution": null
+  },
+  {
+    "id": 68,
+    "name": "Aurephinx",
+    "types": [
+      "Light",
+      "Earth"
+    ],
+    "frame": 67,
+    "starter": false,
+    "ability": "Solar Guard",
+    "moves": [
+      "Gleam",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 88,
+      "attack": 88,
+      "defence": 78,
+      "specialAttack": 92,
+      "specialDefence": 74,
+      "speed": 66
+    },
+    "evolution": null
   }
 ]

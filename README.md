@@ -40,6 +40,12 @@ Open Select → Badges (or press Up in the guide) for the Wave Badge and trainer
 
 ### Sunfall
 
-Follow Bramblevale's west road and press A at the west pass. The paved road leads north to Sunfall Temple. Activate the Dawn and Dusk pillars on either side, then return to the temple to clear the storm and claim 150 gold and five prisms. The storm is a visual effect. The temple puzzle takes place outside.
+Follow Bramblevale's west road and press A at the west pass. The paved road leads north to Sunfall Temple. Activate the Dawn and Dusk pillars on either side, then return to the temple to clear the storm and claim 150 gold and five prisms. The storm is a visual effect. The exterior puzzle unlocks the temple vault.
 
 Search the orange dunes for level 12–15 Dunear, Scarabesq and Vespike. Use the southern gate to return to Bramblevale. Run `node desert.test.mjs` to check the route, reward, save and capture.
+
+### Sunfall Temple
+
+After the storm clears, press A at the temple again to descend. Read the arch inscriptions, then activate the matching pedestal in each hall. Seals remain open across saves. Walk south to the entrance stairs to return outside.
+
+Search the green sand in the side chambers for Urnlet and Shroubat (levels 14–17). Defeat level 18 Aurephinx in the north chamber to recruit it. A full party sends it to storage. Run `node vault.test.mjs` with the game served on port 5173 to test the vault.

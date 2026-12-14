@@ -76,3 +76,9 @@ Tide Arena occupies a five-cell-wide plot centered at (17, 21) in Saltwick. Keep
 Edit public/maps/sunfall.json. Each terrain character occupies one grid cell. Use `.` for sand, `~` for wild dunes, `=` for paving and `#` for impassable gravel. Each material repeats in mirrored three-cell sections using public/art/dunes.png. The spawn pair and object anchors are zero-based [x, y]. Keep the temple entrance and both pillar approaches clear. The gate interaction is one cell north of its anchor.
 
 The temple, two pillars and cacti share public/art/relics.png with the three species. Run node pack.mjs when changing monster artwork.
+
+## Temple vault
+
+The 27-column map in public/maps/vault.json uses the Sunfall terrain grid with a darker palette. Place each seal across a narrow corridor on its own row. A closed seal blocks its row until the matching pedestal is activated. The guardian also blocks its row until defeated. The south stairs use the interaction cell one row above their anchor. Keep that cell and the entrance spawn accessible.
+
+The top two rows of public/art/vault.png supply front and rear poses for species 66–68. The bottom row supplies sun, moon and arch scenery. Run node pack.mjs after changing the poses.

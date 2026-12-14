@@ -1,7 +1,11 @@
 import type Phaser from 'phaser'
 import {tile as t} from './grid'
-type MapData={spawn?:[number,number],terrain:string[],objects:[string,number,number][]}
+type MapData={vault?:boolean,spawn?:[number,number],terrain:string[],objects:[string,number,number][]}
 const sprites:Record<string,[number,number,string]>={
+ sun1:[0,2,'Sun of the horizon'],moon1:[1,2,'Moon of the horizon'],
+ sun2:[0,2,'Sun of the eclipse'],moon2:[1,2,'Moon of the eclipse'],
+ horizon:[2,3,'Horizon seal'],eclipse:[2,3,'Eclipse seal'],
+ stairs:[2,3,'Return to Sunfall'],sphinx:[67,4,'Aurephinx · Lv 18'],
  temple:[0,5,'Sunfall Temple'],dawn:[2,2,'Dawn pillar'],dusk:[2,2,'Dusk pillar'],
  gate:[2,2,'Return to Bramblevale'],cactus:[1,2,''],
  inn:[3,5,'Ember Inn'],forge:[4,5,'Copper Forge'],clinic:[5,5,'Supply post'],
@@ -10,7 +14,15 @@ const sprites:Record<string,[number,number,string]>={
 }
 export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,desert=false){
  const layer=scene.add.container().setVisible(false)
- if(desert){
+ const vault=map.vault
+ const bossKey=vault?'sphinx':'sentinel'
+ const doors=new Map<string,Phaser.GameObjects.Image>()
+ if(vault){
+   const atlas=scene.textures.get('vault')
+   atlas.add(100,0,32,760,335,452)
+   atlas.add(101,0,430,770,315,440)
+   atlas.add(102,0,780,744,474,480)
+ }else if(desert){
    const relics=scene.textures.get('relics')
    relics.add(100,0,0,790,470,440)
    relics.add(101,0,480,785,308,440)
@@ -40,6 +52,7 @@ export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,des
    const phase=(i:number)=>mirror(i)?width-1-i%width:i%width
    const base=road?100:200+9*(desert?'.~=#':'.~#').indexOf(cell)
    const floor=scene.add.image((x+.5)*t,(y+.5)*t,desert?'dunes':road?'ground':'ash',base+width*phase(y)+phase(x))
+   if(vault)floor.setTint(cell==='#'?0x352d49:cell==='~'?0x63efff:0xaf9ace)
    if(road)floor.setTint(0xc3947a)
    layer.add(floor.setDisplaySize(t,t).setFlip(mirror(x),mirror(y)))
  }))
@@ -55,10 +68,11 @@ export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,des
      continue
    }
    const [frame,size,label]=sprites[kind]
-   if(label)points.push({x,y:kind==="pass"||kind==="gate"?y-1:y,kind,label})
-   const monster=kind==='sentinel'
-   const art=scene.add.image((x+.5)*t,(y+1)*t,desert?'relics':monster?'front':'ash',monster?frame:frame+100)
+   if(label)points.push({x,y:kind==="pass"||kind==="gate"||kind==="stairs"?y-1:y,kind,label})
+   const monster=kind===bossKey
+   const art=scene.add.image((x+.5)*t,(y+1)*t,monster?'front':vault?'vault':desert?'relics':'ash',monster?frame:frame+100)
    actors.add(art.setOrigin(.5,1).setDisplaySize(size*t,size*t))
+   if(kind==='horizon'||kind==='eclipse'){doors.set(kind,art);continue}
    if(monster){boss=art;continue}
    const radius=Math.floor((size-1)/2)
    for(let i=x-radius;i<=x+radius;i++)for(let j=0;j<Math.max(1,size-1);j++)blocked.add(i+','+(y-j))
@@ -68,6 +82,7 @@ export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,des
  let active=false
  function clear(x:number,y:number){
    const row=Math.floor(y/t)
+   if(vault&&points.some(a=>a.y===row&&(doors.has(a.kind)||a.kind===bossKey)&&!flags.has(a.kind)))return false
    return [-13,13].every(dx=>{
      const col=Math.floor((x+dx)/t)
      return !!map.terrain[row]?.[col]&&!blocked.has(col+','+row)&&
@@ -80,10 +95,11 @@ export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,des
    const axis=(n:number,v:number,total:number)=>Math.round(Math.min(0,Math.max(n-total*s,n/2-v*s/t)))
    layer.setPosition(axis(w,actor.x,map.terrain[0].length),axis(h,actor.y,map.terrain.length))
    actors.sort('y')
-   boss?.setVisible(!flags.has('sentinel'))
+   boss?.setVisible(!flags.has(bossKey))
+   doors.forEach((art,key)=>art.setVisible(!flags.has(key)))
  }
  return {layer,actor,clear,layout,get active(){return active},
-   get targets(){return points.filter(a=>a.kind!=='sentinel'||!flags.has('sentinel'))},
-   enter(){active=true;const [x,y]=map.spawn??[13,20];actor.setPosition((x+.5)*t,(y+.5)*t)},leave(){active=false;layer.setVisible(false)},
+   get targets(){return points.filter(a=>(a.kind!==bossKey&&!doors.has(a.kind))||!flags.has(a.kind))},
+   enter(at?:[number,number]){active=true;const [x,y]=at??map.spawn??[13,20];actor.setPosition((x+.5)*t,(y+.5)*t)},leave(){active=false;layer.setVisible(false)},
    gravel(x:number,y:number){return map.terrain[y]?.[x]==='~'}}
 }

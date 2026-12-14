@@ -63,7 +63,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/21+'%'
+   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/22+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
@@ -175,6 +175,12 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      flags.add('vale');wallet.potions+=3
      result='Vale yields! +3 potions. Face Geodread up north.'
    }
+   if(duel==='sphinx'&&!flags.has('sphinx')){
+     flags.add('sphinx')
+     const full=party.length>=6
+     ;(full?box:party).push(create(68,wild.level))
+     result='Aurephinx joined '+(full?'storage':'your party')+'!'
+   }
    if(duel==='sentinel'){
      flags.add('sentinel')
      const full=party.length>=6
@@ -264,7 +270,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/21+'%'
+     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/22+'%'
      b.prepend(pose)
    })
  }
@@ -359,10 +365,18 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    return true
  }
  function challenge(kind:string){
+   duel=kind
    status.clear()
    lineup=[];round=0
    panel.classList.remove('desert')
-   duel=kind
+   panel.classList.toggle('vault',kind==='sphinx')
+   if(kind==='sphinx'){
+     panel.classList.remove('shore','underground','volcano','team')
+     wild=create(68,18)
+     panel.hidden=false
+     render();main('Aurephinx spreads its wings!')
+     return
+   }
    const contender=contenders.find(c=>c.key===kind)
    if(contender){
      panel.classList.remove('volcano','underground','team')
@@ -383,7 +397,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    panel.hidden=false
    render();main(kind==='vale'?'Vale sends out Noctveil!':kind==='sentinel'?'Geodread wakes!':kind==='trainer'?'Mara sends out Rivolt!':'Guardian Ferrivore charges!')
  }
- function step(cave=false,hot=false,coast=false,fishing=false,desert=false){
+ function step(cave=false,hot=false,coast=false,fishing=false,desert=false,vault=false){
    if(!fishing&&cooldown>0){cooldown--;return}
    if(!fishing&&Math.random()>.27)return
    lineup=[];round=0
@@ -393,8 +407,9 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    status.clear()
    panel.classList.toggle('shore',coast)
    panel.classList.toggle('desert',desert)
-   const pool=desert?habitats.desert:fishing?habitats.fishing:coast?habitats.coast:hot?habitats.caldera:cave?habitats.depths:habitats.grove
-   wild=create(pool[Math.floor(Math.random()*pool.length)],(desert?12:fishing?8:coast?6:hot?7:2)+Math.floor(Math.random()*4))
+   panel.classList.toggle('vault',vault)
+   const pool=vault?habitats.vault:desert?habitats.desert:fishing?habitats.fishing:coast?habitats.coast:hot?habitats.caldera:cave?habitats.depths:habitats.grove
+   wild=create(pool[Math.floor(Math.random()*pool.length)],(vault?14:desert?12:fishing?8:coast?6:hot?7:2)+Math.floor(Math.random()*4))
    panel.classList.remove('team')
    panel.hidden=false
    render();main('Wild '+name(wild)+' appeared!')
