@@ -1696,5 +1696,77 @@
       "speed": 66
     },
     "evolution": null
+  },
+  {
+    "id": 69,
+    "name": "Scorchit",
+    "types": [
+      "Earth",
+      "Fire"
+    ],
+    "frame": 68,
+    "starter": false,
+    "ability": "Sunscale",
+    "moves": [
+      "Mudslide",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 60,
+      "attack": 67,
+      "defence": 51,
+      "specialAttack": 66,
+      "specialDefence": 55,
+      "speed": 80
+    },
+    "evolution": null
+  },
+  {
+    "id": 70,
+    "name": "Prickroll",
+    "types": [
+      "Nature",
+      "Earth"
+    ],
+    "frame": 69,
+    "starter": false,
+    "ability": "Briar Armor",
+    "moves": [
+      "Leaf Lash",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 78,
+      "attack": 74,
+      "defence": 96,
+      "specialAttack": 51,
+      "specialDefence": 64,
+      "speed": 32
+    },
+    "evolution": null
+  },
+  {
+    "id": 71,
+    "name": "Solflare",
+    "types": [
+      "Fire",
+      "Light"
+    ],
+    "frame": 70,
+    "starter": false,
+    "ability": "Rekindle",
+    "moves": [
+      "Forge Blast",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 86,
+      "attack": 68,
+      "defence": 71,
+      "specialAttack": 99,
+      "specialDefence": 78,
+      "speed": 93
+    },
+    "evolution": null
   }
 ]

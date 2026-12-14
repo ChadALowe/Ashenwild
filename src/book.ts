@@ -1,4 +1,4 @@
-import {contenders,nextContender} from './arena'
+import {contenders,nextContender,solarTeam} from './arena'
 import {movesAt} from './combat'
 import {saveKey,slots} from "./saves"
 import type {battles} from "./battle"
@@ -14,17 +14,22 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
  byId("partyView").onclick=()=>{book.hidden=true;battle.team()}
  let cursor=0,reverse=false
  const badges=byId('badges')
+ let solar=false
  function showBadges(){
    if(!owned)return
-   const earned=battle.flags.has('wave')
+   const earned=battle.flags.has(solar?'sun':'wave')
    book.classList.add('collection')
-   book.querySelector('header')!.textContent='Badge collection · '+Number(earned)+' / 1'
+   book.querySelector('header')!.textContent='Badge collection · '+['wave','sun'].filter(id=>battle.flags.has(id)).length+' / 2'
    cards.replaceChildren()
    const icon=document.createElement('div')
-   icon.className='waveIcon'
-   cards.append(icon)
-   byId('info').textContent='Wave Badge · '+(earned?'Earned':'Locked')+'\nSaltwick · Tide Arena\n'+contenders.map(c=>
-     (battle.flags.has(c.key)?'Won':c===nextContender(battle.flags)?'Next':'Locked')+' · '+c.trainer+' · '+(c.openers.length+1)+' monsters').join('\n')
+   icon.className=(solar?'sunIcon':'waveIcon')+(earned?'':' locked')
+   const change=document.createElement('button')
+   change.textContent=solar?'◀ Wave':'Sun ▶'
+   change.id='changeBadge'
+   change.onclick=()=>{solar=!solar;showBadges()}
+   cards.append(icon,change)
+   byId('info').textContent=(solar?'Sun':'Wave')+' Badge · '+(earned?'Earned':'Locked')+(solar?'\nSolara · Sun Arena\n':'\nSaltwick · Tide Arena\n')+(solar?solarTeam:contenders).map(c=>
+     (battle.flags.has(c.key)?'Won':c===nextContender(battle.flags,solar)?'Next':'Locked')+' · '+c.trainer+' · '+(c.openers.length+1)+' monsters').join('\n')
    accept.hidden=badges.hidden=byId('partyView').hidden=true
    close.textContent='Back to guide'
  }
@@ -47,7 +52,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      const button=document.createElement('button')
      const art=document.createElement('i')
      art.style.backgroundImage='url(./art/'+(reverse?'back':'front')+'.png)'
-     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/22)+'%'
+     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/23)+'%'
      const type=document.createElement('small')
      type.textContent=m.types.join(' / ')
      type.style.color=({Nature:'#a9ef92',Water:'#8deaff',Fire:'#ffb177'} as Record<string,string>)[m.types[0]]??'#e6c4ff'
@@ -79,7 +84,11 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
    draw()
  }
  function key(k:string){
-   if(book.classList.contains('collection')){draw();return}
+   if(book.classList.contains('collection')){
+     if(['Left','Right','L','R'].includes(k)){solar=!solar;showBadges()}
+     else draw()
+     return
+   }
    if(owned&&k==='Up'){showBadges();return}
    if(k==='Left'||k==='L')move(-1)
    if(k==='Right'||k==='R')move(1)

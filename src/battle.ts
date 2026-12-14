@@ -1,4 +1,4 @@
-import {contenders} from './arena'
+import {contenders,solarTeam} from './arena'
 import {movesAt,element,ailments,multiplier,habitats} from './combat'
 import {saveKey,read} from './saves'
 import type {Species} from './book'
@@ -63,7 +63,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/22+'%'
+   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/23+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
@@ -161,14 +161,14 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      setTimeout(()=>get('ally').classList.remove('hit'),450)
      result=old+' evolved into '+name(m)+'!'
    }
-   const contender=contenders.find(c=>c.key===duel)
+   const contender=[...contenders,...solarTeam].find(c=>c.key===duel)
    if(contender&&!flags.has(duel)){
      flags.add(duel)
      result=contender.trainer+' defeated! Next challenger ready.'
-     if(duel==='wave'){
+     if(duel==='wave'||duel==='sun'){
        const full=party.length>=6
        ;(full?box:party).push(create(contender.id,contender.level))
-       result='Wave Badge earned! Orcrown joined '+(full?'storage':'your party')+'!'
+       result=(duel==='sun'?'Sun':'Wave')+' Badge earned! '+db[contender.id-1].name+' joined '+(full?'storage':'your party')+'!'
      }
    }
    if(duel==='vale'){
@@ -270,7 +270,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/22+'%'
+     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/23+'%'
      b.prepend(pose)
    })
  }
@@ -377,10 +377,11 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      render();main('Aurephinx spreads its wings!')
      return
    }
-   const contender=contenders.find(c=>c.key===kind)
+   const contender=[...contenders,...solarTeam].find(c=>c.key===kind)
    if(contender){
      panel.classList.remove('volcano','underground','team')
-     panel.classList.add('shore')
+     panel.classList.toggle('shore',!solarTeam.includes(contender))
+     panel.classList.toggle('desert',solarTeam.includes(contender))
      lineup=contender.openers.map((id,i)=>create(id,contender.level-3+i))
      lineup.push(create(contender.id,contender.level))
      wild=lineup[0]

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import db from './public/data/monsters.json' with {type:'json'}
 import {habitats,element,movesAt,multiplier} from './src/combat.ts'
-const reachable=new Set([...Object.values(habitats).flat(),18,24,59,68])
+const reachable=new Set([...Object.values(habitats).flat(),18,24,59,68,71])
 for(const id of reachable){
  const s=db[id-1]
  assert.equal(s.frame,id-1)
@@ -12,7 +12,7 @@ for(const id of reachable){
    for(const move of moves)assert.ok(element[move],move)
  }
 }
-assert.equal(reachable.size,68)
+assert.equal(reachable.size,71)
 assert.equal(multiplier('Ember',db[0]),1.5)
 assert.equal(multiplier('Ember',db[6]),.75)
-console.log('68 reachable species and learnsets passed')
+console.log('71 reachable species and learnsets passed')

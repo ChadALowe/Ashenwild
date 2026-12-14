@@ -49,3 +49,9 @@ Search the orange dunes for level 12–15 Dunear, Scarabesq and Vespike. Use the
 After the storm clears, press A at the temple again to descend. Read the arch inscriptions, then activate the matching pedestal in each hall. Seals remain open across saves. Walk south to the entrance stairs to return outside.
 
 Search the green sand in the side chambers for Urnlet and Shroubat (levels 14–17). Defeat level 18 Aurephinx in the north chamber to recruit it. A full party sends it to storage. Run `node vault.test.mjs` with the game served on port 5173 to test the vault.
+
+### Solara
+
+From Bramblevale's west pass, follow the paved road east through Sunfall. Solara's turquoise inn heals your team, and the striped bazaar sells prisms and potions. The road between them leads to the Sun Arena. Challenge Scout Ivo, Ranger Suri and Warden Azra, with team leaders at levels 16, 18 and 21. Defeat Azra to earn the Sun Badge and recruit Solflare. Victory progress saves separately from Saltwick's Tide Arena.
+
+Find Scorchit and Prickroll in the orange dunes. Open Select → Badges and tap Sun or Wave to switch between arena records. Run node solara.test.mjs to check the road, inn, arena and rewards.

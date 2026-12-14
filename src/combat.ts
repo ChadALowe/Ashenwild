@@ -1,7 +1,7 @@
 import type {Species} from './book'
 
 export const habitats={
- desert:[63,64,65],
+ desert:[63,64,65,69,70],
  vault:[66,67],
  coast:[51,51,52,52,53,57,60],
  fishing:[54,55,56,58,61,62],

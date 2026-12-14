@@ -1,7 +1,7 @@
 import {nextContender} from './arena'
 import type Phaser from 'phaser'
 import {tile as t,type Village} from './grid'
-type Room={arena?:boolean,name:string,npc:number,speaker:string,lines:string[],floor:number,items:number[][]}
+type Room={solar?:boolean,arena?:boolean,name:string,npc:number,speaker:string,lines:string[],floor:number,items:number[][]}
 type Target={kind?:string,x:number,y:number,label:string,room?:Room,exit?:boolean,lines?:string[]}
 const locals=[
  ['Alden','Mill pond looks clear, but even the ducks have left.','Try the western bridge. You can see the old wheel from there.'],
@@ -31,12 +31,12 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
  }
  const layer=scene.add.container().setVisible(false)
  const actor=scene.add.image(0,0,'people',5).setOrigin(.5,1).setScale(.34)
- let active=false
+ let active=false,solar=false
  let targets:Target[]=[]
  const blocked=new Set<number>()
  let refresh=()=>{}
  function enter(room:Room){
-   active=true
+   active=true;solar=!!room.solar
    layer.remove(actor)
    layer.removeAll(true)
    blocked.clear()
@@ -53,7 +53,7 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
      blocked.add((y-1)*13+x)
    }
    if(room.arena){
-     for(const x of [3,10])layer.add(scene.add.image(x*t,2*t,'arena',54).setDisplaySize(2*t,2.6*t))
+     for(const x of [3,10])layer.add(scene.add.image(x*t,2*t,solar?'vault':'arena',solar?100:54).setDisplaySize(2*t,2.6*t))
    }
    const host=scene.add.image(6.5*t,5.45*t,'people',room.npc).setScale(.31).setOrigin(.5,1)
    layer.add(host)
@@ -64,10 +64,10 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
    refresh=()=>{}
    targets=[{x:6,y:9,label:'Leave '+room.name,exit:true},{x:6,y:5,label:room.speaker,lines:room.lines}]
    if(room.arena)refresh=()=>{
-     const c=nextContender(flags)
+     const c=nextContender(flags,solar)
      host.setFrame(c?.sprite??room.npc)
-     targets[1].kind='tide'
-     targets[1].label=c?c.trainer+' · Lv '+c.level:'Wave Badge · Champion'
+     targets[1].kind=solar?'solar':'tide'
+     targets[1].label=c?c.trainer+' · Lv '+c.level:solar?'Sun Badge · Champion':'Wave Badge · Champion'
    }
  }
  function clear(x:number,y:number){
@@ -78,7 +78,7 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
    const s=Math.floor(Math.min(w/13,h/11))/t
    layer.setScale(s).setPosition(Math.round((w-13*t*s)/2),Math.round((h-11*t*s)/2))
  }
- return {layer,actor,enter,clear,layout,get active(){return active},get targets(){refresh();return targets},leave(){active=false}}
+ return {layer,actor,enter,clear,layout,get solar(){return solar},get active(){return active},get targets(){refresh();return targets},leave(){active=false}}
 }
 export function nearby(list:Target[],p:{x:number,y:number}){
  const dist=(a:Target)=>Math.hypot(p.x/t-a.x-.5,p.y/t-a.y-.65)

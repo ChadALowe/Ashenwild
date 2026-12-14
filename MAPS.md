@@ -82,3 +82,7 @@ The temple, two pillars and cacti share public/art/relics.png with the three spe
 The 27-column map in public/maps/vault.json uses the Sunfall terrain grid with a darker palette. Place each seal across a narrow corridor on its own row. A closed seal blocks its row until the matching pedestal is activated. The guardian also blocks its row until defeated. The south stairs use the interaction cell one row above their anchor. Keep that cell and the entrance spawn accessible.
 
 The top two rows of public/art/vault.png supply front and rear poses for species 66–68. The bottom row supplies sun, moon and arch scenery. Run node pack.mjs after changing the poses.
+
+## Solara
+
+Solara shares the Sunfall grid east of column 26. Follow row 20 east from spawn. The rest, colosseum and bazaar props use the bottom row of public/art/solara.png. Their interaction cells sit one tile south of each anchor. Keep row 20 passable. The arena interior uses the solar entry in rooms.json. Edit solarTeam in src/arena.ts to change trainer lineups.

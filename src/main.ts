@@ -54,6 +54,7 @@ window.addEventListener('keydown',e=>{
 class Valley extends Phaser.Scene {
   preload(){
     this.load.json('echo','./maps/echo.json')
+    this.load.image('solara','./art/solara.png')
     this.load.image('vault','./art/vault.png')
     this.load.json('vault','./maps/vault.json')
     this.load.json('sunfall','./maps/sunfall.json')
@@ -193,6 +194,16 @@ class Valley extends Phaser.Scene {
           if(kind==='sphinx')battle.challenge(kind)
           if(kind==='pass'){cave.leave();face=8;outside.setFlipX(true)}
           if(kind==='sign')lines=['Saltwick lies south. Search the grass for three tide creatures.']
+          if(kind==='rest'){battle.heal();lines=['Everyone is rested. The Sun Arena is east of the inn.']}
+          if(kind==='bazaar')battle.shop('Pip','Solara Bazaar')
+          if(kind==='colosseum'){
+            desert.leave();room.enter(this.cache.json.get('rooms').solar);face=4;step=0
+          }
+          if(kind==='solar'){
+            const c=nextContender(battle.flags,true)
+            if(c)battle.challenge(c.key)
+            else lines=['The Sun Badge is yours. Solflare has chosen you.']
+          }
           if(kind==='tide'){
             const c=nextContender(battle.flags)
             if(c)battle.challenge(c.key)
@@ -240,7 +251,7 @@ class Valley extends Phaser.Scene {
           lines=battle.reward('fern')?['That dent in the whistle… My brother carved it to sound like a Rivolt.','There’s fresh wax inside. He was here recently. Take 100 gold for bringing this back.']:['If you hear those three notes again, follow them.']
         }
         else if(a?.room){room.enter(a.room);face=4;step=0}
-        else if(a?.exit){room.leave();face=0;step=0}
+        else if(a?.exit){if(room.solar)desert.resume();room.leave();face=0;step=0}
         else if(a?.lines){lines=[...a.lines];speaker=a.label;if(speaker==="Mira")battle.heal();if(speaker==="Nessa"){battle.heal();lines.unshift("Your party is fully healed.")}}
       }
       if(key==='L'||key==='R'){
@@ -287,10 +298,10 @@ class Valley extends Phaser.Scene {
       const message=cast?(cast>0?'Waiting for a bite…  B Cancel':'A  Bite! Reel in!'):lines.length?speaker+"  ·  A ▶\n"+lines[0]:hint?"A  "+hint.label:""
       speech.hidden=!playing||paused()||inspecting||!message
       const tx=Math.floor(hero.x/tile),ty=Math.floor(hero.y/tile)
-      el('game').classList.toggle('dust',playing&&desert.active&&!battle.flags.has('sunfall')&&!paused())
+      el('game').classList.toggle('dust',playing&&desert.active&&tx<27&&!battle.flags.has('sunfall')&&!paused())
       el('game').classList.toggle('rain',playing&&!paused()&&!room.active&&!cave.active&&ty<offset)
       zone.hidden=!playing||paused()||room.active||inspecting||!!message||(!cave.active&&ty>=offset&&ty<coast.start)
-      const title=vault.active?(battle.flags.has('sphinx')?'Sunfall · Vault cleared':ty<9?'Guardian chamber':ty<17?'Eclipse hall':'Horizon hall'):desert.active?(battle.flags.has('sunfall')?'Sunfall · Quiet dunes':'Sunfall · Sandstorm'):!cave.active&&ty>=coast.start?(ty>=coast.start+south.townRow?'Saltwick · Lantern Bay':'Route 2 · Tideway'):cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')?'Caldera · Return to Vale': 'Caldera · Upper mine'):cave.active?(battle.flags.has('boss')?battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage':battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):inGrass(tx,ty)?"Route 1 · Tall grass":north.name
+      const title=desert.active&&tx>=27?'Solara · Sun Arena':vault.active?(battle.flags.has('sphinx')?'Sunfall · Vault cleared':ty<9?'Guardian chamber':ty<17?'Eclipse hall':'Horizon hall'):desert.active?(battle.flags.has('sunfall')?'Sunfall · Quiet dunes':'Sunfall · Sandstorm'):!cave.active&&ty>=coast.start?(ty>=coast.start+south.townRow?'Saltwick · Lantern Bay':'Route 2 · Tideway'):cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')?'Caldera · Return to Vale': 'Caldera · Upper mine'):cave.active?(battle.flags.has('boss')?battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage':battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):inGrass(tx,ty)?"Route 1 · Tall grass":north.name
       if(zone.textContent!==title)zone.textContent=title
       if(speech.textContent!==message)speech.textContent=message
       if(!playing){lines=[];if(inspecting)inspect(false);return}
