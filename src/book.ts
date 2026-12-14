@@ -1,3 +1,4 @@
+import {contenders,nextContender} from './arena'
 import {movesAt} from './combat'
 import {saveKey,slots} from "./saves"
 import type {battles} from "./battle"
@@ -12,7 +13,27 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
  if(owned)battle.start(owned.id)
  byId("partyView").onclick=()=>{book.hidden=true;battle.team()}
  let cursor=0,reverse=false
+ const badges=byId('badges')
+ function showBadges(){
+   if(!owned)return
+   const earned=battle.flags.has('wave')
+   book.classList.add('collection')
+   book.querySelector('header')!.textContent='Badge collection · '+Number(earned)+' / 1'
+   cards.replaceChildren()
+   const icon=document.createElement('div')
+   icon.className='waveIcon'
+   cards.append(icon)
+   byId('info').textContent='Wave Badge · '+(earned?'Earned':'Locked')+'\nSaltwick · Tide Arena\n'+contenders.map(c=>
+     (battle.flags.has(c.key)?'Won':c===nextContender(battle.flags)?'Next':'Locked')+' · '+c.trainer+' · '+(c.openers.length+1)+' monsters').join('\n')
+   accept.hidden=badges.hidden=byId('partyView').hidden=true
+   close.textContent='Back to guide'
+ }
+ badges.onclick=showBadges
  function draw(){
+   book.classList.remove('collection')
+   close.textContent='Close'
+   accept.hidden=false
+   badges.hidden=!owned
    const guide=!!owned
    byId("partyView").hidden=!guide
    const list=guide?db:starters
@@ -26,7 +47,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      const button=document.createElement('button')
      const art=document.createElement('i')
      art.style.backgroundImage='url(./art/'+(reverse?'back':'front')+'.png)'
-     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/19)+'%'
+     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/20)+'%'
      const type=document.createElement('small')
      type.textContent=m.types.join(' / ')
      type.style.color=({Nature:'#a9ef92',Water:'#8deaff',Fire:'#ffb177'} as Record<string,string>)[m.types[0]]??'#e6c4ff'
@@ -58,6 +79,8 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
    draw()
  }
  function key(k:string){
+   if(book.classList.contains('collection')){draw();return}
+   if(owned&&k==='Up'){showBadges();return}
    if(k==='Left'||k==='L')move(-1)
    if(k==='Right'||k==='R')move(1)
    if(owned&&(k==='B'||k==='Select'))book.hidden=true

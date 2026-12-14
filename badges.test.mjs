@@ -1,0 +1,26 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']})
+try{
+ const p=await browser.newPage({hasTouch:true,viewport:{width:568,height:320}})
+ await p.addInitScript(()=>localStorage.setItem('ashenwild.starter','1'))
+ await p.goto('http://localhost:5173')
+ await p.tap('#start')
+ await p.tap('[data-key=Select]')
+ await p.tap('#badges')
+ await p.getByText(/Wave Badge · Locked/).waitFor()
+ assert(await p.locator('#closeBook').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight))
+ await p.screenshot({path:'/tmp/locked.png'})
+ await p.tap('#closeBook')
+ await p.tap('#accept')
+ await p.getByText('Front view').waitFor()
+ await p.tap('#closeBook')
+ await p.evaluate(()=>localStorage.setItem('ashenwild.bag',JSON.stringify({flags:['tide1','tide2','wave']})))
+ await p.reload()
+ await p.tap('#start')
+ await p.tap('[data-key=Select]')
+ await p.tap('#badges')
+ await p.getByText(/Wave Badge · Earned/).waitFor()
+ await p.screenshot({path:'badge.png'})
+ console.log('Small mobile badge navigation passed')
+}finally{await browser.close()}

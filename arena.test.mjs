@@ -48,6 +48,8 @@ try{
  await tap()
  await p.tap('[data-key=Select]')
  await p.locator('#book.wave').waitFor()
+ await p.tap('#badges')
+ await p.getByText(/Wave Badge · Earned/).waitFor()
  await p.screenshot({path:'badge.png'})
  console.log('Three trainers, badge persistence and reward passed')
 }finally{await browser.close()}

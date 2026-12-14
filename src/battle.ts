@@ -23,6 +23,16 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  const box:Member[]=[]
  const flags=new Set<string>()
  let duel=''
+ let lineup:Member[]=[]
+ let round=0
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ async function animatePose(id:string,enter:boolean){
+   if(reduced.matches)return
+   const pose=get(id)
+   const offset=enter?'translate(30%,-25%) scale(.45)':'translateY(25%) scale(.55)'
+   const frames=[{transform:offset,opacity:0},{transform:'scale(1)',opacity:1}]
+   await pose.animate(enter?frames:frames.reverse(),{duration:enter?320:220,easing:'ease-out'}).finished
+ }
  const wallet={coins:80,prisms:8,potions:3}
  const save=()=>{
    try{
@@ -53,13 +63,14 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/19+'%'
+   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/20+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
  function render(){
    display(party[0],'lead','ally')
    display(wild,'enemy','foe')
+   if(lineup.length)get('enemy').append(' · '+(round+1)+'/'+lineup.length)
  }
  function highlight(){
    Array.from(actions.children).forEach((b,i)=>b.classList.toggle('focus',cursor===i))
@@ -129,11 +140,12 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    attacker.classList.remove('lunge')
    await burst(player?'foe':'ally')
    b.hp=Math.max(0,b.hp-damage-tick)
+   if(!b.hp)await animatePose(player?'foe':'ally',false)
    render()
    await wait(300)
  }
  function win(){
-   const m=party[0],xp=wild.level*4+4
+   const m=party[0],xp=(lineup.length?lineup:[wild]).reduce((sum,m)=>sum+m.level*4+4,0)
    const before=m.level
    if(m.level<100)m.xp+=xp
    while(m.level<100&&m.xp>=need(m)){
@@ -201,8 +213,15 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  async function attack(i:number){
    busy=true
    await strike(true,i)
-   if(!wild.hp)win()
-   else await respond()
+   if(wild.hp){await respond();return}
+   if(round+1>=lineup.length){win();return}
+   wild=lineup[++round]
+   render()
+   menu('Next up · '+name(wild),{})
+   sound()
+   await animatePose('foe',true)
+   await wait(450)
+   save();busy=false;main('Go, '+name(party[0])+'!')
  }
  async function capture(){
    if(!wallet.prisms){main('Buy prisms at Orchard Market');return}
@@ -245,7 +264,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/19+'%'
+     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/20+'%'
      b.prepend(pose)
    })
  }
@@ -340,12 +359,15 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function challenge(kind:string){
    status.clear()
+   lineup=[];round=0
    duel=kind
    const contender=contenders.find(c=>c.key===kind)
    if(contender){
      panel.classList.remove('volcano','underground','team')
      panel.classList.add('shore')
-     wild=create(contender.id,contender.level)
+     lineup=contender.openers.map((id,i)=>create(id,contender.level-3+i))
+     lineup.push(create(contender.id,contender.level))
+     wild=lineup[0]
      panel.hidden=false
      render();main(contender.trainer+' sends out '+name(wild)+'!')
      return
@@ -362,6 +384,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  function step(cave=false,hot=false,coast=false,fishing=false){
    if(!fishing&&cooldown>0){cooldown--;return}
    if(!fishing&&Math.random()>.27)return
+   lineup=[];round=0
    duel=""
    panel.classList.toggle("underground",cave)
    panel.classList.toggle('volcano',hot)

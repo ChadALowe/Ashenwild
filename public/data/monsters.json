@@ -1480,5 +1480,77 @@
       "speed": 65
     },
     "evolution": null
+  },
+  {
+    "id": 60,
+    "name": "Atollin",
+    "types": [
+      "Water",
+      "Nature"
+    ],
+    "frame": 59,
+    "starter": false,
+    "ability": "Bloom Shell",
+    "moves": [
+      "Splash Jet",
+      "Seed Toss"
+    ],
+    "stats": {
+      "hp": 56,
+      "attack": 45,
+      "defence": 75,
+      "specialAttack": 43,
+      "specialDefence": 60,
+      "speed": 32
+    },
+    "evolution": null
+  },
+  {
+    "id": 61,
+    "name": "Lumelle",
+    "types": [
+      "Water",
+      "Spirit"
+    ],
+    "frame": 60,
+    "starter": false,
+    "ability": "Moon Veil",
+    "moves": [
+      "Splash Jet",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 59,
+      "attack": 37,
+      "defence": 45,
+      "specialAttack": 77,
+      "specialDefence": 73,
+      "speed": 60
+    },
+    "evolution": null
+  },
+  {
+    "id": 62,
+    "name": "Pyrofin",
+    "types": [
+      "Water",
+      "Fire"
+    ],
+    "frame": 61,
+    "starter": false,
+    "ability": "Heat Current",
+    "moves": [
+      "Splash Jet",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 63,
+      "attack": 69,
+      "defence": 49,
+      "specialAttack": 80,
+      "specialDefence": 54,
+      "speed": 78
+    },
+    "evolution": null
   }
 ]

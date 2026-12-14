@@ -31,3 +31,9 @@ Enter the inn and talk to Mira to heal. Finn at the fish market sells prisms and
 Follow the path between the lighthouse and Saltwick Inn to the blue dome. Walk up to the trainer and press A to challenge Deckhand Kit (level 9), Navigator Ren (level 11) and Captain Nerida (level 14), in order. Victories are saved individually, so you can visit the inn between fights. Trainer monsters cannot be captured.
 
 Beat Nerida to earn the Wave Badge in your field guide and receive Orcrown in your party or storage. Find Clawfort in Route 2 grass and fish for Kelphin on Saltwick's shore. Run `node arena.test.mjs` to check the challenge and saved rewards.
+
+### Trainer teams and badge collection
+
+Kit and Ren each bring two monsters. Nerida brings three. Defeat the entire team in one battle to save that trainer victory. The active monster at the end earns the team's combined XP. The enemy panel tracks the current opponent and team size.
+
+Open Select → Badges (or press Up in the guide) for the Wave Badge and trainer progress. Look for Atollin in Route 2 grass and fish for Lumelle and Pyrofin at Saltwick.
