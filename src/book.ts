@@ -1,8 +1,18 @@
 import {contenders,nextContender,solarTeam} from './arena'
-import {movesAt} from './combat'
+import {movesAt,habitats} from './combat'
 import {saveKey,slots} from "./saves"
 import type {battles} from "./battle"
 export type Species={id:number,name:string,types:string[],frame:number,starter:boolean,stats:Record<string,number>, evolution:{id:number,level:number}|null,ability:string,moves:string[]}
+const locations:Record<keyof typeof habitats,string>={
+ grove:'Route 1',coast:'Route 2',fishing:'Saltwick fishing',vault:'Sunfall Temple',
+ depths:'Echo Cave',caldera:'Cindercrest',desert:'Sunfall dunes'
+}
+function source(m:Species){
+ const area=(Object.keys(habitats) as (keyof typeof habitats)[]).find(k=>habitats[k].includes(m.id))
+ if(area)return locations[area]
+ const reward:Record<number,string>={18:'Echo Cave guardian',24:'Caldera guardian',59:'Tide Arena',68:'Temple guardian',71:'Sun Arena'}
+ return reward[m.id]??'Evolution'
+}
 const byId=(id:string)=>document.getElementById(id)!
 export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof battles>){
  const book=byId('book'),cards=byId('cards'),accept=byId('accept'),close=byId('closeBook')
@@ -13,11 +23,55 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
  if(owned)battle.start(owned.id)
  byId("partyView").onclick=()=>{book.hidden=true;battle.team()}
  let cursor=0,reverse=false
- const badges=byId('badges')
+ const badges=byId('badges'),browse=byId('browse')
+ let filter=0,page=0,focus=0
+ const registered=(m:Species)=>battle.registered.has(m.id)
+ function index(){
+   const list=db.filter(m=>!filter||registered(m)===(filter===1))
+   const count=Math.max(1,Math.ceil(list.length/10))
+   page=(page+count)%count
+   const slice=list.slice(page*10,page*10+10)
+   focus=Math.min(focus,Math.max(0,slice.length-1))
+   book.classList.add('index')
+   book.querySelector('header')!.textContent='Registered · '+battle.registered.size+' / '+db.length
+   accept.hidden=badges.hidden=browse.hidden=byId('partyView').hidden=true
+   close.textContent='Back'
+   cards.replaceChildren()
+   for(const [i,m] of slice.entries()){
+     const b=document.createElement('button')
+     b.classList.toggle('caught',registered(m))
+     b.classList.toggle('selected',i===focus)
+     const art=document.createElement('i')
+     art.style.backgroundPosition=(m.frame%3*50)+'% '+Math.floor(m.frame/3)*100/33+'%'
+     b.append(art,m.name)
+     b.onclick=()=>{cursor=m.id-1;reverse=false;draw()}
+     cards.append(b)
+   }
+   if(!slice.length)cards.textContent='All species registered!'
+   const bar=byId('info')
+   bar.replaceChildren()
+   const control=(label:string,fn:()=>void)=>{
+     const b=document.createElement('button')
+     b.textContent=label;b.onclick=fn;bar.append(b)
+   }
+   for(const [i,label] of ['All','Registered','Missing'].entries()){
+     control(label,()=>{filter=i;page=focus=0;index()})
+     bar.lastElementChild!.setAttribute('aria-pressed',String(i===filter))
+   }
+   control('◀',()=>{page--;index()})
+   bar.append(' '+(page+1)+' / '+count+' ')
+   control('▶',()=>{page++;index()})
+ }
+ function openIndex(){
+   if(!owned)return
+   filter=0;page=Math.floor(cursor/10);focus=cursor%10;index()
+ }
+ browse.onclick=openIndex
  let solar=false
  function showBadges(){
    if(!owned)return
    const earned=battle.flags.has(solar?'sun':'wave')
+   browse.hidden=true
    book.classList.add('collection')
    book.querySelector('header')!.textContent='Badge collection · '+['wave','sun'].filter(id=>battle.flags.has(id)).length+' / 2'
    cards.replaceChildren()
@@ -35,7 +89,8 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
  }
  badges.onclick=showBadges
  function draw(){
-   book.classList.remove('collection')
+   browse.hidden=!owned
+   book.classList.remove('collection','index')
    close.textContent='Close'
    accept.hidden=false
    badges.hidden=!owned
@@ -52,7 +107,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      const button=document.createElement('button')
      const art=document.createElement('i')
      art.style.backgroundImage='url(./art/'+(reverse?'back':'front')+'.png)'
-     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/23)+'%'
+     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/33)+'%'
      const type=document.createElement('small')
      type.textContent=m.types.join(' / ')
      type.style.color=({Nature:'#a9ef92',Water:'#8deaff',Fire:'#ffb177'} as Record<string,string>)[m.types[0]]??'#e6c4ff'
@@ -72,9 +127,14 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
    }
    const s=current.stats
    const caught=[...battle.party,...battle.box].find(m=>m.id===current.id)
-   byId('info').textContent=(guide?(caught?(caught.partner?"Partner":"Caught")+" · Lv. "+caught.level:'Uncollected')+' · '+current.ability+'\n':'')+
+   byId('info').textContent=(guide?(caught?(caught.partner?"Partner":"Caught")+" · Lv. "+caught.level:registered(current)?'Registered':source(current))+' · '+current.ability+'\n':'')+
     'HP '+s.hp+'   ATK '+s.attack+'   DEF '+s.defence+'\nSP. ATK '+s.specialAttack+'   SP. DEF '+s.specialDefence+'   SPD '+s.speed+
     '\n'+current.moves.join('  /  ')+(guide?'\nLv 6 '+movesAt(current,10)[2]+' · Lv 10 '+movesAt(current,10)[3]:'')
+   if(guide){
+     const evo=current.evolution
+     const parent=db.find(m=>m.evolution?.id===current.id)
+     if(evo||parent)byId('info').append('\n'+(parent?'From '+parent.name+' Lv '+parent.evolution!.level+'  ':'')+(evo?'Lv '+evo.level+' → '+db[evo.id-1].name:''))
+   }
    accept.textContent=guide?(reverse?'Front view':'Rear view'):'Choose '+current.name
    close.hidden=!guide
  }
@@ -84,11 +144,22 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
    draw()
  }
  function key(k:string){
+   if(book.classList.contains('index')){
+     if(k==='B'||k==='Select'){draw();return}
+     if(k==='A'){(cards.children[focus] as HTMLButtonElement)?.click();return}
+     if(k==='L')page--
+     if(k==='R')page++
+     focus+=({Left:-1,Right:1,Up:-5,Down:5} as Record<string,number>)[k]??0
+     if(focus<0){page--;focus+=10}
+     if(focus>=10){page++;focus-=10}
+     index();return
+   }
    if(book.classList.contains('collection')){
      if(['Left','Right','L','R'].includes(k)){solar=!solar;showBadges()}
      else draw()
      return
    }
+   if(owned&&k==='Down'){openIndex();return}
    if(owned&&k==='Up'){showBadges();return}
    if(k==='Left'||k==='L')move(-1)
    if(k==='Right'||k==='R')move(1)

@@ -1768,5 +1768,752 @@
       "speed": 93
     },
     "evolution": null
+  },
+  {
+    "id": 72,
+    "name": "Nibbud",
+    "types": [
+      "Insect",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 71,
+    "ability": "Blossom",
+    "moves": [
+      "Needle",
+      "Seed Toss"
+    ],
+    "stats": {
+      "hp": 39,
+      "attack": 35,
+      "defence": 43,
+      "specialAttack": 45,
+      "specialDefence": 44,
+      "speed": 33
+    },
+    "evolution": {
+      "id": 73,
+      "level": 7
+    }
+  },
+  {
+    "id": 73,
+    "name": "Leafold",
+    "types": [
+      "Insect",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 72,
+    "ability": "Blossom",
+    "moves": [
+      "Needle",
+      "Seed Toss"
+    ],
+    "stats": {
+      "hp": 59,
+      "attack": 55,
+      "defence": 63,
+      "specialAttack": 65,
+      "specialDefence": 64,
+      "speed": 53
+    },
+    "evolution": {
+      "id": 74,
+      "level": 14
+    }
+  },
+  {
+    "id": 74,
+    "name": "Floravelle",
+    "types": [
+      "Insect",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 73,
+    "ability": "Blossom",
+    "moves": [
+      "Needle",
+      "Seed Toss"
+    ],
+    "stats": {
+      "hp": 79,
+      "attack": 75,
+      "defence": 83,
+      "specialAttack": 85,
+      "specialDefence": 84,
+      "speed": 73
+    },
+    "evolution": null
+  },
+  {
+    "id": 75,
+    "name": "Ruskip",
+    "types": [
+      "Beast",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 74,
+    "ability": "Mischief",
+    "moves": [
+      "Scratch",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 46,
+      "attack": 61,
+      "defence": 37,
+      "specialAttack": 35,
+      "specialDefence": 44,
+      "speed": 65
+    },
+    "evolution": {
+      "id": 76,
+      "level": 14
+    }
+  },
+  {
+    "id": 76,
+    "name": "Maskara",
+    "types": [
+      "Beast",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 75,
+    "ability": "Mischief",
+    "moves": [
+      "Scratch",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 66,
+      "attack": 81,
+      "defence": 57,
+      "specialAttack": 55,
+      "specialDefence": 64,
+      "speed": 85
+    },
+    "evolution": null
+  },
+  {
+    "id": 77,
+    "name": "Ziplet",
+    "types": [
+      "Electric",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 76,
+    "ability": "Surge",
+    "moves": [
+      "Spark",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 48,
+      "defence": 33,
+      "specialAttack": 54,
+      "specialDefence": 36,
+      "speed": 62
+    },
+    "evolution": {
+      "id": 78,
+      "level": 12
+    }
+  },
+  {
+    "id": 78,
+    "name": "Stormtalon",
+    "types": [
+      "Electric",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 77,
+    "ability": "Surge",
+    "moves": [
+      "Spark",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 60,
+      "attack": 68,
+      "defence": 53,
+      "specialAttack": 74,
+      "specialDefence": 56,
+      "speed": 82
+    },
+    "evolution": {
+      "id": 79,
+      "level": 24
+    }
+  },
+  {
+    "id": 79,
+    "name": "Voltrion",
+    "types": [
+      "Electric",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 78,
+    "ability": "Surge",
+    "moves": [
+      "Spark",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 80,
+      "attack": 88,
+      "defence": 73,
+      "specialAttack": 94,
+      "specialDefence": 76,
+      "speed": 102
+    },
+    "evolution": null
+  },
+  {
+    "id": 80,
+    "name": "Sporemew",
+    "types": [
+      "Nature",
+      "Toxic"
+    ],
+    "starter": false,
+    "frame": 79,
+    "ability": "Forager",
+    "moves": [
+      "Seed Toss",
+      "Venom Bite"
+    ],
+    "stats": {
+      "hp": 53,
+      "attack": 39,
+      "defence": 43,
+      "specialAttack": 57,
+      "specialDefence": 58,
+      "speed": 40
+    },
+    "evolution": {
+      "id": 81,
+      "level": 16
+    }
+  },
+  {
+    "id": 81,
+    "name": "Morelisk",
+    "types": [
+      "Nature",
+      "Toxic"
+    ],
+    "starter": false,
+    "frame": 80,
+    "ability": "Forager",
+    "moves": [
+      "Seed Toss",
+      "Venom Bite"
+    ],
+    "stats": {
+      "hp": 73,
+      "attack": 59,
+      "defence": 63,
+      "specialAttack": 77,
+      "specialDefence": 78,
+      "speed": 60
+    },
+    "evolution": null
+  },
+  {
+    "id": 82,
+    "name": "Gemdrop",
+    "types": [
+      "Earth",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 81,
+    "ability": "Refraction",
+    "moves": [
+      "Mudslide",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 47,
+      "attack": 35,
+      "defence": 53,
+      "specialAttack": 55,
+      "specialDefence": 49,
+      "speed": 26
+    },
+    "evolution": {
+      "id": 83,
+      "level": 13
+    }
+  },
+  {
+    "id": 83,
+    "name": "Shardscale",
+    "types": [
+      "Earth",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 82,
+    "ability": "Refraction",
+    "moves": [
+      "Mudslide",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 67,
+      "attack": 55,
+      "defence": 73,
+      "specialAttack": 75,
+      "specialDefence": 69,
+      "speed": 46
+    },
+    "evolution": {
+      "id": 84,
+      "level": 26
+    }
+  },
+  {
+    "id": 84,
+    "name": "Prismagon",
+    "types": [
+      "Earth",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 83,
+    "ability": "Refraction",
+    "moves": [
+      "Mudslide",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 87,
+      "attack": 75,
+      "defence": 93,
+      "specialAttack": 95,
+      "specialDefence": 89,
+      "speed": 66
+    },
+    "evolution": null
+  },
+  {
+    "id": 85,
+    "name": "Coalick",
+    "types": [
+      "Fire",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 84,
+    "ability": "Kindle",
+    "moves": [
+      "Ember",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 60,
+      "attack": 65,
+      "defence": 50,
+      "specialAttack": 46,
+      "specialDefence": 36,
+      "speed": 42
+    },
+    "evolution": {
+      "id": 86,
+      "level": 18
+    }
+  },
+  {
+    "id": 86,
+    "name": "Blazetusk",
+    "types": [
+      "Fire",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 85,
+    "ability": "Kindle",
+    "moves": [
+      "Ember",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 80,
+      "attack": 85,
+      "defence": 70,
+      "specialAttack": 66,
+      "specialDefence": 56,
+      "speed": 62
+    },
+    "evolution": null
+  },
+  {
+    "id": 87,
+    "name": "Veilet",
+    "types": [
+      "Spirit",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 86,
+    "ability": "Vigil",
+    "moves": [
+      "Wisp",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 43,
+      "attack": 44,
+      "defence": 48,
+      "specialAttack": 56,
+      "specialDefence": 51,
+      "speed": 34
+    },
+    "evolution": {
+      "id": 88,
+      "level": 17
+    }
+  },
+  {
+    "id": 88,
+    "name": "Wardwisp",
+    "types": [
+      "Spirit",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 87,
+    "ability": "Vigil",
+    "moves": [
+      "Wisp",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 63,
+      "attack": 64,
+      "defence": 68,
+      "specialAttack": 76,
+      "specialDefence": 71,
+      "speed": 54
+    },
+    "evolution": {
+      "id": 89,
+      "level": 28
+    }
+  },
+  {
+    "id": 89,
+    "name": "Revenarch",
+    "types": [
+      "Spirit",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 88,
+    "ability": "Vigil",
+    "moves": [
+      "Wisp",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 83,
+      "attack": 84,
+      "defence": 88,
+      "specialAttack": 96,
+      "specialDefence": 91,
+      "speed": 74
+    },
+    "evolution": null
+  },
+  {
+    "id": 90,
+    "name": "Cogweb",
+    "types": [
+      "Insect",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 89,
+    "ability": "Ratchet",
+    "moves": [
+      "Needle",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 51,
+      "attack": 62,
+      "defence": 63,
+      "specialAttack": 32,
+      "specialDefence": 41,
+      "speed": 39
+    },
+    "evolution": {
+      "id": 91,
+      "level": 16
+    }
+  },
+  {
+    "id": 91,
+    "name": "Brasspinner",
+    "types": [
+      "Insect",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 90,
+    "ability": "Ratchet",
+    "moves": [
+      "Needle",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 71,
+      "attack": 82,
+      "defence": 83,
+      "specialAttack": 52,
+      "specialDefence": 61,
+      "speed": 59
+    },
+    "evolution": null
+  },
+  {
+    "id": 92,
+    "name": "Gillit",
+    "types": [
+      "Water",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 91,
+    "ability": "Ripple",
+    "moves": [
+      "Splash Jet",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 46,
+      "attack": 40,
+      "defence": 39,
+      "specialAttack": 57,
+      "specialDefence": 49,
+      "speed": 47
+    },
+    "evolution": {
+      "id": 93,
+      "level": 14
+    }
+  },
+  {
+    "id": 93,
+    "name": "Rillcrest",
+    "types": [
+      "Water",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 92,
+    "ability": "Ripple",
+    "moves": [
+      "Splash Jet",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 66,
+      "attack": 60,
+      "defence": 59,
+      "specialAttack": 77,
+      "specialDefence": 69,
+      "speed": 67
+    },
+    "evolution": {
+      "id": 94,
+      "level": 26
+    }
+  },
+  {
+    "id": 94,
+    "name": "Tiderake",
+    "types": [
+      "Water",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 93,
+    "ability": "Ripple",
+    "moves": [
+      "Splash Jet",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 86,
+      "attack": 80,
+      "defence": 79,
+      "specialAttack": 97,
+      "specialDefence": 89,
+      "speed": 87
+    },
+    "evolution": null
+  },
+  {
+    "id": 95,
+    "name": "Shrimple",
+    "types": [
+      "Water",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 94,
+    "ability": "Snap",
+    "moves": [
+      "Splash Jet",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 44,
+      "attack": 65,
+      "defence": 52,
+      "specialAttack": 43,
+      "specialDefence": 34,
+      "speed": 61
+    },
+    "evolution": {
+      "id": 96,
+      "level": 18
+    }
+  },
+  {
+    "id": 96,
+    "name": "Reefstriker",
+    "types": [
+      "Water",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 95,
+    "ability": "Snap",
+    "moves": [
+      "Splash Jet",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 64,
+      "attack": 85,
+      "defence": 72,
+      "specialAttack": 63,
+      "specialDefence": 54,
+      "speed": 81
+    },
+    "evolution": null
+  },
+  {
+    "id": 97,
+    "name": "Duneling",
+    "types": [
+      "Earth",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 96,
+    "ability": "Burrow",
+    "moves": [
+      "Mudslide",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 54,
+      "attack": 55,
+      "defence": 46,
+      "specialAttack": 40,
+      "specialDefence": 45,
+      "speed": 29
+    },
+    "evolution": {
+      "id": 98,
+      "level": 18
+    }
+  },
+  {
+    "id": 98,
+    "name": "Gildcoil",
+    "types": [
+      "Earth",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 97,
+    "ability": "Burrow",
+    "moves": [
+      "Mudslide",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 74,
+      "attack": 75,
+      "defence": 66,
+      "specialAttack": 60,
+      "specialDefence": 65,
+      "speed": 49
+    },
+    "evolution": {
+      "id": 99,
+      "level": 30
+    }
+  },
+  {
+    "id": 99,
+    "name": "Sandwyrm",
+    "types": [
+      "Earth",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 98,
+    "ability": "Burrow",
+    "moves": [
+      "Mudslide",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 94,
+      "attack": 95,
+      "defence": 86,
+      "specialAttack": 80,
+      "specialDefence": 85,
+      "speed": 69
+    },
+    "evolution": null
+  },
+  {
+    "id": 100,
+    "name": "Omenrook",
+    "types": [
+      "Shadow",
+      "Spirit"
+    ],
+    "starter": false,
+    "frame": 99,
+    "ability": "Omen",
+    "moves": [
+      "Ambush",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 72,
+      "attack": 67,
+      "defence": 61,
+      "specialAttack": 84,
+      "specialDefence": 75,
+      "speed": 86
+    },
+    "evolution": null
   }
 ]

@@ -43,12 +43,12 @@ i.active{color:#ffac42}
 #book button{position:static;border-radius:5px;line-height:1.5}
 #cards button{width:min(26vw,43dvh);padding:1dvh .2em 2dvh;background:#342542;border:2px solid #765573}
 #cards button[aria-pressed=true]{border-color:#ffdc85;box-shadow:0 0 0 3px #ae6234;background:#543447}
-#cards i{display:block;position:static;transform:none;margin:auto;width:min(21vw,26dvh);aspect-ratio:1;background-size:300% 2400%;image-rendering:pixelated}
+#cards i{display:block;position:static;transform:none;margin:auto;width:min(21vw,26dvh);aspect-ratio:1;background-size:300% 3400%;image-rendering:pixelated}
 #cards small{display:block;position:static;font-size:.85em;margin-top:.4em}
 #info{margin:3dvh auto 2dvh;white-space:pre-line;color:#fff6df}
 #book #accept,#book #closeBook{padding:1.6dvh 2em;border:2px solid #ffd678;background:#743649;margin:0 .6em;min-height:40px}
 body:has(#book:not([hidden])) #pad>button:not(#full),body:has(#book:not([hidden])) #cross{display:none}
-#book.guide #cards button:first-child,#book.guide #cards button:last-child{width:12vw;background:transparent;border:none;font-size:2em}
+#book.guide:not(.index) #cards button:first-child,#book.guide:not(.index) #cards button:last-child{width:12vw;background:transparent;border:none;font-size:2em}
 #book.guide #info{margin:1.4dvh auto}
 #book.guide header{margin:4dvh auto 2dvh}
 #battle{position:fixed;inset:0;background:url(/art/clearing.png) center/100% 100%;font-size:clamp(9px,2.45vmin,18px);line-height:1.45}
@@ -58,7 +58,7 @@ body:has(#battle:not([hidden])) :is(#back,#full,#pad>button,#cross){display:none
 #lead{right:5%;bottom:27%}
 #battle aside{min-width:25vw}
 progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em 0}
-#foe,#ally{position:absolute;aspect-ratio:1;image-rendering:pixelated;background-size:300% 2400%;animation:bob 1.8s steps(4) infinite alternate}
+#foe,#ally{position:absolute;aspect-ratio:1;image-rendering:pixelated;background-size:300% 3400%;animation:bob 1.8s steps(4) infinite alternate}
 #foe{width:34vmin;left:calc(74% - 17vmin);bottom:46%;background-image:url(/art/front.png);--dir:-15%}
 #ally{width:40vmin;left:calc(26% - 20vmin);bottom:25%;background-image:url(/art/back.png);--dir:15%}
 @keyframes bob{to{translate:0 -1vmin}}
@@ -91,7 +91,7 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 @keyframes bindPrism{16%{background-position:50% 50%}32%{background-position:100% 50%}48%{background-position:0 100%}64%{background-position:50% 100%}80%{background-position:100% 100%}}
 @media(orientation:portrait){#slots{flex-direction:column;align-items:center;top:40%}}
 #actions button:has(.memberPose){display:flex;align-items:center;text-align:left;gap:.7em;font-size:clamp(8px,2vmin,16px);padding:.2em .6em}
-.memberPose{flex:none;width:8vmin;aspect-ratio:1;background:url(/art/front.png) 0 0/300% 2400%;image-rendering:pixelated}
+.memberPose{flex:none;width:8vmin;aspect-ratio:1;background:url(/art/front.png) 0 0/300% 3400%;image-rendering:pixelated}
 @media(max-aspect-ratio:16/10){#battle.team #commands{left:3%;right:3%}}
 #battle.underground:not(.team){background-image:url(/art/cavern.png)}
 #battle.volcano:not(.team){background-image:url(/art/caldera.png)}
@@ -126,3 +126,14 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 .sunIcon{width:27dvh;height:32dvh;background:url(/art/vault.png) 2% 93%/345% auto no-repeat}
 #book.collection #cards{position:relative}
 #book.collection #cards #changeBadge{position:absolute;top:32%;left:65%;width:20vw;background:#342542;border:2px solid #ffd678;font-size:1em;padding:1em .2em}
+#book #browse,#book.index #info button{background:#254569;border:2px solid #ffd678;padding:.8em}
+#book.index header{margin:3dvh auto max(7dvh,32px)}
+#book.index #cards{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6dvh;width:min(88vw,154dvh);margin:auto;min-height:49dvh}
+#book.index #cards button{width:100%;background:#30233c;border:2px solid #706287;font-size:.88em;padding:.4em .1em}
+#book.index #cards .caught{background:#184b49;color:#acf5c1}
+#book.index #cards .selected,#book.index #cards button:hover{border-color:#ffda79}
+#book.index #cards i{width:18dvh;background-image:url(/art/front.png)}
+#book.index #info{margin:2dvh auto}
+#book.index #info button{margin:0 .4em}
+#book.index #info [aria-pressed=true]{background:#854632}
+@media(max-height:400px){#book.guide:not(.index) #cards i{width:20dvh}}

@@ -55,3 +55,11 @@ Search the green sand in the side chambers for Urnlet and Shroubat (levels 14–
 From Bramblevale's west pass, follow the paved road east through Sunfall. Solara's turquoise inn heals your team, and the striped bazaar sells prisms and potions. The road between them leads to the Sun Arena. Challenge Scout Ivo, Ranger Suri and Warden Azra, with team leaders at levels 16, 18 and 21. Defeat Azra to earn the Sun Badge and recruit Solflare. Victory progress saves separately from Saltwick's Tide Arena.
 
 Find Scorchit and Prickroll in the orange dunes. Open Select → Badges and tap Sun or Wave to switch between arena records. Run node solara.test.mjs to check the road, inn, arena and rewards.
+
+### Field guide index
+
+Open Select → Index to browse ten species per page. Use All, Registered or Missing, then tap a sprite to inspect it. The guide shows where to find missing species and the levels for evolutions. Keyboard players can use Down to open the index, arrows to select, Q/E to turn pages, Z to inspect and X to return.
+
+Registration is permanent within each save slot, including after evolution. Older saves start with the chosen starter and species currently in the party and storage. Previously evolved forms absent from the save may need to be collected again.
+
+Run node index.test.mjs to test evolution history and the small landscape layout.

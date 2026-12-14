@@ -22,6 +22,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  let cancel:(()=>void)|undefined
  const box:Member[]=[]
  const flags=new Set<string>()
+ const registered=new Set<number>()
  let duel=''
  let lineup:Member[]=[]
  let round=0
@@ -35,9 +36,10 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  const wallet={coins:80,prisms:8,potions:3}
  const save=()=>{
+   for(const m of [...party,...box])registered.add(m.id)
    try{
      localStorage.setItem(saveKey('party'),JSON.stringify(party))
-     localStorage.setItem(saveKey('bag'),JSON.stringify({...wallet,box,flags:[...flags]}))
+     localStorage.setItem(saveKey('bag'),JSON.stringify({...wallet,box,registered:[...registered],flags:[...flags]}))
    }catch{get('slots').textContent='Save failed · check browser storage'}
  }
  function start(id:number){
@@ -48,12 +50,15 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      if(stored.length<=6&&stored.some(m=>m.hp>0)&&stored.every(valid))party.push(...stored)
      const bag=JSON.parse(read(saveKey('bag'))||'null')
      if(bag){
+       if(Array.isArray(bag.registered))for(const n of bag.registered)
+         if(Number.isInteger(n)&&db[n-1])registered.add(n)
        if(Array.isArray(bag.flags))bag.flags.forEach((key:string)=>flags.add(key))
        if(Array.isArray(bag.box)&&bag.box.every(valid))box.push(...bag.box)
        for(const key of ['coins','potions','prisms'] as const)
          if(Number.isSafeInteger(bag[key])&&bag[key]>=0)wallet[key]=bag[key]
      }
    }catch{}
+   registered.add(id)
    if(!party.length)party.push(create(id,5))
    if(![...party,...box].some(m=>m.partner)){
      const starter=party.find(m=>m.id===id)
@@ -63,7 +68,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/23+'%'
+   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/33+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
@@ -270,7 +275,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/23+'%'
+     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/33+'%'
      b.prepend(pose)
    })
  }
@@ -415,5 +420,5 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    panel.hidden=false
    render();main('Wild '+name(wild)+' appeared!')
  }
- return {flags,reward,challenge,party,box,shop,start,team,heal,step,key,get active(){return !panel.hidden}}
+ return {registered,flags,reward,challenge,party,box,shop,start,team,heal,step,key,get active(){return !panel.hidden}}
 }
