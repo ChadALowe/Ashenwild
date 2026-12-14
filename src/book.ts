@@ -18,6 +18,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
    const list=guide?db:starters
    const current=list[cursor]
    book.classList.toggle('guide',guide)
+   book.classList.toggle('wave',guide&&battle.flags.has('wave'))
    book.querySelector('header')!.textContent=guide?'Field guide · '+(cursor+1)+' / '+db.length:'Choose your starter'
    cards.replaceChildren()
    for(const [index,m] of list.entries()){
@@ -25,7 +26,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      const button=document.createElement('button')
      const art=document.createElement('i')
      art.style.backgroundImage='url(./art/'+(reverse?'back':'front')+'.png)'
-     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/18)+'%'
+     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/19)+'%'
      const type=document.createElement('small')
      type.textContent=m.types.join(' / ')
      type.style.color=({Nature:'#a9ef92',Water:'#8deaff',Fire:'#ffb177'} as Record<string,string>)[m.types[0]]??'#e6c4ff'

@@ -1,3 +1,4 @@
+import {nextContender} from './arena'
 import {cindercrest} from './cinder'
 import {cavern} from './cave'
 import {slots} from "./saves"
@@ -60,6 +61,7 @@ class Valley extends Phaser.Scene {
     this.load.json("species","./data/monsters.json")
     for(const pose of ["front","back"])this.load.spritesheet(pose,"./art/"+pose+".png",{frameWidth:96,frameHeight:96})
     this.load.json('south','./maps/saltwick.json')
+    this.load.image('arena','./art/arena.png')
     this.load.image('coast','./art/coast.png')
     this.load.json("north" ,"./maps/route1.json")
     this.load.json("rooms","./maps/rooms.json")
@@ -86,16 +88,16 @@ class Valley extends Phaser.Scene {
     const coast=appendCoast(map,south)
     const zone=el("zone")
     const {world,hero:outside,clear:walk,width,height,reset,animate}=buildWorld(this,map)
-    const battle=battles(this.cache.json.get("species"),chime,()=>{cave.leave();reset()})
+    const battle=battles(this.cache.json.get("species"),chime,()=>{room.leave();cave.leave();reset()})
     const echo=cavern(this,this.cache.json.get("echo"),battle.flags)
     const cinder=cindercrest(this,this.cache.json.get("region"),battle.flags)
     let cave=echo
     guide=fieldGuide(this.cache.json.get("species"),chime,battle)
-    const room=interior(this)
+    const room=interior(this,battle.flags)
     const targets=interactions(this.cache.json.get("map"),this.cache.json.get("rooms"))
     for(const a of targets)a.y+=offset
     for(const [kind,x,row] of south.objects){
-      if(kind==='lodge'||kind==='fish'){
+      if(kind==='arena'||kind==='lodge'||kind==='fish'){
         const room=this.cache.json.get('rooms')[kind]
         targets.push({room,x,y:coast.start+row+1,label:'Enter '+room.name})
       }
@@ -158,6 +160,11 @@ class Valley extends Phaser.Scene {
           if(kind==='enter'||kind==='east'){cave=kind==='east'?cinder:echo;cave.enter();face=4}
           if(kind==='pass'){cave.leave();face=8;outside.setFlipX(true)}
           if(kind==='sign')lines=['Saltwick lies south. Search the grass for three tide creatures.']
+          if(kind==='tide'){
+            const c=nextContender(battle.flags)
+            if(c)battle.challenge(c.key)
+            else lines=['The Wave Badge is yours. Orcrown will follow you beyond these waters.']
+          }
           if(kind==='cast'){speaker='Fishing';cast=900+Math.random()*1800}
           if(kind==='beacon'){
             const caught=new Set([...battle.party,...battle.box].map(m=>m.id))

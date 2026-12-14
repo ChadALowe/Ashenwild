@@ -61,6 +61,9 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
       if(!fill&&(code==='w'||type==='inlet'))shore.push(part)
     }
   }))
+  const arena=scene.textures.get('arena')
+  arena.add(53,0,0,759,478,462)
+  arena.add(54,0,878,780,340,440)
   const coast=scene.textures.get("coast")
   coast.add(50,0,0,730,380,524)
   coast.add(51,0,385,755,410,475)
@@ -88,7 +91,7 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
         .setOrigin(.5,1).setDisplaySize(5*tile,3*tile*52/184))
       continue
     }
-    const sprite=scene.add.image(cx,(y+1)*tile,frame>=50?'coast':frame>=40?'forest':frame>=16?'details':'terrain',
+    const sprite=scene.add.image(cx,(y+1)*tile,frame===53?'arena':frame>=50?'coast':frame>=40?'forest':frame>=16?'details':'terrain',
       kind==='fence'?'railFence':frame).setOrigin(.5,1)
       .setDisplaySize(size*tile,kind==='fence'?tile*.8:size*tile)
     if(kind==='ripple')ripples.push(sprite)

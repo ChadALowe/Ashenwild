@@ -25,3 +25,9 @@ Follow the south road out of Bramblevale. Catch Reefclaw, Pearluff and Astrayle 
 Stand next to the sea south of the inn. Press A to cast, wait for the bite prompt, then press A within 2.4 seconds to reel in a level 8–11 Flarefin, Inkant or Surgeel. Press B to cancel. No bait is required. Use a capture prism during battle to keep your catch.
 
 Enter the inn and talk to Mira to heal. Finn at the fish market sells prisms and potions. Run `node fishing.test.mjs` to check the mobile fishing and indoor interactions.
+
+### Tide Arena
+
+Follow the path between the lighthouse and Saltwick Inn to the blue dome. Walk up to the trainer and press A to challenge Deckhand Kit (level 9), Navigator Ren (level 11) and Captain Nerida (level 14), in order. Victories are saved individually, so you can visit the inn between fights. Trainer monsters cannot be captured.
+
+Beat Nerida to earn the Wave Badge in your field guide and receive Orcrown in your party or storage. Find Clawfort in Route 2 grass and fish for Kelphin on Saltwick's shore. Run `node arena.test.mjs` to check the challenge and saved rewards.

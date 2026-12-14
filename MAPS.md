@@ -68,3 +68,5 @@ Run node cinder.test.mjs for the region quest and node ash.test.mjs for a contro
 Edit public/maps/saltwick.json. The map joins the southern edge of Bramblevale at columns 21–23. Keep each row 45 cells wide. Coordinates start at the upper left of the coastal map. The townRow value sets the boundary between the Tideway and Saltwick.
 
 The beacon, lodge and fish props use five-cell sprites anchored at the bottom center. Place a walkable tile immediately below each entrance. The zones array defines grass rectangles by left, top, width and height. Run node coast.test.mjs with the built game served on port 5173 to check paths, the lighthouse survey and a capture.
+
+Tide Arena occupies a five-cell-wide plot centered at (17, 21) in Saltwick. Keep the entrance at (17, 22) clear. The arena room uses the existing interior grid and generated banners from public/art/arena.png. The trainer sequence is defined in src/arena.ts.

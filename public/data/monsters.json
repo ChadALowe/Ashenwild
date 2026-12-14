@@ -1408,5 +1408,77 @@
       "speed": 92
     },
     "evolution": null
+  },
+  {
+    "id": 57,
+    "name": "Clawfort",
+    "types": [
+      "Water",
+      "Metal"
+    ],
+    "frame": 56,
+    "starter": false,
+    "ability": "Shell Wall",
+    "moves": [
+      "Splash Jet",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 68,
+      "attack": 80,
+      "defence": 91,
+      "specialAttack": 42,
+      "specialDefence": 47,
+      "speed": 35
+    },
+    "evolution": null
+  },
+  {
+    "id": 58,
+    "name": "Kelphin",
+    "types": [
+      "Water",
+      "Nature"
+    ],
+    "frame": 57,
+    "starter": false,
+    "ability": "Drift",
+    "moves": [
+      "Splash Jet",
+      "Leaf Lash"
+    ],
+    "stats": {
+      "hp": 62,
+      "attack": 52,
+      "defence": 52,
+      "specialAttack": 80,
+      "specialDefence": 74,
+      "speed": 70
+    },
+    "evolution": null
+  },
+  {
+    "id": 59,
+    "name": "Orcrown",
+    "types": [
+      "Water",
+      "Light"
+    ],
+    "frame": 58,
+    "starter": false,
+    "ability": "Majesty",
+    "moves": [
+      "Splash Jet",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 86,
+      "attack": 71,
+      "defence": 60,
+      "specialAttack": 88,
+      "specialDefence": 72,
+      "speed": 65
+    },
+    "evolution": null
   }
 ]

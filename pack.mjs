@@ -17,7 +17,7 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
 })){
  boxes.push(...(side==="front"?[[4,130,510,441],[560,220,870,440],[950,20,1536,445]]:[[25,600,490,963],[578,705,890,942],[969,520,1521,969]]))
  boxes.push(...(side==="front"?[[118,66,363,250],[420,0,840,274],[910,85,1117,251],[23,255,432,584],[470,359,765,588],[797,274,1238,585]]:[[108,636,329,855],[412,589,805,868],[916,685,1119,859],[16,865,426,1235],[464,984,765,1227],[811,872,1231,1230]]))
- const data=await page.evaluate(async({boxes,url,extra,ash,sheets,side,coast,angling})=>{
+ const data=await page.evaluate(async({boxes,url,extra,ash,sheets,side,coast,angling,arena})=>{
  const poses=await Promise.all(sheets.map(async src=>{const im=new Image();im.src=src;await im.decode();return im}))
  for(const [n,rows] of [[0,86,172,255,346,432,520],[1,84,171,255,340,426,520],[2,83,166,256,342,425,520]].entries()){
    for(let i=0;i<(n===2?8:9);i++){
@@ -34,14 +34,17 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
  const fish=new Image();fish.src=angling;await fish.decode()
  const y=side==="front"?0:512
  for(const x of [0,512,1024])boxes.push([x,y,x+512,y+512])
- const atlas=document.createElement('canvas');atlas.width=288;atlas.height=1824
+ const tide=new Image();tide.src=arena;await tide.decode()
+ const [top,end]=side==="front"?[0,390]:[391,758]
+ for(const [l,r] of [[0,440],[440,800],[800,1254]])boxes.push([l,top,r,end])
+ const atlas=document.createElement('canvas');atlas.width=288;atlas.height=1920
  const ctx=atlas.getContext('2d');ctx.imageSmoothingQuality='high'
  boxes.forEach(([x,y,r,b],i)=>{
    const w=r-x,h=b-y,k=92/Math.max(w,h),a=Math.round(w*k),d=Math.round(h*k)
-   ctx.drawImage(i>=53?fish:i>=50?sea:i>=24?poses[Math.floor((i-24)/9)]:i>=18?fire:i>=15?cave:image,x,y,w,h,i%3*96+Math.floor((96-a)/2),Math.floor(i/3)*96+94-d,a,d)
+   ctx.drawImage(i>=56?tide:i>=53?fish:i>=50?sea:i>=24?poses[Math.floor((i-24)/9)]:i>=18?fire:i>=15?cave:image,x,y,w,h,i%3*96+Math.floor((96-a)/2),Math.floor(i/3)*96+94-d,a,d)
  })
  return atlas.toDataURL().split(',')[1]
- },{boxes,side,angling:"data:image/png;base64,"+fs.readFileSync("sources/angling.png","base64"),coast:"data:image/png;base64,"+fs.readFileSync("public/art/coast.png","base64"),sheets:['grove','tide','forge'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),ash:"data:image/png;base64,"+fs.readFileSync("sources/cinder.png","base64"),extra:"data:image/png;base64,"+fs.readFileSync("sources/depths.png","base64"),url:'data:image/png;base64,'+fs.readFileSync('sources/'+side+'.png','base64')})
+ },{boxes,side,arena:"data:image/png;base64,"+fs.readFileSync("public/art/arena.png","base64"),angling:"data:image/png;base64,"+fs.readFileSync("sources/angling.png","base64"),coast:"data:image/png;base64,"+fs.readFileSync("public/art/coast.png","base64"),sheets:['grove','tide','forge'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),ash:"data:image/png;base64,"+fs.readFileSync("sources/cinder.png","base64"),extra:"data:image/png;base64,"+fs.readFileSync("sources/depths.png","base64"),url:'data:image/png;base64,'+fs.readFileSync('sources/'+side+'.png','base64')})
  fs.writeFileSync('public/art/'+side+'.png',Buffer.from(data,'base64'))
 }
 await browser.close()

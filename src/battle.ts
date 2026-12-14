@@ -1,3 +1,4 @@
+import {contenders} from './arena'
 import {movesAt,element,ailments,multiplier,habitats} from './combat'
 import {saveKey,read} from './saves'
 import type {Species} from './book'
@@ -52,7 +53,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/18+'%'
+   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/19+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
@@ -148,6 +149,16 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      setTimeout(()=>get('ally').classList.remove('hit'),450)
      result=old+' evolved into '+name(m)+'!'
    }
+   const contender=contenders.find(c=>c.key===duel)
+   if(contender&&!flags.has(duel)){
+     flags.add(duel)
+     result=contender.trainer+' defeated! Next challenger ready.'
+     if(duel==='wave'){
+       const full=party.length>=6
+       ;(full?box:party).push(create(contender.id,contender.level))
+       result='Wave Badge earned! Orcrown joined '+(full?'storage':'your party')+'!'
+     }
+   }
    if(duel==='vale'){
      flags.add('vale');wallet.potions+=3
      result='Vale yields! +3 potions. Face Geodread up north.'
@@ -234,7 +245,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/18+'%'
+     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/19+'%'
      b.prepend(pose)
    })
  }
@@ -330,6 +341,15 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  function challenge(kind:string){
    status.clear()
    duel=kind
+   const contender=contenders.find(c=>c.key===kind)
+   if(contender){
+     panel.classList.remove('volcano','underground','team')
+     panel.classList.add('shore')
+     wild=create(contender.id,contender.level)
+     panel.hidden=false
+     render();main(contender.trainer+' sends out '+name(wild)+'!')
+     return
+   }
    panel.classList.remove('shore')
    const hot=kind==='vale'||kind==='sentinel'
    panel.classList.toggle('volcano',hot)

@@ -1,6 +1,7 @@
+import {nextContender} from './arena'
 import type Phaser from 'phaser'
 import {tile as t,type Village} from './grid'
-type Room={name:string,npc:number,speaker:string,lines:string[],floor:number,items:number[][]}
+type Room={arena?:boolean,name:string,npc:number,speaker:string,lines:string[],floor:number,items:number[][]}
 type Target={kind?:string,x:number,y:number,label:string,room?:Room,exit?:boolean,lines?:string[]}
 const locals=[
  ['Alden','Mill pond looks clear, but even the ducks have left.','Try the western bridge. You can see the old wheel from there.'],
@@ -20,7 +21,7 @@ export function interactions(map:Village,rooms:Record<string,Room>){
  }
  return targets
 }
-export function interior(scene:Phaser.Scene){
+export function interior(scene:Phaser.Scene,flags:Set<string>){
  const atlas=scene.textures.get('inside')
  const crops=[[44,42,248,248],[349,41,250,250],[650,38,260,254],[957,38,259,254]]
  for(let i=0;i<16;i++){
@@ -33,6 +34,7 @@ export function interior(scene:Phaser.Scene){
  let active=false
  let targets:Target[]=[]
  const blocked=new Set<number>()
+ let refresh=()=>{}
  function enter(room:Room){
    active=true
    layer.remove(actor)
@@ -50,12 +52,23 @@ export function interior(scene:Phaser.Scene){
      blocked.add(y*13+x)
      blocked.add((y-1)*13+x)
    }
-   layer.add(scene.add.image(6.5*t,5.45*t,'people',room.npc).setScale(.31).setOrigin(.5,1))
+   if(room.arena){
+     for(const x of [3,10])layer.add(scene.add.image(x*t,2*t,'arena',54).setDisplaySize(2*t,2.6*t))
+   }
+   const host=scene.add.image(6.5*t,5.45*t,'people',room.npc).setScale(.31).setOrigin(.5,1)
+   layer.add(host)
    blocked.add(5*13+6)
    blocked.add(6*13+6)
    actor.setPosition(6.5*t,8.6*t)
    layer.add(actor)
+   refresh=()=>{}
    targets=[{x:6,y:9,label:'Leave '+room.name,exit:true},{x:6,y:5,label:room.speaker,lines:room.lines}]
+   if(room.arena)refresh=()=>{
+     const c=nextContender(flags)
+     host.setFrame(c?.sprite??room.npc)
+     targets[1].kind='tide'
+     targets[1].label=c?c.trainer+' · Lv '+c.level:'Wave Badge · Champion'
+   }
  }
  function clear(x:number,y:number){
    return x>16&&x<13*t-16&&y>2.35*t&&y<9.6*t&&[-14,14].every(dx=>
@@ -65,7 +78,7 @@ export function interior(scene:Phaser.Scene){
    const s=Math.floor(Math.min(w/13,h/11))/t
    layer.setScale(s).setPosition(Math.round((w-13*t*s)/2),Math.round((h-11*t*s)/2))
  }
- return {layer,actor,enter,clear,layout,get active(){return active},get targets(){return targets},leave(){active=false}}
+ return {layer,actor,enter,clear,layout,get active(){return active},get targets(){refresh();return targets},leave(){active=false}}
 }
 export function nearby(list:Target[],p:{x:number,y:number}){
  const dist=(a:Target)=>Math.hypot(p.x/t-a.x-.5,p.y/t-a.y-.65)

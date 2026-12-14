@@ -1,7 +1,7 @@
 export const tile=64
 // Atlas index, display width in cells, solid footprint width and height.
 export const props:Record<string,number[]>={
-  beacon:[50,5,3,4],lodge:[51,5,5,4],fish:[52,5,5,4],
+  arena:[53,5,5,4],beacon:[50,5,3,4],lodge:[51,5,5,4],fish:[52,5,5,4],
   cave:[40,7,7,6],cliff:[41,5,5,4],rune:[42,2,1,1],elder:[43,5,3,2],
   fir:[44,4,1,1],gold:[45,4,1,1],caps:[46,1,0,0],wild:[47,1,0,0],log:[48,3,3,1],
   fence:[16,1,1,1],sign:[17,1,1,1],lamp:[18,2,1,1],rock:[19,1,1,1],

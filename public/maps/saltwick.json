@@ -22,10 +22,10 @@
     "wwwwwwww.................===.........wwwwwwww",
     "wwwwwwww.................===.........wwwwwwww",
     "wwwwwwww.................===.........wwwwwwww",
-    "wwwwwwww.................===.........wwwwwwww",
-    "wwwwwwww.................===.........wwwwwwww",
-    "wwwwwwww.................===.........wwwwwwww",
-    "wwwwwwww.................===.........wwwwwwww",
+    "wwwwwwww........===......===.........wwwwwwww",
+    "wwwwwwww........===......===.........wwwwwwww",
+    "wwwwwwww........===......===.........wwwwwwww",
+    "wwwwwwww........===......===.........wwwwwwww",
     "wwwwwwww....====================.....wwwwwwww",
     "wwwwwwww....====================.....wwwwwwww",
     "wwwwwwww....====================.....wwwwwwww",
@@ -285,16 +285,6 @@
     ],
     [
       "oak",
-      17,
-      19
-    ],
-    [
-      "bluebell",
-      18,
-      19
-    ],
-    [
-      "oak",
       28,
       19
     ],
@@ -427,6 +417,11 @@
       "fence",
       26,
       29
+    ],
+    [
+      "arena",
+      17,
+      21
     ]
   ],
   "zones": [
