@@ -19,3 +19,9 @@ Run `node roster.test.mjs` to check collection paths and learnsets. Browser test
 ## Saltwick
 
 Follow the south road out of Bramblevale. Catch Reefclaw, Pearluff and Astrayle in Route 2 grass. Speak to the lighthouse keeper with all three in your party or storage to receive five prisms. The inn heals your team and the fish market sells supplies.
+
+### Fishing in Saltwick
+
+Stand next to the sea south of the inn. Press A to cast, wait for the bite prompt, then press A within 2.4 seconds to reel in a level 8–11 Flarefin, Inkant or Surgeel. Press B to cancel. No bait is required. Use a capture prism during battle to keep your catch.
+
+Enter the inn and talk to Mira to heal. Finn at the fish market sells prisms and potions. Run `node fishing.test.mjs` to check the mobile fishing and indoor interactions.

@@ -52,7 +52,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/17+'%'
+   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/18+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
@@ -234,7 +234,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/17+'%'
+     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/18+'%'
      b.prepend(pose)
    })
  }
@@ -330,6 +330,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  function challenge(kind:string){
    status.clear()
    duel=kind
+   panel.classList.remove('shore')
    const hot=kind==='vale'||kind==='sentinel'
    panel.classList.toggle('volcano',hot)
    wild=kind==='vale'?create(20,9):kind==='sentinel'?create(24,13):kind==='trainer'?create(16,4):create(18,7)
@@ -338,15 +339,16 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    panel.hidden=false
    render();main(kind==='vale'?'Vale sends out Noctveil!':kind==='sentinel'?'Geodread wakes!':kind==='trainer'?'Mara sends out Rivolt!':'Guardian Ferrivore charges!')
  }
- function step(cave=false,hot=false,coast=false){
-   if(cooldown>0){cooldown--;return}
-   if(Math.random()>.27)return
+ function step(cave=false,hot=false,coast=false,fishing=false){
+   if(!fishing&&cooldown>0){cooldown--;return}
+   if(!fishing&&Math.random()>.27)return
    duel=""
    panel.classList.toggle("underground",cave)
    panel.classList.toggle('volcano',hot)
    status.clear()
-   const pool=coast?habitats.coast:hot?habitats.caldera:cave?habitats.depths:habitats.grove
-   wild=create(pool[Math.floor(Math.random()*pool.length)],(coast?6:hot?7:2)+Math.floor(Math.random()*4))
+   panel.classList.toggle('shore',coast)
+   const pool=fishing?habitats.fishing:coast?habitats.coast:hot?habitats.caldera:cave?habitats.depths:habitats.grove
+   wild=create(pool[Math.floor(Math.random()*pool.length)],(fishing?8:coast?6:hot?7:2)+Math.floor(Math.random()*4))
    panel.classList.remove('team')
    panel.hidden=false
    render();main('Wild '+name(wild)+' appeared!')

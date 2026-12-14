@@ -3,5 +3,7 @@
  "home":{"name":"Hearth Cottage","npc":15,"speaker":"Fern","lines":["I heard a whistle under the bridge. Three notes, then silence.","My brother used to whistle like that. He went missing last winter."],"floor":0,"items":[[4,1,3],[6,3,2],[7,6,3],[5,11,3],[14,9,6],[6,1,7]]},
  "clinic":{"name":"Briar Apothecary","npc":13,"speaker":"Nessa","lines":["See the dark streaks on these leaves? They grew beside the mill.","Keep your monsters away from that water until I know more."],"floor":1,"items":[[9,1,3],[9,3,3],[4,10,3],[6,12,3],[8,2,6],[6,11,7]]},
  "shop":{"name":"Orchard Market","npc":12,"speaker":"Pip","lines":["The apples are from the hills. I won't sell anything grown downstream.","Tell Hollis I saved a crate for him."],"floor":0,"items":[[11,1,3],[11,3,3],[5,10,3],[11,11,6],[8,2,6],[6,9,7]]},
- "bakery":{"name":"Bridge Bakery","npc":14,"speaker":"Bram","lines":["First batch is free if you tell me what happened at the mill.","No flour tomorrow means no bread by Friday."],"floor":0,"items":[[13,1,3],[7,4,3],[10,10,3],[10,12,3],[14,2,7],[8,10,6]]}
+ "bakery":{"name":"Bridge Bakery","npc":14,"speaker":"Bram","lines":["First batch is free if you tell me what happened at the mill.","No flour tomorrow means no bread by Friday."],"floor":0,"items":[[13,1,3],[7,4,3],[10,10,3],[10,12,3],[14,2,7],[8,10,6]]},
+ "lodge":{"name":"Saltwick Inn","npc":15,"speaker":"Mira","lines":["Your party is rested. Try casting from the shore south of the inn."],"floor":0,"items":[[4,1,3],[4,3,3],[7,8,3],[5,11,3],[6,1,7],[14,10,7]]},
+ "fish":{"name":"Fish Market","npc":12,"speaker":"Finn","lines":["Press A at the shore to cast. Wait for a bite, then press A again. Need supplies?"],"floor":1,"items":[[10,1,3],[10,3,3],[13,8,3],[13,11,3],[10,1,7],[10,11,7],[6,9,7]]}
 }

@@ -1336,5 +1336,77 @@
       "speed": 85
     },
     "evolution": null
+  },
+  {
+    "id": 54,
+    "name": "Flarefin",
+    "types": [
+      "Water",
+      "Fire"
+    ],
+    "frame": 53,
+    "starter": false,
+    "ability": "Steam Veil",
+    "moves": [
+      "Splash Jet",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 56,
+      "attack": 45,
+      "defence": 47,
+      "specialAttack": 78,
+      "specialDefence": 57,
+      "speed": 63
+    },
+    "evolution": null
+  },
+  {
+    "id": 55,
+    "name": "Inkant",
+    "types": [
+      "Water",
+      "Mind"
+    ],
+    "frame": 54,
+    "starter": false,
+    "ability": "Moon Ink",
+    "moves": [
+      "Splash Jet",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 62,
+      "attack": 40,
+      "defence": 51,
+      "specialAttack": 88,
+      "specialDefence": 79,
+      "speed": 44
+    },
+    "evolution": null
+  },
+  {
+    "id": 56,
+    "name": "Surgeel",
+    "types": [
+      "Water",
+      "Electric"
+    ],
+    "frame": 55,
+    "starter": false,
+    "ability": "High Voltage",
+    "moves": [
+      "Splash Jet",
+      "Spark"
+    ],
+    "stats": {
+      "hp": 61,
+      "attack": 73,
+      "defence": 46,
+      "specialAttack": 72,
+      "specialDefence": 50,
+      "speed": 92
+    },
+    "evolution": null
   }
 ]

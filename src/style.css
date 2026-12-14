@@ -43,7 +43,7 @@ i.active{color:#ffac42}
 #book button{position:static;border-radius:5px;line-height:1.5}
 #cards button{width:min(26vw,43dvh);padding:1dvh .2em 2dvh;background:#342542;border:2px solid #765573}
 #cards button[aria-pressed=true]{border-color:#ffdc85;box-shadow:0 0 0 3px #ae6234;background:#543447}
-#cards i{display:block;position:static;transform:none;margin:auto;width:min(21vw,26dvh);aspect-ratio:1;background-size:300% 1800%;image-rendering:pixelated}
+#cards i{display:block;position:static;transform:none;margin:auto;width:min(21vw,26dvh);aspect-ratio:1;background-size:300% 1900%;image-rendering:pixelated}
 #cards small{display:block;position:static;font-size:.85em;margin-top:.4em}
 #info{margin:3dvh auto 2dvh;white-space:pre-line;color:#fff6df}
 #book #accept,#book #closeBook{padding:1.6dvh 2em;border:2px solid #ffd678;background:#743649;margin:0 .6em;min-height:40px}
@@ -58,7 +58,7 @@ body:has(#battle:not([hidden])) :is(#back,#full,#pad>button,#cross){display:none
 #lead{right:5%;bottom:27%}
 #battle aside{min-width:25vw}
 progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em 0}
-#foe,#ally{position:absolute;aspect-ratio:1;image-rendering:pixelated;background-size:300% 1800%;animation:bob 1.8s steps(4) infinite alternate}
+#foe,#ally{position:absolute;aspect-ratio:1;image-rendering:pixelated;background-size:300% 1900%;animation:bob 1.8s steps(4) infinite alternate}
 #foe{width:34vmin;left:calc(74% - 17vmin);bottom:46%;background-image:url(/art/front.png);--dir:-15%}
 #ally{width:40vmin;left:calc(26% - 20vmin);bottom:25%;background-image:url(/art/back.png);--dir:15%}
 @keyframes bob{to{translate:0 -1vmin}}
@@ -91,7 +91,7 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 @keyframes bindPrism{16%{background-position:50% 50%}32%{background-position:100% 50%}48%{background-position:0 100%}64%{background-position:50% 100%}80%{background-position:100% 100%}}
 @media(orientation:portrait){#slots{flex-direction:column;align-items:center;top:40%}}
 #actions button:has(.memberPose){display:flex;align-items:center;text-align:left;gap:.7em;font-size:clamp(8px,2vmin,16px);padding:.2em .6em}
-.memberPose{flex:none;width:8vmin;aspect-ratio:1;background:url(/art/front.png) 0 0/300% 1800%;image-rendering:pixelated}
+.memberPose{flex:none;width:8vmin;aspect-ratio:1;background:url(/art/front.png) 0 0/300% 1900%;image-rendering:pixelated}
 @media(max-aspect-ratio:16/10){#battle.team #commands{left:3%;right:3%}}
 #battle.underground:not(.team){background-image:url(/art/cavern.png)}
 #battle.volcano:not(.team){background-image:url(/art/caldera.png)}
@@ -110,3 +110,4 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
  #book.guide #cards i{width:22dvh}
  #book.guide #info{line-height:1.4}
 }
+#battle.shore:not(.team){background-image:url(/art/shore.png)}

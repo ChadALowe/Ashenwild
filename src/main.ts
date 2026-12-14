@@ -95,7 +95,11 @@ class Valley extends Phaser.Scene {
     const targets=interactions(this.cache.json.get("map"),this.cache.json.get("rooms"))
     for(const a of targets)a.y+=offset
     for(const [kind,x,row] of south.objects){
-      const label:Record<string,string>={lodge:'Saltwick Inn',fish:'Fish market',beacon:'Lighthouse keeper',sign:'Route 2'}
+      if(kind==='lodge'||kind==='fish'){
+        const room=this.cache.json.get('rooms')[kind]
+        targets.push({room,x,y:coast.start+row+1,label:'Enter '+room.name})
+      }
+      const label:Record<string,string>={beacon:'Lighthouse keeper',sign:'Route 2'}
       if(label[kind])targets.push({x,y:coast.start+row,label:label[kind],kind})
     }
     for(const y of [13,14])targets.push({x:43,y:y+offset,label:"East pass · Cindercrest",kind:"east"})
@@ -106,7 +110,14 @@ class Valley extends Phaser.Scene {
     }
     const speech=el("speech")
     let lines:string[]=[], speaker=""
-    const target=()=>cave.active?nearby(cave.targets,cave.actor):room.active?nearby(room.targets,room.actor):nearby(targets,outside)
+    let cast=0
+    function shoreline(){
+      const x=Math.floor(outside.x/tile),y=Math.floor(outside.y/tile)
+      if(y<coast.start+south.townRow)return
+      if([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>map.terrain[y+dy]?.[x+dx]==='w'))
+        return {kind:'cast',label:'Cast a line',x,y}
+    }
+    const target=()=>cave.active?nearby(cave.targets,cave.actor):room.active?nearby(room.targets,room.actor):nearby(targets,outside)??shoreline()
     const sky=this.add.image(0,0,'sunset')
     const sample=this.add.image(0,0,'terrain',0).setVisible(false)
     const caption=el('caption')
@@ -124,8 +135,17 @@ class Valley extends Phaser.Scene {
     bind(key=>{
       if(battle.active){battle.key(key);return}
       if(guide.active){guide.key(key);return}
+      if(cast){
+        if(key==='B')cast=0
+        else if(key==='A'){
+          if(cast>0)lines=['Too soon! The line came back empty.']
+          else battle.step(false,false,true,true)
+          cast=0
+        }
+        return
+      }
       if(lines.length){
-        if(key==="A"){lines.shift();if(!lines.length&&["Pip","Bram"].includes(speaker))battle.shop(speaker)}
+        if(key==="A"){lines.shift();if(!lines.length&&speaker==="Finn")battle.shop("Pip","Saltwick · Fish market");if(!lines.length&&["Pip","Bram"].includes(speaker))battle.shop(speaker)}
         if(key==="B")lines=[]
         return
       }
@@ -138,8 +158,7 @@ class Valley extends Phaser.Scene {
           if(kind==='enter'||kind==='east'){cave=kind==='east'?cinder:echo;cave.enter();face=4}
           if(kind==='pass'){cave.leave();face=8;outside.setFlipX(true)}
           if(kind==='sign')lines=['Saltwick lies south. Search the grass for three tide creatures.']
-          if(kind==='lodge'){battle.heal();lines=['Your team slept through the high tide. Everyone is rested.']}
-          if(kind==='fish')battle.shop('Pip','Saltwick · Fish market')
+          if(kind==='cast'){speaker='Fishing';cast=900+Math.random()*1800}
           if(kind==='beacon'){
             const caught=new Set([...battle.party,...battle.box].map(m=>m.id))
             const missing=[51,52,53].filter(id=>!caught.has(id))
@@ -182,7 +201,7 @@ class Valley extends Phaser.Scene {
         }
         else if(a?.room){room.enter(a.room);face=4;step=0}
         else if(a?.exit){room.leave();face=0;step=0}
-        else if(a?.lines){lines=[...a.lines];speaker=a.label;if(speaker==="Nessa"){battle.heal();lines.unshift("Your party is fully healed.")}}
+        else if(a?.lines){lines=[...a.lines];speaker=a.label;if(speaker==="Mira")battle.heal();if(speaker==="Nessa"){battle.heal();lines.unshift("Your party is fully healed.")}}
       }
       if(key==='L'||key==='R'){
         index=Phaser.Math.Wrap(index+(key==='R'?1:-1),0,names.length)
@@ -219,7 +238,13 @@ class Valley extends Phaser.Scene {
       const hero=cave.active?cave.actor:room.active?room.actor:outside
       const clear=cave.active?cave.clear:room.active?room.clear:walk
       const hint=target()
-      const message=lines.length?speaker+"  ·  A ▶\n"+lines[0]:hint?"A  "+hint.label:""
+      if(cast&&!paused()){
+        const waiting=cast>0
+        cast-=Math.min(delta,100)
+        if(waiting&&cast<=0){cast=-1;chime()}
+        if(cast < -2400){cast=0;lines=['It slipped away. Try another cast.']}
+      }
+      const message=cast?(cast>0?'Waiting for a bite…  B Cancel':'A  Bite! Reel in!'):lines.length?speaker+"  ·  A ▶\n"+lines[0]:hint?"A  "+hint.label:""
       speech.hidden=!playing||paused()||inspecting||!message
       const tx=Math.floor(hero.x/tile),ty=Math.floor(hero.y/tile)
       el('game').classList.toggle('rain',playing&&!paused()&&!room.active&&!cave.active&&ty<offset)
@@ -228,7 +253,7 @@ class Valley extends Phaser.Scene {
       if(zone.textContent!==title)zone.textContent=title
       if(speech.textContent!==message)speech.textContent=message
       if(!playing){lines=[];if(inspecting)inspect(false);return}
-      if(!paused()&&!lines.length){
+      if(!paused()&&!lines.length&&!cast){
         clock+=delta
         if(inspecting){
           if(index<8)sample.setTexture("terrain",index)
