@@ -62,3 +62,9 @@ Follow the main road east from Bramblevale and press A at the East Pass. Use the
 Defeat Foreman Vale in the street and head north to challenge Geodread. Return to Vale for the Cinder licence and 120 gold. Ember fields spawn level 7–10 monsters. Grimsilk evolves at 12, Sporeling at 13 and Craglet at 16. The map is public/maps/cindercrest.json. The symbols . = ~ # represent ash, road, ember field and cliff respectively.
 
 Run node cinder.test.mjs for the region quest and node ash.test.mjs for a controlled wild encounter. These tests use isolated browser saves and the quest test uses a high-level lead.
+
+## Route 2 and Saltwick
+
+Edit public/maps/saltwick.json. The map joins the southern edge of Bramblevale at columns 21–23. Keep each row 45 cells wide. Coordinates start at the upper left of the coastal map. The townRow value sets the boundary between the Tideway and Saltwick.
+
+The beacon, lodge and fish props use five-cell sprites anchored at the bottom center. Place a walkable tile immediately below each entrance. The zones array defines grass rectangles by left, top, width and height. Run node coast.test.mjs with the built game served on port 5173 to check paths, the lighthouse survey and a capture.

@@ -52,7 +52,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/16+'%'
+   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/17+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
@@ -234,7 +234,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/16+'%'
+     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/17+'%'
      b.prepend(pose)
    })
  }
@@ -322,7 +322,8 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    if(flag==='license')wallet.coins+=120
    if(flag==='forge'||flag==='chest')wallet.prisms+=3
    if(flag==='cache')wallet.potions+=2
-   if(flag==='fern')wallet.coins+=100
+   if(flag==="beacon")wallet.prisms+=5
+   if(flag==="fern")wallet.coins+=100
    save()
    return true
  }
@@ -337,15 +338,15 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    panel.hidden=false
    render();main(kind==='vale'?'Vale sends out Noctveil!':kind==='sentinel'?'Geodread wakes!':kind==='trainer'?'Mara sends out Rivolt!':'Guardian Ferrivore charges!')
  }
- function step(cave=false,hot=false){
+ function step(cave=false,hot=false,coast=false){
    if(cooldown>0){cooldown--;return}
    if(Math.random()>.27)return
    duel=""
    panel.classList.toggle("underground",cave)
    panel.classList.toggle('volcano',hot)
    status.clear()
-   const pool=hot?habitats.caldera:cave?habitats.depths:habitats.grove
-   wild=create(pool[Math.floor(Math.random()*pool.length)],(hot?7:2)+Math.floor(Math.random()*4))
+   const pool=coast?habitats.coast:hot?habitats.caldera:cave?habitats.depths:habitats.grove
+   wild=create(pool[Math.floor(Math.random()*pool.length)],(coast?6:hot?7:2)+Math.floor(Math.random()*4))
    panel.classList.remove('team')
    panel.hidden=false
    render();main('Wild '+name(wild)+' appeared!')

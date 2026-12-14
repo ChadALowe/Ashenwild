@@ -5,7 +5,7 @@ slots()
 import {battles} from "./battle"
 import {fieldGuide} from "./book"
 let guide:ReturnType<typeof fieldGuide>
-import {connect,tile} from "./grid"
+import {appendCoast,connect,tile} from "./grid"
 import {interactions,interior,nearby} from "./rooms"
 import {buildWorld} from './world'
 import {bind,showPad,paused,down} from './controller'
@@ -59,7 +59,9 @@ class Valley extends Phaser.Scene {
     this.load.json('map','./maps/bramblevale.json')
     this.load.json("species","./data/monsters.json")
     for(const pose of ["front","back"])this.load.spritesheet(pose,"./art/"+pose+".png",{frameWidth:96,frameHeight:96})
-    this.load.json("north","./maps/route1.json")
+    this.load.json('south','./maps/saltwick.json')
+    this.load.image('coast','./art/coast.png')
+    this.load.json("north" ,"./maps/route1.json")
     this.load.json("rooms","./maps/rooms.json")
     for(const key of ['sunset','people','terrain','ground','curves','details',"inside","forest"])
       this.load.image(key,'./art/'+key+'.png')
@@ -80,6 +82,8 @@ class Valley extends Phaser.Scene {
     }
     const village=this.cache.json.get("map"),north=this.cache.json.get("north")
     const {map,offset,inGrass}=connect(village,north)
+    const south=this.cache.json.get('south')
+    const coast=appendCoast(map,south)
     const zone=el("zone")
     const {world,hero:outside,clear:walk,width,height,reset,animate}=buildWorld(this,map)
     const battle=battles(this.cache.json.get("species"),chime,()=>{cave.leave();reset()})
@@ -90,6 +94,10 @@ class Valley extends Phaser.Scene {
     const room=interior(this)
     const targets=interactions(this.cache.json.get("map"),this.cache.json.get("rooms"))
     for(const a of targets)a.y+=offset
+    for(const [kind,x,row] of south.objects){
+      const label:Record<string,string>={lodge:'Saltwick Inn',fish:'Fish market',beacon:'Lighthouse keeper',sign:'Route 2'}
+      if(label[kind])targets.push({x,y:coast.start+row,label:label[kind],kind})
+    }
     for(const y of [13,14])targets.push({x:43,y:y+offset,label:"East pass · Cindercrest",kind:"east"})
     for(const [kind,x,y] of north.objects){
       if(kind==="sign")targets.push({x,y,label:"Trail sign",lines:["North to Echo Cave. South to Bramblevale.","Listen for movement in the tall grass."]})
@@ -129,6 +137,17 @@ class Valley extends Phaser.Scene {
           speaker=a.label
           if(kind==='enter'||kind==='east'){cave=kind==='east'?cinder:echo;cave.enter();face=4}
           if(kind==='pass'){cave.leave();face=8;outside.setFlipX(true)}
+          if(kind==='sign')lines=['Saltwick lies south. Search the grass for three tide creatures.']
+          if(kind==='lodge'){battle.heal();lines=['Your team slept through the high tide. Everyone is rested.']}
+          if(kind==='fish')battle.shop('Pip','Saltwick · Fish market')
+          if(kind==='beacon'){
+            const caught=new Set([...battle.party,...battle.box].map(m=>m.id))
+            const missing=[51,52,53].filter(id=>!caught.has(id))
+            lines=[battle.flags.has('beacon')?'The tide survey is complete. Thank you!':missing.length?
+              'Tide survey · Bring '+missing.map(id=>this.cache.json.get('species')[id-1].name).join(', ')+'. Check Route 2.':
+              'All three recorded! Take five prisms for your trouble.']
+            if(!missing.length)battle.reward('beacon')
+          }
           if(kind==='inn'){battle.heal();lines=['Your monsters rested by the stove. Everyone is at full health.']}
           if(kind==='clinic')battle.shop('Pip')
           if(kind==='forge')lines=[battle.reward('forge')?'The foreman left you three prisms. Find him beside the east road.':'The glowing fields north of town are full of wild monsters.']
@@ -204,8 +223,8 @@ class Valley extends Phaser.Scene {
       speech.hidden=!playing||paused()||inspecting||!message
       const tx=Math.floor(hero.x/tile),ty=Math.floor(hero.y/tile)
       el('game').classList.toggle('rain',playing&&!paused()&&!room.active&&!cave.active&&ty<offset)
-      zone.hidden=!playing||paused()||room.active||inspecting||!!message||(!cave.active&&ty>=offset)
-      const title=cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')?'Caldera · Return to Vale': 'Caldera · Upper mine'):cave.active?(battle.flags.has('boss')?battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage':battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):inGrass(tx,ty)?"Route 1 · Tall grass":north.name
+      zone.hidden=!playing||paused()||room.active||inspecting||!!message||(!cave.active&&ty>=offset&&ty<coast.start)
+      const title=!cave.active&&ty>=coast.start?(ty>=coast.start+south.townRow?'Saltwick · Lantern Bay':'Route 2 · Tideway'):cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')?'Caldera · Return to Vale': 'Caldera · Upper mine'):cave.active?(battle.flags.has('boss')?battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage':battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):inGrass(tx,ty)?"Route 1 · Tall grass":north.name
       if(zone.textContent!==title)zone.textContent=title
       if(speech.textContent!==message)speech.textContent=message
       if(!playing){lines=[];if(inspecting)inspect(false);return}
@@ -228,7 +247,7 @@ class Valley extends Phaser.Scene {
             if(clear(hero.x,hero.y+dy*distance))hero.y+=dy*distance
             const nx=Math.floor(hero.x/tile),ny=Math.floor(hero.y/tile)
             if(!room.active&&(nx!==tx||ny!==ty)){
-              if(cave.active?cave.gravel(nx,ny):inGrass(nx,ny))battle.step(cave.active,cinder.active)
+              if(cave.active?cave.gravel(nx,ny):inGrass(nx,ny)||coast.wild(nx,ny))battle.step(cave.active,cinder.active,!cave.active&&ny>=coast.start)
             }
           }else step=0
           hero.setFrame(face+(step?Math.floor(step/24)%4:1))

@@ -1264,5 +1264,77 @@
       "speed": 88
     },
     "evolution": null
+  },
+  {
+    "id": 51,
+    "name": "Reefclaw",
+    "types": [
+      "Water",
+      "Earth"
+    ],
+    "frame": 50,
+    "starter": false,
+    "ability": "Coral Guard",
+    "moves": [
+      "Splash Jet",
+      "Mudslide"
+    ],
+    "stats": {
+      "hp": 60,
+      "attack": 74,
+      "defence": 85,
+      "specialAttack": 46,
+      "specialDefence": 50,
+      "speed": 35
+    },
+    "evolution": null
+  },
+  {
+    "id": 52,
+    "name": "Pearluff",
+    "types": [
+      "Water",
+      "Light"
+    ],
+    "frame": 51,
+    "starter": false,
+    "ability": "Sea Glass",
+    "moves": [
+      "Splash Jet",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 57,
+      "attack": 48,
+      "defence": 52,
+      "specialAttack": 68,
+      "specialDefence": 72,
+      "speed": 62
+    },
+    "evolution": null
+  },
+  {
+    "id": 53,
+    "name": "Astrayle",
+    "types": [
+      "Water",
+      "Mind"
+    ],
+    "frame": 52,
+    "starter": false,
+    "ability": "Star Chart",
+    "moves": [
+      "Splash Jet",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 67,
+      "attack": 42,
+      "defence": 53,
+      "specialAttack": 83,
+      "specialDefence": 66,
+      "speed": 85
+    },
+    "evolution": null
   }
 ]

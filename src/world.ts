@@ -61,6 +61,10 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
       if(!fill&&(code==='w'||type==='inlet'))shore.push(part)
     }
   }))
+  const coast=scene.textures.get("coast")
+  coast.add(50,0,0,730,380,524)
+  coast.add(51,0,385,755,410,475)
+  coast.add(52,0,808,755,434,475)
   const forest=scene.textures.get("forest")
   const crops=[[0,0,426,410],[432,0,412,410],[860,0,394,410],[0,413,486,450],[487,414,325,445],[823,416,431,445],[0,887,398,345],[400,887,415,345],[820,887,434,345]]
   crops.forEach(([x,y,w,h],i)=>forest.add(40+i,0,x,y,w,h))
@@ -84,7 +88,7 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
         .setOrigin(.5,1).setDisplaySize(5*tile,3*tile*52/184))
       continue
     }
-    const sprite=scene.add.image(cx,(y+1)*tile,frame>=40?'forest':frame>=16?'details':'terrain',
+    const sprite=scene.add.image(cx,(y+1)*tile,frame>=50?'coast':frame>=40?'forest':frame>=16?'details':'terrain',
       kind==='fence'?'railFence':frame).setOrigin(.5,1)
       .setDisplaySize(size*tile,kind==='fence'?tile*.8:size*tile)
     if(kind==='ripple')ripples.push(sprite)

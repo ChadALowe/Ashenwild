@@ -15,3 +15,7 @@ Use the directional pad to walk and A to interact. Select opens the field guide 
 See [MAPS.md](MAPS.md) for map data. Species live in public/data/monsters.json. Combat rules and encounters live in src/combat.ts. Run `node pack.mjs` with Chromium installed at /usr/bin/chromium to rebuild both 96px sprite atlases from sources.
 
 Run `node roster.test.mjs` to check collection paths and learnsets. Browser tests such as `node status.test.mjs` expect the game on localhost port 5173 and Chromium at the path above.
+
+## Saltwick
+
+Follow the south road out of Bramblevale. Catch Reefclaw, Pearluff and Astrayle in Route 2 grass. Speak to the lighthouse keeper with all three in your party or storage to receive five prisms. The inn heals your team and the fish market sells supplies.

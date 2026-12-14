@@ -1,6 +1,7 @@
 export const tile=64
 // Atlas index, display width in cells, solid footprint width and height.
 export const props:Record<string,number[]>={
+  beacon:[50,5,3,4],lodge:[51,5,5,4],fish:[52,5,5,4],
   cave:[40,7,7,6],cliff:[41,5,5,4],rune:[42,2,1,1],elder:[43,5,3,2],
   fir:[44,4,1,1],gold:[45,4,1,1],caps:[46,1,0,0],wild:[47,1,0,0],log:[48,3,3,1],
   fence:[16,1,1,1],sign:[17,1,1,1],lamp:[18,2,1,1],rock:[19,1,1,1],
@@ -55,4 +56,18 @@ export function connect(v:Village,n:North){
   const map:Village={terrain:[...n.terrain,...v.terrain],objects:[...n.objects,...objects],
     npcs:[...n.npcs,...npcs],blocked:[...n.blocked,...blocked],spawn:[v.spawn[0],v.spawn[1]+offset]}
   return {map,offset,inGrass:(x:number,y:number)=>cells.has(x+','+y)}
+}
+
+export function appendCoast(map:Village,coast:Pick<North,'terrain'|'objects'|'zones'>){
+  const start=map.terrain.length
+  map.terrain.push(...coast.terrain)
+  for(const [kind,x,y] of coast.objects)map.objects.push([kind,x,start+y])
+  const grass=new Set<string>()
+  for(const [left,top,w,h] of coast.zones){
+    for(let x=left;x<left+w;x++)for(let y=start+top;y<start+top+h;y++){
+      map.objects.push(['wild',x,y])
+      grass.add(x+','+y)
+    }
+  }
+  return {start,wild:(x:number,y:number)=>grass.has(x+','+y)}
 }
