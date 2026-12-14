@@ -1,0 +1,76 @@
+import type Phaser from 'phaser'
+import {tile as t} from './grid'
+type MapData={terrain:string[],objects:[string,number,number][]}
+const sprites:Record<string,[number,number,string]>={
+ inn:[3,5,'Ember Inn'],forge:[4,5,'Copper Forge'],clinic:[5,5,'Supply post'],
+ pass:[6,3,'Return to Bramblevale'],ore:[7,2,''],miner:[8,2,'Foreman Vale'],
+ sentinel:[23,4,'Geodread']
+}
+export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>){
+ const layer=scene.add.container().setVisible(false)
+ const atlas=scene.textures.get('ash')
+ const crops=[[45,46,336,310],[457,45,340,315],[868,42,343,310],
+ [10,404,403,414],[421,383,407,432],[845,436,398,375],
+ [7,827,405,404],[423,828,402,398],[862,825,365,404]]
+ crops.forEach(([x,y,w,h],i)=>atlas.add(100+i,0,x,y,w,h))
+ for(const n of [0,1,2]){
+   const [x,y]=crops[n]
+   for(let j=0;j<3;j++)for(let i=0;i<3;i++)
+     atlas.add(200+9*n+j*3+i,0,x+100*i,y+100*j,100,100)
+ }
+ const blocked=new Set<string>()
+ map.terrain.forEach((row,y)=>[...row].forEach((cell,x)=>{
+   if(cell==='#')blocked.add(x+','+y)
+   const road=cell==='='
+   const width=road?4:3
+   const mirror=(i:number)=>i%(2*width)>=width
+   const phase=(i:number)=>mirror(i)?width-1-i%width:i%width
+   const base=road?100:200+9*'.~#'.indexOf(cell)
+   const floor=scene.add.image((x+.5)*t,(y+.5)*t,road?'ground':'ash',base+width*phase(y)+phase(x))
+   if(road)floor.setTint(0xc3947a)
+   layer.add(floor.setDisplaySize(t,t).setFlip(mirror(x),mirror(y)))
+ }))
+ const actors=scene.add.container()
+ layer.add(actors)
+ const points:{x:number,y:number,label:string,kind:string}[]=[]
+ let boss:Phaser.GameObjects.Image|undefined
+ for(const [kind,x,y] of map.objects){
+   if(kind==='lamp'||kind==='barrel'){
+     const size=kind==='lamp'?2:1
+     actors.add(scene.add.image((x+.5)*t,(y+1)*t,'details',kind==='lamp'?18:27).setOrigin(.5,1).setDisplaySize(size*t,size*t))
+     blocked.add(x+','+y)
+     continue
+   }
+   const [frame,size,label]=sprites[kind]
+   if(label)points.push({x,y:kind==="pass"?y-1:y,kind,label})
+   const monster=kind==='sentinel'
+   const art=scene.add.image((x+.5)*t,(y+1)*t,monster?'front':'ash',monster?frame:frame+100)
+   actors.add(art.setOrigin(.5,1).setDisplaySize(size*t,size*t))
+   if(monster){boss=art;continue}
+   const radius=Math.floor((size-1)/2)
+   for(let i=x-radius;i<=x+radius;i++)for(let j=0;j<Math.max(1,size-1);j++)blocked.add(i+','+(y-j))
+ }
+ const actor=scene.add.image(0,0,'people',5).setOrigin(.5,1).setScale(.34)
+ actors.add(actor)
+ let active=false
+ function clear(x:number,y:number){
+   const row=Math.floor(y/t)
+   return [-13,13].every(dx=>{
+     const col=Math.floor((x+dx)/t)
+     return !!map.terrain[row]?.[col]&&!blocked.has(col+','+row)&&
+       (flags.has('sentinel')||row!==4||Math.abs(col-13)>1)
+   })
+ }
+ function layout(w:number,h:number){
+   const s=Math.ceil(Math.max(w/map.terrain[0].length,h/13))
+   layer.setScale(s/t)
+   const axis=(n:number,v:number,total:number)=>Math.round(Math.min(0,Math.max(n-total*s,n/2-v*s/t)))
+   layer.setPosition(axis(w,actor.x,map.terrain[0].length),axis(h,actor.y,map.terrain.length))
+   actors.sort('y')
+   boss?.setVisible(!flags.has('sentinel'))
+ }
+ return {layer,actor,clear,layout,get active(){return active},
+   get targets(){return points.filter(a=>a.kind!=='sentinel'||!flags.has('sentinel'))},
+   enter(){active=true;actor.setPosition(13.5*t,20.5*t)},leave(){active=false;layer.setVisible(false)},
+   gravel(x:number,y:number){return map.terrain[y]?.[x]==='~'}}
+}

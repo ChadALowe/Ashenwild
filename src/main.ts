@@ -1,0 +1,248 @@
+import {cindercrest} from './cinder'
+import {cavern} from './cave'
+import {slots} from "./saves"
+slots()
+import {battles} from "./battle"
+import {fieldGuide} from "./book"
+let guide:ReturnType<typeof fieldGuide>
+import {connect,tile} from "./grid"
+import {interactions,interior,nearby} from "./rooms"
+import {buildWorld} from './world'
+import {bind,showPad,paused,down} from './controller'
+import Phaser from 'phaser'
+import '@fontsource/press-start-2p/latin.css'
+import './style.css'
+
+const el=(id:string)=>document.getElementById(id)!
+let audio:AudioContext|undefined
+function chime(){
+  if(!audio)return
+  const ctx=audio
+  ;[392,493.88,587.33].forEach((hz,i)=>{
+    const tone=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.075
+    tone.frequency.value=hz
+    gain.gain.setValueAtTime(.05,t)
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.6)
+    tone.connect(gain).connect(ctx.destination)
+    tone.start(t)
+    tone.stop(t+.61)
+  })
+}
+el('sound').onclick=()=>{
+  if(audio){void audio.close();audio=undefined}
+  else {audio=new AudioContext();chime()}
+  el('sound').setAttribute('aria-pressed',String(!!audio))
+}
+function explore(active:boolean){
+  if(!el("battle").hidden)return
+  if(active&&el("start").hasAttribute("disabled"))return
+  el('title').hidden=active
+  el('back').hidden=!active
+  showPad(active)
+  if(active&&!guide.chosen)guide.open()
+  if(!active)el("book").hidden=true
+  chime()
+}
+el('start').onclick=()=>explore(true)
+el('back').onclick=()=>explore(false)
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape')explore(false)
+  if(!el('title').hidden&&e.key==='Enter'&&document.activeElement===document.body)explore(true)
+})
+
+class Valley extends Phaser.Scene {
+  preload(){
+    this.load.json('echo','./maps/echo.json')
+    this.load.json('region','./maps/cindercrest.json')
+    this.load.image('ash','./art/ash.png')
+    this.load.image('cave','./art/cave.png')
+    this.load.json('map','./maps/bramblevale.json')
+    this.load.json("species","./data/monsters.json")
+    for(const pose of ["front","back"])this.load.spritesheet(pose,"./art/"+pose+".png",{frameWidth:96,frameHeight:96})
+    this.load.json("north","./maps/route1.json")
+    this.load.json("rooms","./maps/rooms.json")
+    for(const key of ['sunset','people','terrain','ground','curves','details',"inside","forest"])
+      this.load.image(key,'./art/'+key+'.png')
+  }
+  create(){
+    // The source sheets have uneven gutters. Use each pose's own baseline.
+    const people=this.textures.get('people')
+    const tiles=this.textures.get('terrain')
+    for(let i=0;i<16;i++){
+      const col=i%4,row=Math.floor(i/4)
+      const cx=[185,483,779,1075][col]
+      const bottom=[291,604,898,1240][row]
+      const width=row===3?282:220
+      const height=row===3?329:290
+      people.add(i,0,cx-width/2,bottom-height,width,height)
+      const size=row<2?312:248
+      tiles.add(i,0,157+313*col-size/2,[0,314,648,959][row],size,size)
+    }
+    const village=this.cache.json.get("map"),north=this.cache.json.get("north")
+    const {map,offset,inGrass}=connect(village,north)
+    const zone=el("zone")
+    const {world,hero:outside,clear:walk,width,height,reset,animate}=buildWorld(this,map)
+    const battle=battles(this.cache.json.get("species"),chime,()=>{cave.leave();reset()})
+    const echo=cavern(this,this.cache.json.get("echo"),battle.flags)
+    const cinder=cindercrest(this,this.cache.json.get("region"),battle.flags)
+    let cave=echo
+    guide=fieldGuide(this.cache.json.get("species"),chime,battle)
+    const room=interior(this)
+    const targets=interactions(this.cache.json.get("map"),this.cache.json.get("rooms"))
+    for(const a of targets)a.y+=offset
+    for(const y of [13,14])targets.push({x:43,y:y+offset,label:"East pass · Cindercrest",kind:"east"})
+    for(const [kind,x,y] of north.objects){
+      if(kind==="sign")targets.push({x,y,label:"Trail sign",lines:["North to Echo Cave. South to Bramblevale.","Listen for movement in the tall grass."]})
+      if(kind==="rune")targets.push({x,y,label:"Whisper stone",lines:["The stone hums three notes. A faint whistle answers from the north."]})
+      if(kind==="cave")targets.push({x,y:y+1,label:"Enter Echo Cave",kind:"enter"})
+    }
+    const speech=el("speech")
+    let lines:string[]=[], speaker=""
+    const target=()=>cave.active?nearby(cave.targets,cave.actor):room.active?nearby(room.targets,room.actor):nearby(targets,outside)
+    const sky=this.add.image(0,0,'sunset')
+    const sample=this.add.image(0,0,'terrain',0).setVisible(false)
+    const caption=el('caption')
+    const names=['Cottage','Apothecary','Windmill','Market','Oak','Pine','Berries','Wildflowers','Grass','Trail','Cobbles','Water','Shoreline']
+    let inspecting=false,index=0,face=0,step=0,clock=0
+    const inspect=(open:boolean)=>{
+      inspecting=open
+      caption.hidden=!open
+      caption.textContent=names[index]
+      sample.setVisible(open)
+      world.setAlpha(open?.32:1)
+      room.layer.setAlpha(open?.32:1)
+      cave.layer.setAlpha(open?.32:1)
+    }
+    bind(key=>{
+      if(battle.active){battle.key(key);return}
+      if(guide.active){guide.key(key);return}
+      if(lines.length){
+        if(key==="A"){lines.shift();if(!lines.length&&["Pip","Bram"].includes(speaker))battle.shop(speaker)}
+        if(key==="B")lines=[]
+        return
+      }
+      if(key==="A"){
+        const a=target()
+        if(inspecting)inspect(false)
+        else if(a?.kind){
+          const kind=a.kind
+          speaker=a.label
+          if(kind==='enter'||kind==='east'){cave=kind==='east'?cinder:echo;cave.enter();face=4}
+          if(kind==='pass'){cave.leave();face=8;outside.setFlipX(true)}
+          if(kind==='inn'){battle.heal();lines=['Your monsters rested by the stove. Everyone is at full health.']}
+          if(kind==='clinic')battle.shop('Pip')
+          if(kind==='forge')lines=[battle.reward('forge')?'The foreman left you three prisms. Find him beside the east road.':'The glowing fields north of town are full of wild monsters.']
+          if(kind==='miner'){
+            if(battle.flags.has('sentinel'))lines=[battle.reward('license')?'The miners are free. Take your Cinder licence and 120 gold.':'The furnaces are running again, thanks to you.']
+            else if(battle.flags.has('vale'))lines=['Head north. Geodread has sealed the upper mine.']
+            else battle.challenge('vale')
+          }
+          if(kind==='sentinel'){
+            if(battle.flags.has('vale'))battle.challenge(kind)
+            else lines=['Challenge Foreman Vale in town before approaching the mine.']
+          }
+          if(kind==='arch'){cave.leave();face=0}
+          if(kind==='trainer'){
+            if(battle.flags.has(kind)){
+              battle.heal()
+              lines=['Your team is rested. Follow the road north to the guardian.']
+            }else battle.challenge(kind)
+          }
+          if(kind==='boss'){
+            if(battle.flags.has('trainer'))battle.challenge(kind)
+            else lines=['The guardian blocks your way. Challenge Scout Mara to the south.']
+          }
+          if(kind==='chest'||kind==='cache'){
+            lines=[battle.reward(kind)?kind==='chest'?'Found three capture prisms!':'Two potions hidden beneath the caps!':'Nothing else here.']
+          }
+          if(kind==='rune')lines=['Three notes ring out. Something whistles back from the northern wall.']
+        }
+        else if(a?.label==='Fern'&&battle.flags.has('boss')){
+          speaker='Fern'
+          lines=battle.reward('fern')?['That dent in the whistle… My brother carved it to sound like a Rivolt.','There’s fresh wax inside. He was here recently. Take 100 gold for bringing this back.']:['If you hear those three notes again, follow them.']
+        }
+        else if(a?.room){room.enter(a.room);face=4;step=0}
+        else if(a?.exit){room.leave();face=0;step=0}
+        else if(a?.lines){lines=[...a.lines];speaker=a.label;if(speaker==="Nessa"){battle.heal();lines.unshift("Your party is fully healed.")}}
+      }
+      if(key==='L'||key==='R'){
+        index=Phaser.Math.Wrap(index+(key==='R'?1:-1),0,names.length)
+        inspect(true)
+      }
+      if(key==='Select'){inspect(false);guide.open()}
+      if(key==='B'&&inspecting)inspect(false)
+      if(!key.startsWith('Arrow')&&['A','L','R','Select'].includes(key))chime()
+    })
+    const resize=()=>{
+      const {clientWidth:w,clientHeight:h}=el('game')
+      if(!w||!h)return
+      this.scale.resize(w,h)
+      room.layout(w,h)
+      this.scale.updateBounds()
+      sky.setPosition(w/2,h/2).setScale(Math.max(w/1672,h/941))
+      world.setScale(Math.ceil(32*Math.max(w/width,h/height,h/1100))/32)
+      sample.setPosition(w/2,h/2)
+    }
+    resize()
+    el("start").removeAttribute("disabled")
+    el("start").textContent="▶ START"
+    const observer=new ResizeObserver(resize)
+    observer.observe(el('game'))
+    this.events.once('shutdown',()=>observer.disconnect())
+    this.events.on('update',(_:number,delta:number)=>{
+      const playing=!!el('title').hidden
+      if(battle.active){speech.hidden=true;zone.hidden=true;return}
+      if(guide.active){speech.hidden=true;zone.hidden=true;return}
+      sky.setVisible(!playing)
+      world.setVisible(playing&&!room.active&&!cave.active)
+      cave.layer.setVisible(playing&&cave.active)
+      room.layer.setVisible(playing&&room.active)
+      const hero=cave.active?cave.actor:room.active?room.actor:outside
+      const clear=cave.active?cave.clear:room.active?room.clear:walk
+      const hint=target()
+      const message=lines.length?speaker+"  ·  A ▶\n"+lines[0]:hint?"A  "+hint.label:""
+      speech.hidden=!playing||paused()||inspecting||!message
+      const tx=Math.floor(hero.x/tile),ty=Math.floor(hero.y/tile)
+      el('game').classList.toggle('rain',playing&&!paused()&&!room.active&&!cave.active&&ty<offset)
+      zone.hidden=!playing||paused()||room.active||inspecting||!!message||(!cave.active&&ty>=offset)
+      const title=cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')?'Caldera · Return to Vale': 'Caldera · Upper mine'):cave.active?(battle.flags.has('boss')?battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage':battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):inGrass(tx,ty)?"Route 1 · Tall grass":north.name
+      if(zone.textContent!==title)zone.textContent=title
+      if(speech.textContent!==message)speech.textContent=message
+      if(!playing){lines=[];if(inspecting)inspect(false);return}
+      if(!paused()&&!lines.length){
+        clock+=delta
+        if(inspecting){
+          if(index<8)sample.setTexture("terrain",index)
+          else if(index===10)sample.setTexture("ground",66)
+          else if(index<12)sample.setTexture("curves","preview"+(index-8))
+          else sample.setTexture('curves','pond')
+          sample.setScale(this.scale.height*.44/sample.width)
+        }else{
+          const dx=+down('Right')-+down('Left'),dy=+down('Down')-+down('Up')
+          const distance=Math.min(delta,50)*(down('B')?.42:.22)/Math.max(1,Math.hypot(dx,dy))
+          if(dx||dy){
+            face=dx?8:dy<0?4:0
+            hero.setFlipX(dx<0)
+            step+=distance
+            if(clear(hero.x+dx*distance,hero.y))hero.x+=dx*distance
+            if(clear(hero.x,hero.y+dy*distance))hero.y+=dy*distance
+            const nx=Math.floor(hero.x/tile),ny=Math.floor(hero.y/tile)
+            if(!room.active&&(nx!==tx||ny!==ty)){
+              if(cave.active?cave.gravel(nx,ny):inGrass(nx,ny))battle.step(cave.active,cinder.active)
+            }
+          }else step=0
+          hero.setFrame(face+(step?Math.floor(step/24)%4:1))
+        }
+      }
+      const {width:w,height:h}=this.scale
+      if(cave.active){cave.layout(w,h);return}
+      if(room.active)return
+      const clamp=Phaser.Math.Clamp
+      world.setPosition(Math.round(clamp(w/2-hero.x*world.scaleX,w-width*world.scaleX,0)),
+                        Math.round(clamp(h/2-hero.y*world.scaleY,h-height*world.scaleY,0)))
+      animate(clock)
+    })
+  }
+}
+new Phaser.Game({backgroundColor:"#19142e",type:Phaser.AUTO,parent:'game',width:480,height:270,pixelArt:true,
+  scale:{mode:Phaser.Scale.NONE},audio:{noAudio:true},scene:Valley})

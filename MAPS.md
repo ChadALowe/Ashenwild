@@ -1,0 +1,64 @@
+# Editing Bramblevale
+
+Edit public/maps/bramblevale.json and reload. The built copy is in dist/maps. Each character represents one 64-unit cell. Extend all rows equally or add full rows. The camera and map boundaries follow the grid.
+
+| Symbol | Terrain |
+|---|---|
+| . | Grass |
+| = | Trail |
+| # | Cobbles |
+| w | Deep water, blocked |
+| ~ | Animated north shore, blocked |
+
+Coordinates start at zero in the upper left. X increases right and Y increases down.
+Objects use [kind, x, y] at the bottom centre. See src/grid.ts for kinds and footprints extending upwards. NPCs use [frame, x, y] with frames 12 through 15. Add [x,y] pairs to blocked for extra collision. Keep spawn on an open cell.
+
+Run npm ci and npm run dev with Node 24. Run node grid.test.mjs for the original map's collision and expansion checks. Run npm test with the dev server on port 5173 and Chromium at /usr/bin/chromium. Build with npm run build and serve dist over HTTP.
+
+Ground uses 64 × 64 world units per cell. The renderer reads each corner's two side neighbours and one diagonal. It picks quarter sprites from curves.png for bends, inlets and junctions. The plaza uses whole cobblestone cells from ground.png. Both ~ and w denote water. Use a strip of grass between water and paths. Keep paths two or more cells wide where possible. Quarter sprites affect appearance only. Water blocks the whole cell.
+
+Flowers and shrubs occupy one cell, trees three by three, and buildings five by five. Solid areas can be smaller than the artwork.
+
+The details.png sheet supplies the village props and four ripple frames. Place a bridge at the centre column of the first walkable row. Its five-column deck opens two rows of water for crossing. Keep both ends clear of solid props. Fences, signs, lamps, rocks and barrels block movement. Grass and flowers remain passable. Place lotus, reeds and ripple objects on water.
+
+Interiors use rooms.json. Each item is [sprite ID, column, bottom row] on a 13-column grid. The mill, cottage, apothecary, eastern market and western bakery use the same inside.png atlas. The bakery uses the shop exterior in row 18. The A button opens a nearby door, advances dialogue or reads a sign. B dismisses dialogue. L and R browse the art viewer.
+
+Route 1 lives in public/maps/route1.json. Its rows join the north edge of Bramblevale. Keep both maps the same width and align the road between columns 21 and 23. Each zone uses [left, top, width, height] in local cells. The zone adds walkable wild grass and enables the tall grass indicator. Press A at Echo Cave to enter. Run node route.test.mjs against the dev server to test travel and the cave interaction. Run node rooms.test.mjs for the five village interiors.
+
+The first launch offers three starters. Tap a card to compare base stats and confirm with Choose. The partner ID persists in localStorage in the selected slot. Select or Space opens the field guide. The guide previews all species, including unowned ones. Use the arrows to browse, A or Z to turn a sprite around and B or X to close.
+
+public/data/monsters.json defines species, types, stats, moves and evolution targets. Front and rear PNGs have three columns of 96-pixel frames indexed from zero. The source sheets are in sources. Run node pack.mjs to repack the poses and node starters.test.mjs to test starter selection against the running server.
+
+## Whisperwood battles
+
+Head north from the square and walk through dark grass beside Route 1. Entering a grass cell rolls a 27% encounter chance. After a battle the next three grass steps are safe. Tap an action, or use arrow keys with Z to confirm and X to return. The player acts first. Physical and special moves use different attack and defence stats. Leaf Lash, Splash Jet, Ember and Seed Toss have introductory type advantages.
+
+Each capture attempt spends one prism. The displayed odds increase as wild HP falls. A failed attempt or a switch gives the wild monster a turn. Flee always works. A seventh capture goes into storage. Defeat restores the team and returns you to the village. Speak to Nessa inside the green-roofed apothecary to heal.
+
+Select → Party shows HP and changes the lead outside battle. Species, HP, level, order and XP persist in localStorage in the selected slot. Position and pending battles reset on reload. Run node battle.test.mjs against the dev server for controlled encounters using a temporary map and browser profile.
+
+## Stage 8
+
+Choose a slot on the title screen. Slot 1 retains the original save keys. Slots 2 and 3 use separate prefixes. Browser saves are local to the same site, browser and device. Clearing site data removes them.
+
+Open Select → Party to check supplies, switch your lead, use a potion or open Storage. Deposit keeps at least one healthy member in your team. Selecting a stored monster withdraws it or opens a swap prompt when all six places are taken. Nessa heals the whole collection.
+
+New parties receive eight prisms, three potions and 80 gold. Win battles to earn gold and XP. The active monster evolves automatically on victory when it reaches its evolution level. At Orchard Market, advance Pip's conversation with A to buy prisms for 12 gold and potions for 8. Bram sells potions for 6 at Bridge Bakery. Fight → Potion restores up to 20 HP and costs a turn. Potions cannot revive a fainted monster.
+
+Run node slots.test.mjs for save migration and slot isolation. The battle and room tests also check storage, evolution and shops.
+
+## Echo Cave
+
+Press A at the north end of Route 1. The southern arch returns to the forest. Edit public/maps/echo.json to lay out floor (.), walls (#), purple encounter gravel (~) and props. Keep a clear route between the arch and Scout Mara. Violet gravel hosts Rivolt, Rustick and Candlurk. The supply chest and a hidden mushroom cache reward exploration.
+
+Defeat Mara, then speak to her again for healing. Challenge Ferrivore at the northern wall. Trainer and guardian battles cannot be captured with prisms. Defeat Ferrivore to recruit it and recover the whistle. Speak to Fern in Hearth Cottage for 100 gold. Completion flags and loot are local to the selected slot.
+
+The sixth row in each battle atlas comes from sources/depths.png. Rows seven and eight use sources/cinder.png. Run node cave.test.mjs and node wild.test.mjs with the local server running to test progression and a controlled encounter.
+
+## Cindercrest
+
+Follow the main road east from Bramblevale and press A at the East Pass. Use the mine tunnel south of Hearthgate to return. Town services operate at the doors. The inn restores health for free, the forge grants three prisms once and the supply post sells prisms and potions.
+
+Defeat Foreman Vale in the street and head north to challenge Geodread. Return to Vale for the Cinder licence and 120 gold. Ember fields spawn level 7–10 monsters. Grimsilk evolves at 12, Sporeling at 13 and Craglet at 16. The map is public/maps/cindercrest.json. The symbols . = ~ # represent ash, road, ember field and cliff respectively.
+
+Run node cinder.test.mjs for the region quest and node ash.test.mjs for a controlled wild encounter. These tests use isolated browser saves and the quest test uses a high-level lead.

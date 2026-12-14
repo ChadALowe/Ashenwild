@@ -1,0 +1,42 @@
+import {chromium} from 'playwright-core'
+import fs from 'node:fs'
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+const page=await browser.newPage()
+// Atlas packing only. Copy the generated poses into identical, bottom-aligned cells.
+for(const [side,boxes] of Object.entries({
+front:[[10,103,265,319],[280,80,588,321],[592,0,971,322],
+[8,425,271,628],[272,369,589,628],[592,325,971,627],
+[0,707,265,936],[266,666,608,943],[609,628,971,925],
+[3,1030,264,1239],[269,977,638,1239],[659,938,937,1240],
+[5,1322,294,1604],[301,1274,551,1618],[574,1243,971,1619]],
+back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
+[14,418,265,616],[272,380,577,618],[592,345,957,622],
+[25,708,273,935],[275,696,592,943],[594,629,964,925],
+[20,1012,263,1225],[285,985,595,1236],[658,936,926,1224],
+[19,1320,297,1586],[320,1274,566,1598],[578,1235,953,1614]]
+})){
+ boxes.push(...(side==="front"?[[4,130,510,441],[560,220,870,440],[950,20,1536,445]]:[[25,600,490,963],[578,705,890,942],[969,520,1521,969]]))
+ boxes.push(...(side==="front"?[[118,66,363,250],[420,0,840,274],[910,85,1117,251],[23,255,432,584],[470,359,765,588],[797,274,1238,585]]:[[108,636,329,855],[412,589,805,868],[916,685,1119,859],[16,865,426,1235],[464,984,765,1227],[811,872,1231,1230]]))
+ const data=await page.evaluate(async({boxes,url,extra,ash,sheets,side})=>{
+ const poses=await Promise.all(sheets.map(async src=>{const im=new Image();im.src=src;await im.decode();return im}))
+ for(const [n,rows] of [[0,86,172,255,346,432,520],[1,84,171,255,340,426,520],[2,83,166,256,342,425,520]].entries()){
+   for(let i=0;i<(n===2?8:9);i++){
+     const row=Math.floor(i/3)+(side==='back'?3:0),col=i%3
+     const edges=n===2?[0,82,167,260]:[0,84,172,260]
+     boxes.push([edges[col],rows[row],edges[col+1],rows[row+1]].map(v=>Math.round(v*887/260)))
+   }
+ }
+ const image=new Image();image.src=url;await image.decode()
+ const cave=new Image();cave.src=extra;await cave.decode()
+ const fire=new Image();fire.src=ash;await fire.decode()
+ const atlas=document.createElement('canvas');atlas.width=288;atlas.height=1632
+ const ctx=atlas.getContext('2d');ctx.imageSmoothingQuality='high'
+ boxes.forEach(([x,y,r,b],i)=>{
+   const w=r-x,h=b-y,k=92/Math.max(w,h),a=Math.round(w*k),d=Math.round(h*k)
+   ctx.drawImage(i>=24?poses[Math.floor((i-24)/9)]:i>=18?fire:i>=15?cave:image,x,y,w,h,i%3*96+Math.floor((96-a)/2),Math.floor(i/3)*96+94-d,a,d)
+ })
+ return atlas.toDataURL().split(',')[1]
+ },{boxes,side,sheets:['grove','tide','forge'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),ash:"data:image/png;base64,"+fs.readFileSync("sources/cinder.png","base64"),extra:"data:image/png;base64,"+fs.readFileSync("sources/depths.png","base64"),url:'data:image/png;base64,'+fs.readFileSync('sources/'+side+'.png','base64')})
+ fs.writeFileSync('public/art/'+side+'.png',Buffer.from(data,'base64'))
+}
+await browser.close()

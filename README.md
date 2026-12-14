@@ -1,0 +1,17 @@
+# Ashenwild
+
+A landscape monster-collecting RPG for mobile and desktop. Choose a partner and explore Bramblevale, Route 1, Echo Cave and Cindercrest.
+
+![Sootcoil in battle](sootcoil.png)
+
+Use Node 24 and run `npm ci` followed by `npm run dev`. Run `npm run build` to generate a static site in `dist/`. Save slots use browser storage on the current origin.
+
+## Playing
+
+Use the directional pad to walk and A to interact. Select opens the field guide and party. The guide shows moves unlocked at levels 6 and 10. Evolution can change a monster's moves. In battle, arrows indicate favorable and resisted attacks. Burn and chill reduce damage dealt. Poison adds damage on each incoming strike. Conditions clear after battle.
+
+## Editing
+
+See [MAPS.md](MAPS.md) for map data. Species live in public/data/monsters.json. Combat rules and encounters live in src/combat.ts. Run `node pack.mjs` with Chromium installed at /usr/bin/chromium to rebuild both 96px sprite atlases from sources.
+
+Run `node roster.test.mjs` to check collection paths and learnsets. Browser tests such as `node status.test.mjs` expect the game on localhost port 5173 and Chromium at the path above.

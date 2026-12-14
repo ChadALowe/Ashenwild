@@ -1,0 +1,37 @@
+import type {Species} from './book'
+
+export const habitats={
+ grove:[10,10,12,12,14,11,13,15,25,27,29,31,33,38,1],
+ depths:[16,17,17,14,34,36,40,42,47,7],
+ caldera:[19,21,23,19,21,23,20,22,43,45,47,49,4]
+}
+// Each type supplies a pool of techniques and the types it counters.
+const chart:Record<string,[string[],string[]]>={
+ Fire:[['Ember','Flame Roll','Forge Blast','Wildfire'],['Nature','Ice','Insect','Metal']],
+ Nature:[['Leaf Lash','Seed Toss','Bramble Trap','Canopy Crash'],['Water','Earth']],
+ Water:[['Splash Jet','Tidal Echo','Undertow','Deluge'],['Fire','Earth']],
+ Beast:[['Scratch','Bite','Chirp','Stampede'],['Insect']],
+ Earth:[['Mudslide','Quake','Fault Line'],['Fire','Metal','Electric']],
+ Metal:[['Iron Claw','Steel Rush','Anvil Drop'],['Ice','Light']],
+ Electric:[['Spark','Arc Flash','Thunderclap'],['Water','Metal']],
+ Toxic:[['Venom Bite','Acid Rain','Blight'],['Nature','Beast']],
+ Spirit:[['Wisp','Soul Drain','Haunting'],['Mind','Beast']],
+ Shadow:[['Ambush','Nightfall','Eclipse'],['Spirit','Mind']],
+ Insect:[['Needle','Swarm','Hive Fury'],['Nature','Mind']],
+ Ice:[['Frost Chirp','Ice Fang','Whiteout'],['Nature','Earth']],
+ Mind:[['Pulse','Dream Rift','Mindstorm'],['Toxic','Beast']],
+ Light:[['Gleam','Sunbeam','Daybreak'],['Shadow','Spirit']]
+}
+export const element:Record<string,string>={}
+for(const [type,[moves]] of Object.entries(chart))for(const move of moves)element[move]=type
+export function movesAt(s:Species,level:number){
+ const extra=[...new Set(s.types.flatMap(t=>chart[t][0]))].filter(m=>!s.moves.includes(m))
+ return [...s.moves,...extra.slice(-2).slice(0,level>=10?2:level>=6?1:0)]
+}
+export function multiplier(move:string,target:Species){
+ const type=element[move]
+ const weak=target.types.some(t=>chart[type][1].includes(t))
+ const resist=target.types.some(t=>t===type||chart[t][1].includes(type))
+ return weak===resist?1:weak?1.5:0.75
+}
+export const ailments:Record<string,string>={Fire:'Burn',Toxic:'Poison',Ice:'Chill'}
