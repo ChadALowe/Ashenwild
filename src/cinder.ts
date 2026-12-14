@@ -83,7 +83,7 @@ export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,des
    const radius=Math.floor((size-1)/2)
    for(let i=x-radius;i<=x+radius;i++)for(let j=0;j<Math.max(1,size-1);j++)blocked.add(i+','+(y-j))
  }
- const actor=scene.add.image(0,0,'people',5).setOrigin(.5,1).setScale(.34)
+ const actor=scene.add.image(0,0,'traveler',5).setOrigin(.5,1).setScale(.34)
  actors.add(actor)
  let active=false
  function clear(x:number,y:number){

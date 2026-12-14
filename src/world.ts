@@ -79,6 +79,8 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
   details.add('deck',0,13,703,294,184)
   details.add('rail',0,13,835,294,52)
   details.add('railFence',0,20,80,274,220)
+  const grass:Phaser.GameObjects.Image[]=[]
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)")
   const ripples:Phaser.GameObjects.Image[]=[]
   const floor=scene.add.container()
   world.add([floor,actors])
@@ -94,13 +96,17 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
     const sprite=scene.add.image(cx,(y+1)*tile,frame===53?'arena':frame>=50?'coast':frame>=40?'forest':frame>=16?'details':'terrain',
       kind==='fence'?'railFence':frame).setOrigin(.5,1)
       .setDisplaySize(size*tile,kind==='fence'?tile*.8:size*tile)
-    if(kind==='ripple')ripples.push(sprite)
+    if(kind==='ripple'){
+      sprite.setTexture('traveler',12).setDisplaySize(tile*1.4,tile*1.1)
+      ripples.push(sprite)
+    }
+    if(kind==='wild'||kind==='grass')grass.push(sprite)
     if(['caps','ripple','flowers','daisy','sunflower','bluebell','lotus'].includes(kind))floor.add(sprite)
     else actors.add(sprite)
   }
   for(const [frame,x,y] of map.npcs)
     actors.add(scene.add.image((x+.5)*tile,(y+.8)*tile,'people',frame).setOrigin(.5,1).setScale(.31))
-  const hero=scene.add.image(0,0,'people',1).setOrigin(.5,1).setScale(.34)
+  const hero=scene.add.image(0,0,'traveler',1).setOrigin(.5,1).setScale(.34)
   actors.add(hero)
   const reset=()=>hero.setPosition((map.spawn[0]+.5)*tile,(map.spawn[1]+.5)*tile)
   reset()
@@ -110,9 +116,14 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
       const x=world.x+(id%1000)*span,y=world.y+Math.floor(id/1000)*span
       chunk.visible=x>-span-48&&y>-span-48&&x<scene.scale.width+48&&y<scene.scale.height+48
     }
+    if(reduced.matches)clock=0
+    grass.forEach(s=>{
+      const wind=Math.sin(clock/440+s.x/105+s.y/165)
+      s.setRotation(.055*wind)
+    })
     ripples.forEach((s,i)=>{
       const phase=(clock+i*619)%2300
-      s.setFrame(28+Math.floor(phase/220)%4).setAlpha(Math.max(0,1-phase/880))
+      s.setFrame(12+Math.min(3,Math.floor(phase/330))).setAlpha(Math.max(0,1-phase/1400))
     })
     actors.sort('y')
     shore.forEach(s=>s.setAlpha(.98+.02*Math.cos(clock/420)))

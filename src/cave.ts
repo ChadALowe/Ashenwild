@@ -31,7 +31,7 @@ export function cavern(scene:Phaser.Scene,map:MapData,flags:Set<string>){
    actors.add(obj)
    if(kind!=='cap'&&kind!=='boss')blocked.add(x+','+y)
  }
- const actor=scene.add.image(0,0,'people',5).setOrigin(.5,1).setScale(.34)
+ const actor=scene.add.image(0,0,'traveler',5).setOrigin(.5,1).setScale(.34)
  actors.add(actor)
  let active=false
  function clear(x:number,y:number){

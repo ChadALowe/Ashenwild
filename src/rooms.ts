@@ -30,7 +30,7 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
    atlas.add(100+i,0,x,y,w,h)
  }
  const layer=scene.add.container().setVisible(false)
- const actor=scene.add.image(0,0,'people',5).setOrigin(.5,1).setScale(.34)
+ const actor=scene.add.image(0,0,'traveler',5).setOrigin(.5,1).setScale(.34)
  let active=false,solar=false
  let targets:Target[]=[]
  const blocked=new Set<number>()

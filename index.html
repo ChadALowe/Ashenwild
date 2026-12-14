@@ -12,7 +12,7 @@
 <h1>ASHENWILD</h1>
 <nav id="slots" aria-label="Save slot"></nav>
 <button id="start" disabled>LOADING</button>
-<small>v0.19.0</small>
+<small>v0.20.0</small>
 </section>
 <section id="battle" hidden><div id="foe"></div><div id="ally"></div><aside id="enemy"></aside><aside id="lead"></aside><div id="commands"><div id="supplies"><span><b></b> <output></output></span><span><b></b> <output></output></span><span><b></b> <output></output></span></div><div id="log" role="status"></div><div id="actions"></div></div></section>
 <section hidden id="book"><header></header><div id="cards"></div><div id="info"></div><button id="accept"></button><button id="partyView" hidden>Party</button><button hidden id="badges">Badges</button><button id="browse" hidden>Index</button><button id="closeBook" hidden>Close</button></section>
@@ -26,7 +26,8 @@
 <button data-key="A">A</button><button data-key="B">B</button>
 <button data-key="Select">SELECT</button><button data-key="Start">START</button>
 <button id="full" aria-label="Toggle fullscreen">⛶</button>
-<div id="settings" hidden><strong>CONTROLS</strong><label>Opacity <input type="range" min="20" max="100" value="52"></label>Move · D-pad<br>Interact · A<br>Run · B<br>Browse art · L / R<br>Field guide · Select<button id="resume">RESUME</button></div>
+<div id="settings" hidden><button id="openAtlas">WORLD MAP</button><label>Opacity <input type="range" min="20" max="100" value="52"></label>Move · D-pad<br>Interact · A<br>Run · B<br>Browse art · L / R<br>Field guide · Select<button id="resume">RESUME</button></div>
+<section id="atlas" hidden aria-label="World map"><div id="land"></div><aside><h2>ASHENWILD</h2><div id="here"></div><h3 id="place"></h3><p id="directions"></p><button id="closeAtlas">RETURN</button></aside></section>
 <div id="rotate" hidden>↻<p>Rotate to landscape</p></div></section>
 <script type="module" src="/src/main.ts"></script>
 </body></html>

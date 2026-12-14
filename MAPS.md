@@ -86,3 +86,7 @@ The top two rows of public/art/vault.png supply front and rear poses for species
 ## Solara
 
 Solara shares the Sunfall grid east of column 26. Follow row 20 east from spawn. The rest, colosseum and bazaar props use the bottom row of public/art/solara.png. Their interaction cells sit one tile south of each anchor. Keep row 20 passable. The arena interior uses the solar entry in rooms.json. Edit solarTeam in src/arena.ts to change trainer lineups.
+
+## Regional overview
+
+Edit public/maps/world.json to change the world map. Each letter represents a terrain tile. Use w for water, g for grass, d for sand, v for volcanic rock and p for paths. Each site uses [label, sprite frame, column, row, directions]. Coordinates start at zero. Keep site ordering consistent with the current-region lookup in src/main.ts. Frames 0–7 in public/art/landmarks.png are sites and frame 8 is the player pin. The overview is schematic and does not define player collision.

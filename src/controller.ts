@@ -31,6 +31,7 @@ get('full').onclick=()=>document.fullscreenElement?void document.exitFullscreen(
 get('full').hidden=!document.fullscreenEnabled
 export function showPad(active:boolean){
   pad.hidden=!active
+  get("atlas").hidden=true
   reset()
   menu.hidden=true
   orient()
@@ -45,6 +46,7 @@ slider.oninput=()=>{
 }
 slider.dispatchEvent(new Event('input'))
 function settings(open:boolean){
+  get("atlas").hidden=true
   menu.hidden=!open
   reset()
 }
@@ -83,6 +85,11 @@ export function bind(action:(key:string)=>void){
   window.addEventListener('keydown',e=>{
     if(pad.hidden||!rotate.hidden||e.target instanceof HTMLInputElement)return
     if(e.code==='KeyF'&&!e.repeat)get('full').click()
+    if(e.code==="KeyM"&&!e.repeat&&get("battle").hidden&&get("book").hidden){
+      if(!get("atlas").hidden)settings(false)
+      else{settings(true);get("openAtlas").click()}
+    }
+    if(!get("atlas").hidden&&e.code==="KeyX")settings(false)
     if(keys[e.code]){
       e.preventDefault()
       if(!e.repeat)press(e.code,keys[e.code])

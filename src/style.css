@@ -137,3 +137,23 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #book.index #info button{margin:0 .4em}
 #book.index #info [aria-pressed=true]{background:#854632}
 @media(max-height:400px){#book.guide:not(.index) #cards i{width:20dvh}}
+#openAtlas,#atlas aside button{position:static;color:#ffe8a2;border-color:#ffd277;background:#543347;padding:.75em 1.2em}
+#atlas{position:fixed;inset:0;z-index:4;background:#18142b;font-size:clamp(9px,2.35vmin,19px);line-height:1.7}
+#atlas:not([hidden]){display:flex;align-items:center;justify-content:center;gap:3vw}
+#land{width:min(65vw,122dvh);display:grid;position:relative;border:3px solid #d0aa67;image-rendering:pixelated}
+#land span{background:url(/art/curves.png) 16% 16%/780% 780%}
+#land .g{background-position:74% 16%}
+#land .w{background-position:16% 74%}
+#land .d,#land .v{background:url(/art/dunes.png) 20% 20%/360% 360%}
+#land .v{background-position:80% 80%}
+#land button,#land button.here::after{position:absolute;width:13%;aspect-ratio:1;padding:0;transform:translate(-50%,-50%);background:url(/art/landmarks.png) 0 0/300% 300% no-repeat;border:0;image-rendering:pixelated}
+#land button[aria-pressed=true]{filter:drop-shadow(0 0 4px #fffbd2) drop-shadow(0 0 2px white)}
+#land button.here::after{content:"";width:54%;background-position:100% 100%;left:92%;top:12%}
+#atlas aside{width:25vw}
+#atlas h2,#atlas h3{color:#ffcf78}
+#atlas h2{font-size:1.35em}
+#atlas h3{margin:2em 0 .5em}
+#atlas p{min-height:8.5em}
+#here{color:#a5e9d5}
+#rotate{z-index:6}
+@media(max-height:400px){#settings{line-height:1.55}#settings label{margin:.5em}#resume{margin-top:.5em}}

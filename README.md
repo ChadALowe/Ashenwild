@@ -63,3 +63,9 @@ Open Select → Index to browse ten species per page. Use All, Registered or Mis
 Registration is permanent within each save slot, including after evolution. Older saves start with the chosen starter and species currently in the party and storage. Previously evolved forms absent from the save may need to be collected again.
 
 Run node index.test.mjs to test evolution history and the small landscape layout.
+
+### World map and movement
+
+Press Start → World Map or M while exploring. The pin marks your region. Tap one of eight landmarks or use the arrow keys for directions. Return, X or M resumes the game. The map is a regional guide, with no fast travel.
+
+The traveler sheet covers walking, running and water ripples. Grass sways in the wind and movement stops animating against obstacles. Run node atlas.test.mjs and npm test with the game on port 5173 for the map and mobile controls.

@@ -1,3 +1,4 @@
+import {setupAtlas} from './atlas'
 import {nextContender} from './arena'
 import {cindercrest} from './cinder'
 import {cavern} from './cave'
@@ -53,6 +54,8 @@ window.addEventListener('keydown',e=>{
 
 class Valley extends Phaser.Scene {
   preload(){
+    this.load.json('atlas','./maps/world.json')
+    this.load.image('traveler','./art/traveler.png')
     this.load.json('echo','./maps/echo.json')
     this.load.image('solara','./art/solara.png')
     this.load.image('vault','./art/vault.png')
@@ -76,6 +79,13 @@ class Valley extends Phaser.Scene {
   create(){
     // The source sheets have uneven gutters. Use each pose's own baseline.
     const people=this.textures.get('people')
+    const traveler=this.textures.get('traveler')
+    for(let n=0;n<12;n++){
+      const x=[182,484,782,1084][n%4]
+      const baseline=[302,297,302,297,611,603,611,603,900,900,900,900][n]
+      traveler.add(n,0,x-106,baseline-296,212,296)
+    }
+    for(let n=0;n<4;n++)traveler.add(12+n,0,[22,327,631,938][n],951,304,270)
     const tiles=this.textures.get('terrain')
     for(let i=0;i<16;i++){
       const col=i%4,row=Math.floor(i/4)
@@ -127,6 +137,15 @@ class Valley extends Phaser.Scene {
       if([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>map.terrain[y+dy]?.[x+dx]==='w'))
         return {kind:'cast',label:'Cast a line',x,y}
     }
+    setupAtlas(this.cache.json.get('atlas'),()=>{
+      if(vault.active)return 3
+      if(desert.active)return desert.actor.x/tile>=27?5:3
+      if(cinder.active)return 2
+      if(echo.active)return 0
+      if(room.active&&room.solar)return 5
+      const row=Math.floor(outside.y/tile)
+      return row<offset?1:row<coast.start?4:row<coast.start+south.townRow?6:7
+    })
     const target=()=>cave.active?nearby(cave.targets,cave.actor):room.active?nearby(room.targets,room.actor):nearby(targets,outside)??shoreline()
     const sky=this.add.image(0,0,'sunset')
     const sample=this.add.image(0,0,'terrain',0).setVisible(false)
@@ -319,9 +338,11 @@ class Valley extends Phaser.Scene {
           if(dx||dy){
             face=dx?8:dy<0?4:0
             hero.setFlipX(dx<0)
-            step+=distance
+            const oldX=hero.x,oldY=hero.y
             if(clear(hero.x+dx*distance,hero.y))hero.x+=dx*distance
             if(clear(hero.x,hero.y+dy*distance))hero.y+=dy*distance
+            const moved=Math.hypot(hero.x-oldX,hero.y-oldY)
+            step=moved?step+moved:0
             const nx=Math.floor(hero.x/tile),ny=Math.floor(hero.y/tile)
             if(!room.active&&(nx!==tx||ny!==ty)){
               if(cave.active?cave.gravel(nx,ny):inGrass(nx,ny)||coast.wild(nx,ny))battle.step(cave.active,cinder.active,!cave.active&&ny>=coast.start,false,desert.active,vault.active)
