@@ -23,6 +23,8 @@ try{
    const results=[]
    for(let seed=1;seed<=50;seed++){
      let x=seed
+     let profile=seed
+     crypto.getRandomValues=arr=>{arr[0]=profile=(Math.imul(profile,1664525)+1013904223)>>>0;arr[1]=1;return arr}
      Math.random=()=>((x=(x*1664525+1013904223)>>>0)/4294967296)
      localStorage.clear()
      localStorage.setItem('ashenwild.party',JSON.stringify([2,2,2].map(id=>({id,hp:55,level:16,xp:0}))))

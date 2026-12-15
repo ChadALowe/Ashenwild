@@ -102,3 +102,18 @@ export function catchChance(s:Species,hpFraction:number,condition:boolean){
  const base=Math.max(.10,Math.min(.38,.58-total/1100))
  return Math.min(.97,base+(1-hpFraction)*.56+(condition?.12:0))
 }
+
+// Extra training choices lean into the species' own elements, then coverage.
+export const milestones=[15,22,30,40,55,70,85,100]
+export function syllabus(s:Species){
+ const home=s.types.flatMap(type=>chart[type][0])
+ const coverage=s.types.flatMap(type=>chart[type][1]).flatMap(type=>chart[type][0])
+ const all=Object.values(chart).flatMap(([moves])=>moves)
+ const rotate=(moves:string[])=>moves.length?moves.slice(s.id%moves.length).concat(moves.slice(0,s.id%moves.length)):[]
+ const known=movesAt(s,10)
+ const pool=[...new Set([...rotate(home),...rotate(coverage),'Ambush','Soul Drain',...rotate(all)])]
+ return pool.filter(move=>!known.includes(move)).slice(0,milestones.length)
+}
+export function unlocked(s:Species,level:number){
+ return [...movesAt(s,level),...syllabus(s).filter((_,i)=>level>=milestones[i])]
+}

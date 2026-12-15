@@ -8,6 +8,8 @@ try{
  p.on('pageerror',console.error)
  await p.route('**/maps/bramblevale.json',r=>r.fulfill({json:{...town,spawn:[17,51]}}))
  await p.addInitScript(()=>{
+  let profile=1
+  crypto.getRandomValues=arr=>{arr[0]=profile=(Math.imul(profile,1664525)+1013904223)>>>0;arr[1]=1;return arr}
   localStorage.setItem('ashenwild.starter','1')
   if(!localStorage.getItem('ashenwild.party'))localStorage.setItem('ashenwild.party',JSON.stringify([2,2,2].map(id=>({id,hp:55,level:16,xp:0}))))
  })

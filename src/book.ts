@@ -1,3 +1,4 @@
+import {stats,nature} from './individual'
 import {spritePosition} from './sprites'
 import {contenders,nextContender,solarTeam} from './arena'
 import {movesAt,habitats,passive} from './combat'
@@ -159,8 +160,13 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
        if(dir<0)cards.prepend(btn);else cards.append(btn)
      }
    }
-   const s=current.stats
    const caught=[...battle.party,...battle.box].find(m=>m.id===current.id)
+   const s=caught?stats(current,caught):current.stats
+   if(caught){
+     cards.querySelector('i')?.classList.toggle('prism',caught.prism)
+     const type=cards.querySelector('small')
+     if(type)type.textContent+=' · '+nature(caught)[0]+(caught.prism?' ★':'')
+   }
    byId('info').textContent=(guide?(caught?(caught.partner?"Partner":"Caught")+" · Lv. "+caught.level:registered(current)?'Registered':source(current))+' · '+current.ability+' '+passive(current.ability)+'\n':'')+
     'HP '+s.hp+'   ATK '+s.attack+'   DEF '+s.defence+'\nSP. ATK '+s.specialAttack+'   SP. DEF '+s.specialDefence+'   SPD '+s.speed+
     '\n'+current.moves.join('  /  ')+(guide?'\nLv 6 '+movesAt(current,10)[2]+' · Lv 10 '+movesAt(current,10)[3]:'')

@@ -242,3 +242,11 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #actions [data-cost]::after{grid-area:2/2}
 #battle:has([data-cost]) #ally{bottom:46%;width:31vmin}
 #battle:has([data-cost]) #foe{bottom:47%}
+.prism{filter:hue-rotate(155deg) saturate(1.45) brightness(1.12)}
+#battle.team #log,#battle.team #actions button{white-space:pre-line}
+#battle.team #log:has(.profileArt){text-align:left;line-height:1.7;display:flow-root}
+.profileArt{float:left;width:22vmin;margin:0 3vmin 0 0;display:block}
+#battle.team #commands:has(.profileArt){left:6%;right:6%}
+#battle.team #commands:has(.profileArt) #supplies{display:none}
+#battle.team #log:has(.profileArt){color:#ffe3a1}
+#battle.team #log:has(.profileArt)::first-line{color:white}

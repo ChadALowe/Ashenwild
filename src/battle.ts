@@ -1,3 +1,5 @@
+import {individual,nature,stats,type Individual} from './individual'
+import {milestones,syllabus,unlocked} from './combat'
 import {techniques,physical,traitId,traitLabels,first,catchChance,chooseResponse} from './combat'
 import {clues} from './story'
 import {spritePosition} from './sprites'
@@ -5,16 +7,22 @@ import {contenders,solarTeam} from './arena'
 import {movesAt,element,ailments,multiplier,habitats} from './combat'
 import {saveKey,read} from './saves'
 import type {Species} from './book'
-type Member={pp?:Record<string,number>,partner?:boolean,id:number,level:number,hp:number,xp:number}
+type Member=Individual & {equipped?:string[],legacy?:string[],pp?:Record<string,number>,partner?:boolean,id:number,level:number,hp:number,xp:number}
 const get=(id:string)=>document.getElementById(id)!
 export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  const panel=get('battle'),actions=get('actions'),log=get('log')
  const species=(m:Member)=>db[m.id-1]
- const name=(m:Member)=>species(m).name
- const max=(m:Member)=>10+2*m.level+Math.floor(species(m).stats.hp/5)
+ const name=(m:Member)=>species(m).name+(m.prism?' ★':'')
+ const attributes=(m:Member)=>stats(species(m),m)
+ const loadout=(m:Member)=>{
+   const defaults=movesAt(species(m),m.level)
+   return [...new Set([...m.equipped??[],...defaults])].slice(0,defaults.length)
+ }
+ const library=(m:Member)=>[...new Set([...unlocked(species(m),m.level),...m.legacy??[]])]
+ const max=(m:Member)=>10+2*m.level+Math.floor(attributes(m).hp/5)
  const need=(m:Member)=>m.level*6
- const create=(id:number,level:number)=>{
-   const m={id,level,hp:0,xp:0}
+ const create=(id:number,level:number,wild=false)=>{
+   const m={id,level,hp:0,xp:0,...individual(wild)}
    m.hp=max(m)
    return m
  }
@@ -23,10 +31,10 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  const participants=new Set<Member>()
  let attempts=0
  const trait=(m:Member)=>traitId(species(m).ability)
- const speed=(m:Member)=>(species(m).stats.speed+m.level*2)*(trait(m)==='swift'?1.2:1)*(status.get(m)==='Chill'?.6:1)
+ const speed=(m:Member)=>(attributes(m).speed+m.level*2)*(trait(m)==='swift'?1.2:1)*(status.get(m)==='Chill'?.6:1)
  const pp=(m:Member,move:string)=>m.pp?.[move]??techniques[move][2]
  function available(m:Member){
-   const moves=movesAt(species(m),m.level)
+   const moves=loadout(m)
    return moves.some(move=>pp(m,move)>0)?moves:['Desperation']
  }
  function resetFight(){
@@ -63,7 +71,17 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function start(id:number){
    if(party.length)return
-   const valid=(m:Member)=>species(m)&&m.hp>=0&&m.hp<=max(m)&&m.level>=1&&m.level<=100&&m.xp>=0
+   const valid=(m:Member)=>{
+     if(!m||!species(m)||!(m.level>=1&&m.level<=100&&m.xp>=0))return false
+     if(!Number.isInteger(m.seed)){
+       const full=m.hp===10+2*m.level+Math.floor(species(m).stats.hp/5)
+       Object.assign(m,individual())
+       if(full)m.hp=max(m)
+     }
+     if(m.equipped&&(!Array.isArray(m.equipped)||m.equipped.length>4||new Set(m.equipped).size!==4||
+       !m.equipped.every(move=>library(m).includes(move))))delete m.equipped
+     return m.hp>=0&&m.hp<=max(m)
+   }
    try{
      const stored:Member[]=JSON.parse(read(saveKey('party'))||'[]')
      if(stored.length<=6&&stored.some(m=>m.hp>0)&&stored.every(valid))party.push(...stored)
@@ -88,6 +106,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
    const row=art==='ally'?[1,4,7].indexOf(m.id):-1
+   get(art).classList.toggle('prism',m.prism)
    get(art).classList.toggle('starterPose',row>=0)
    get(art).style.setProperty('--pose-row',row*50+'%')
    get(side).dataset.health=m.hp/max(m)<=.25?'low':m.hp/max(m)<=.5?'half':'healthy'
@@ -114,6 +133,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      el.value=[wallet.prisms+' prisms',wallet.potions+' potions',wallet.coins+' gold'][i]
    })
    log.textContent=message
+   get('commands').scrollTop=0
    choices=options;cancel=back;cursor=0
    actions.replaceChildren()
    for(const [label,fn] of Object.entries(options)){
@@ -187,8 +207,8 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  function forecast(a:Member,b:Member,move:string){
    const [strength,aim]=techniques[move]
    const accuracy=Math.min(100,aim+(trait(a)==='precise'?10:0))
-   const power=species(a).stats[physical.has(move)?'attack':'specialAttack']
-   const guard=species(b).stats[physical.has(move)?'defence':'specialDefence']
+   const power=attributes(a)[physical.has(move)?'attack':'specialAttack']
+   const guard=attributes(b)[physical.has(move)?'defence':'specialDefence']
    const bonus=multiplier(move,species(b))
    const type=element[move],condition=ailments[type]
    const penalty=status.get(a)==='Chill'?.65:status.get(a)==='Burn'?.8:1
@@ -254,11 +274,20 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    const evo=species(m).evolution,old=name(m)
    let result=before<m.level?old+' Lv '+m.level:''
    if(evo&&m.level>=evo.level){
+     m.legacy=library(m)
      m.id=evo.id;m.hp=max(m)
      result=old+' evolved into '+name(m)+'!'
    }
-   const learned=movesAt(species(m),m.level).slice(movesAt(species(m),before).length)
-   return result+(learned.length?' Learned '+learned.join(', ')+'!':'')
+   const learned=loadout(m).slice(movesAt(species(m),before).length)
+   const choices=syllabus(species(m)).filter((_,i)=>before<milestones[i]&&m.level>=milestones[i])
+   return result+(learned.length?' Learned '+learned.join(', ')+'!':'')+
+     (choices.length?' Train '+choices.join(', ')+' in Party.':'')
+ }
+ function recruit(){
+   const member={...wild}
+   rest(member)
+   const destination=party.length>=6?box:party
+   destination.push(member)
  }
  function win(){
    const eligible=[...participants].filter(m=>m.hp&&m.level<100)
@@ -275,7 +304,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      result=contender.trainer+' defeated! Team rested. Next challenger ready.'
      if(duel==='wave'||duel==='sun'){
        const full=party.length>=6
-       ;(full?box:party).push(create(contender.id,contender.level))
+       recruit()
        result=(duel==='sun'?'Sun':'Wave')+' Badge earned! Team rested. '+db[contender.id-1].name+' joined '+(full?'storage':'your party')+'!'
      }
    }
@@ -286,13 +315,13 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    if(duel==='sphinx'&&!flags.has('sphinx')){
      flags.add('sphinx')
      const full=party.length>=6
-     ;(full?box:party).push(create(68,wild.level))
+     recruit()
      result='Aurephinx joined '+(full?'storage':'your party')+'!'
    }
    if(duel==='sentinel'){
      flags.add('sentinel')
      const full=party.length>=6
-     ;(full?box:party).push(create(24,wild.level))
+     recruit()
      result='Geodread joined '+(full?'storage':'you')+'! Return to Vale.'
    }
    if(duel==='trainer'){
@@ -302,7 +331,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    if(duel==='boss'){
      flags.add('boss')
      const full=party.length>=6
-     ;(full?box:party).push(create(18,wild.level))
+     recruit()
      result='Ferrivore joined '+(full?'storage':'you')+'! Take the whistle to Fern.'
    }
    if(duel==='undertow'){
@@ -402,7 +431,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const b=actions.children[i]
      const pose=document.createElement('span')
      const frame=species(m).frame
-     pose.className='memberPose'
+     pose.className='memberPose'+(m.prism?' prism':'')
      pose.style.backgroundPosition=spritePosition(frame,db.length)
      b.prepend(pose)
    })
@@ -456,6 +485,49 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      void wait(500).then(()=>{heal?.remove();return respond()})
    },back)
  }
+ function training(){
+   chooseMember('Training · Choose a monster',i=>profile(party[i]),()=>team())
+ }
+ function profile(m:Member){
+   const [personality,,focus]=nature(m)
+   const a=attributes(m)
+   const next=milestones.findIndex(level=>level>m.level)
+   const goal=m.level<10?'Next move · Lv '+(m.level<6?6:10):
+     next<0?'All techniques unlocked':'Lv '+milestones[next]+' · '+syllabus(species(m))[next]
+   const summary=name(m)+' · Lv '+m.level+' · '+personality+' +'+focus+
+     '\nHP '+m.hp+'/'+max(m)+' · ATK '+a.attack+' · DEF '+a.defence+
+     '\nSP. ATK '+a.specialAttack+' · SP. DEF '+a.specialDefence+' · SPD '+a.speed+
+     '\n'+species(m).ability+' · '+traitLabels[trait(m)]+'\n'+goal+'\n'+(library(m).length>loadout(m).length?'Select a move to replace':'Training starts at Lv 15')
+   const actions:Record<string,()=>void>={}
+   loadout(m).forEach((move,slot)=>{
+     actions[move+' · '+pp(m,move)+' PP']=()=>alternatives(m,slot)
+   })
+   actions.Back=training
+   menu(summary,actions,training)
+   const art=document.createElement('span')
+   art.className='memberPose profileArt'+(m.prism?' prism':'')
+   art.style.backgroundPosition=spritePosition(species(m).frame,db.length)
+   log.prepend(art)
+ }
+ function alternatives(m:Member,slot:number,page=0){
+   const back=()=>profile(m)
+   const current=loadout(m)
+   const options:Record<string,()=>void>={}
+   const pool=library(m).filter(move=>!current.includes(move))
+   for(const move of pool.slice(page*6,page*6+6)){
+     const [power,accuracy]=techniques[move]
+     const label=move+' · '+element[move]+'\n'+(physical.has(move)?'ATK ':'SP. ')+power+' · '+accuracy+'% · '+pp(m,move)+' PP'
+     options[label]=()=>{
+       m.equipped=[...current]
+       m.equipped[slot]=move
+       save();sound();back()
+     }
+   }
+   if(page)options.Previous=()=>alternatives(m,slot,page-1)
+   if(pool.length>(page+1)*6)options.Next=()=>alternatives(m,slot,page+1)
+   options.Back=back
+   menu(pool.length?'Replace '+current[slot]+' · Choose a technique':'New training choices start at Lv 15.',options,back)
+ }
  function team(inBattle=false){
    panel.hidden=false
    panel.classList.toggle('team',!inBattle)
@@ -473,6 +545,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    if(!inBattle){
      options['Storage ('+box.length+')']=()=>store()
      options['Use potion']=()=>potion(false)
+     options['Training']=training
    }
    options.Back=back
    menu('Party · '+party.length+'/6 · Choose a lead',options,back)
@@ -554,7 +627,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    panel.classList.toggle('desert',desert)
    panel.classList.toggle('vault',vault)
    const pool=vault?habitats.vault:desert?habitats.desert:fishing?habitats.fishing:coast?habitats.coast:hot?habitats.caldera:cave?habitats.depths:habitats.grove
-   wild=create(pool[Math.floor(Math.random()*pool.length)],(vault?14:desert?12:fishing?8:coast?6:hot?7:2)+Math.floor(Math.random()*4))
+   wild=create(pool[Math.floor(Math.random()*pool.length)],(vault?14:desert?12:fishing?8:coast?6:hot?7:2)+Math.floor(Math.random()*4),true)
    panel.classList.remove('team')
    panel.hidden=false
    render();main('Wild '+name(wild)+' appeared!')

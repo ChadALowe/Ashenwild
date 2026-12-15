@@ -186,3 +186,11 @@ Choose Monster gallery from the title screen or open `monsters.html` on the game
 Priority moves (↑ after accuracy) go before regular attacks. Otherwise speed decides, with a coin toss on ties. Chill slows a monster and reduces its damage. Each attempted move spends one PP even on a miss. Resting restores PP, and Desperation remains available when all moves are empty. The preview shows ordinary hits. Critical hits multiply damage by 1.5. Soul Drain restores half the damage dealt.
 
 The guide lists the passive bonus for each species. The 131 ability names share seven effects. Capture odds depend on species stats, health and status. Failed escapes give the opponent a turn and improve the next attempt. Retreating from a challenge forfeits rewards. Surviving participants below level 100 split victory XP equally, rounded down.
+
+### Individual monsters and training (0.33)
+
+Open Start → My party → Training and choose a monster. Each individual has small stat variations and one of six personalities. Its favoured stat gains 8% of the species value, rounded up. Existing party and storage members receive a permanent profile on first load. Wild encounters have a 1 in 256 chance of a star-marked Prism colour variant. Colour has no effect on combat.
+
+The first four moves unlock by level 10. At levels 15, 22, 30, 40, 55, 70, 85 and 100 another technique becomes available. Choose an equipped move in Training to swap it for an unlocked one. Swapping is free and preserves spent PP. Evolution preserves manually selected moves and keeps previously unlocked moves available. The field guide shows the first matching individual in the party or storage. Use Training to compare duplicates.
+
+Run `node individual.test.mjs` for roster coverage, old-save migration, rare capture, training and evolution.
