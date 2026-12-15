@@ -74,7 +74,7 @@ The traveler sheet covers walking, running and water ripples. Grass sways in the
 
 Fight shows each move’s damage range against the current foe. Arrows mark effective and resisted attacks. The range accounts for burn, chill, possible poison damage and the foe’s remaining HP.
 
-Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 126 species.
+Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 150 species.
 
 ### Habitat tracker
 
@@ -82,7 +82,7 @@ Open the field guide and choose Index. Tap All areas or press H to see collectio
 
 ### Coast and dunes
 
-On Route 2, Curlaw evolves into Reefclaw at level 14 and Bastide at 28. In the Sunfall dunes, Zapbug evolves into Arcarab at 18 and Voltarch at 32. Rebuild both sprite sheets from the generated source images with `node pack.mjs`.
+On Route 2, Curlaw evolves into Cragclaw at level 14 and Bastide at 28. In the Sunfall dunes, Zapbug evolves into Arcarab at 18 and Voltarch at 32. Rebuild both sprite sheets from the generated source images with `node pack.mjs`.
 
 ### Cindercrest and Sunfall Temple
 
@@ -90,4 +90,21 @@ Find Sootsnout in Cindercrest. It evolves into Tusklava at level 15 and Pyrohog 
 
 ### Woodland, fishing and cave encounters
 
-On Route 1, Sporehop evolves into Mycroak at level 22 and Budroe evolves into Bloomhart at 25. Fish at Saltwick for Floelet, which evolves into Narwhice at 24. In Echo Cave, Coglet evolves into Gearquill at 26.
+On Route 1, Sporehop evolves into Mycroak at level 22 and Budroe evolves into Bloomhart at 25. Fish at Saltwick for Floelet, which evolves into Narwhice at 24. In Echo Cave, Pinionet evolves into Gearquill at 26.
+
+### New encounters in v0.27
+
+| Area | Wild | Evolution | Level | Types |
+|---|---|---|---|---|
+| Saltwick fishing | Skimray | Voltide | 23 | Water / Electric |
+| Route 2 | Clamlet | Regalia | 21 | Water / Mind |
+| Saltwick fishing | Prawnit | Lobsteel | 25 | Water / Metal |
+| Route 2 | Fluffloe | Rimefang | 24 | Ice / Beast |
+| Cindercrest | Geckinder | Magmander | 27 | Fire / Earth |
+| Echo Cave | Rollick | Shardillo | 26 | Earth / Shadow |
+| Sunfall dunes | Fennlit | Aurafenn | 28 | Light / Beast |
+| Sunfall dunes | Stingrit | Venomir | 29 | Toxic / Earth |
+| Sunfall Temple | Wickit | Spectrel | 30 | Spirit / Fire |
+| Route 1 | Snipleaf | Orchiscy | 20 | Nature / Insect |
+| Sunfall Temple | Corbit | Argentaw | 31 | Shadow / Metal |
+| Route 1 | Humdrop | Honeyreign | 19 | Insect / Light |

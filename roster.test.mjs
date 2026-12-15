@@ -12,7 +12,9 @@ for(const id of reachable){
    for(const move of moves)assert.ok(element[move],move)
  }
 }
-assert.equal(reachable.size,126)
+assert.equal(new Set(db.map(m=>m.name)).size,db.length)
+assert.equal(reachable.size,db.length)
+assert.equal(reachable.size,150)
 assert.equal(multiplier('Ember',db[0]),1.5)
 assert.equal(multiplier('Ember',db[6]),.75)
-console.log('126 reachable species and learnsets passed')
+console.log('150 reachable species and learnsets passed')

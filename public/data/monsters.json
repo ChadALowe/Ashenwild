@@ -2701,7 +2701,7 @@
   },
   {
     "id": 108,
-    "name": "Reefclaw",
+    "name": "Cragclaw",
     "types": [
       "Water",
       "Earth"
@@ -3139,7 +3139,7 @@
   },
   {
     "id": 125,
-    "name": "Coglet",
+    "name": "Pinionet",
     "types": [
       "Metal",
       "Beast"
@@ -3185,6 +3185,618 @@
       "specialAttack": 67,
       "specialDefence": 79,
       "speed": 74
+    },
+    "evolution": null
+  },
+  {
+    "id": 127,
+    "name": "Skimray",
+    "types": [
+      "Water",
+      "Electric"
+    ],
+    "starter": false,
+    "frame": 126,
+    "ability": "Storm Sail",
+    "moves": [
+      "Spark",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 51,
+      "attack": 39,
+      "defence": 44,
+      "specialAttack": 64,
+      "specialDefence": 49,
+      "speed": 65
+    },
+    "evolution": {
+      "level": 23,
+      "id": 128
+    }
+  },
+  {
+    "id": 128,
+    "name": "Voltide",
+    "types": [
+      "Water",
+      "Electric"
+    ],
+    "starter": false,
+    "frame": 127,
+    "ability": "Storm Sail",
+    "moves": [
+      "Spark",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 83,
+      "attack": 71,
+      "defence": 76,
+      "specialAttack": 96,
+      "specialDefence": 81,
+      "speed": 97
+    },
+    "evolution": null
+  },
+  {
+    "id": 129,
+    "name": "Clamlet",
+    "types": [
+      "Water",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 128,
+    "ability": "Pearl Ward",
+    "moves": [
+      "Pulse",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 51,
+      "attack": 32,
+      "defence": 73,
+      "specialAttack": 59,
+      "specialDefence": 69,
+      "speed": 23
+    },
+    "evolution": {
+      "level": 21,
+      "id": 130
+    }
+  },
+  {
+    "id": 130,
+    "name": "Regalia",
+    "types": [
+      "Water",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 129,
+    "ability": "Pearl Ward",
+    "moves": [
+      "Pulse",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 83,
+      "attack": 64,
+      "defence": 105,
+      "specialAttack": 91,
+      "specialDefence": 101,
+      "speed": 55
+    },
+    "evolution": null
+  },
+  {
+    "id": 131,
+    "name": "Prawnit",
+    "types": [
+      "Water",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 130,
+    "ability": "Iron Shell",
+    "moves": [
+      "Iron Claw",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 55,
+      "attack": 68,
+      "defence": 58,
+      "specialAttack": 33,
+      "specialDefence": 41,
+      "speed": 49
+    },
+    "evolution": {
+      "level": 25,
+      "id": 132
+    }
+  },
+  {
+    "id": 132,
+    "name": "Lobsteel",
+    "types": [
+      "Water",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 131,
+    "ability": "Iron Shell",
+    "moves": [
+      "Iron Claw",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 87,
+      "attack": 100,
+      "defence": 90,
+      "specialAttack": 65,
+      "specialDefence": 73,
+      "speed": 81
+    },
+    "evolution": null
+  },
+  {
+    "id": 133,
+    "name": "Fluffloe",
+    "types": [
+      "Ice",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 132,
+    "ability": "Snow Coat",
+    "moves": [
+      "Bite",
+      "Frost Chirp"
+    ],
+    "stats": {
+      "hp": 70,
+      "attack": 54,
+      "defence": 43,
+      "specialAttack": 47,
+      "specialDefence": 55,
+      "speed": 38
+    },
+    "evolution": {
+      "level": 24,
+      "id": 134
+    }
+  },
+  {
+    "id": 134,
+    "name": "Rimefang",
+    "types": [
+      "Ice",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 133,
+    "ability": "Snow Coat",
+    "moves": [
+      "Bite",
+      "Frost Chirp"
+    ],
+    "stats": {
+      "hp": 102,
+      "attack": 86,
+      "defence": 75,
+      "specialAttack": 79,
+      "specialDefence": 87,
+      "speed": 70
+    },
+    "evolution": null
+  },
+  {
+    "id": 135,
+    "name": "Geckinder",
+    "types": [
+      "Fire",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 134,
+    "ability": "Lava Skin",
+    "moves": [
+      "Ember",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 49,
+      "attack": 54,
+      "defence": 42,
+      "specialAttack": 62,
+      "specialDefence": 38,
+      "speed": 63
+    },
+    "evolution": {
+      "level": 27,
+      "id": 136
+    }
+  },
+  {
+    "id": 136,
+    "name": "Magmander",
+    "types": [
+      "Fire",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 135,
+    "ability": "Lava Skin",
+    "moves": [
+      "Ember",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 81,
+      "attack": 86,
+      "defence": 74,
+      "specialAttack": 94,
+      "specialDefence": 70,
+      "speed": 95
+    },
+    "evolution": null
+  },
+  {
+    "id": 137,
+    "name": "Rollick",
+    "types": [
+      "Earth",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 136,
+    "ability": "Geode",
+    "moves": [
+      "Quake",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 55,
+      "attack": 62,
+      "defence": 75,
+      "specialAttack": 36,
+      "specialDefence": 43,
+      "speed": 28
+    },
+    "evolution": {
+      "level": 26,
+      "id": 138
+    }
+  },
+  {
+    "id": 138,
+    "name": "Shardillo",
+    "types": [
+      "Earth",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 137,
+    "ability": "Geode",
+    "moves": [
+      "Quake",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 87,
+      "attack": 94,
+      "defence": 107,
+      "specialAttack": 68,
+      "specialDefence": 75,
+      "speed": 60
+    },
+    "evolution": null
+  },
+  {
+    "id": 139,
+    "name": "Fennlit",
+    "types": [
+      "Light",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 138,
+    "ability": "Mirage",
+    "moves": [
+      "Gleam",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 46,
+      "attack": 48,
+      "defence": 36,
+      "specialAttack": 64,
+      "specialDefence": 54,
+      "speed": 70
+    },
+    "evolution": {
+      "level": 28,
+      "id": 140
+    }
+  },
+  {
+    "id": 140,
+    "name": "Aurafenn",
+    "types": [
+      "Light",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 139,
+    "ability": "Mirage",
+    "moves": [
+      "Gleam",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 78,
+      "attack": 80,
+      "defence": 68,
+      "specialAttack": 96,
+      "specialDefence": 86,
+      "speed": 102
+    },
+    "evolution": null
+  },
+  {
+    "id": 141,
+    "name": "Stingrit",
+    "types": [
+      "Toxic",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 140,
+    "ability": "Barbed Tail",
+    "moves": [
+      "Venom Bite",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 52,
+      "attack": 69,
+      "defence": 56,
+      "specialAttack": 37,
+      "specialDefence": 40,
+      "speed": 58
+    },
+    "evolution": {
+      "level": 29,
+      "id": 142
+    }
+  },
+  {
+    "id": 142,
+    "name": "Venomir",
+    "types": [
+      "Toxic",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 141,
+    "ability": "Barbed Tail",
+    "moves": [
+      "Venom Bite",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 84,
+      "attack": 101,
+      "defence": 88,
+      "specialAttack": 69,
+      "specialDefence": 72,
+      "speed": 90
+    },
+    "evolution": null
+  },
+  {
+    "id": 143,
+    "name": "Wickit",
+    "types": [
+      "Spirit",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 142,
+    "ability": "Last Flame",
+    "moves": [
+      "Wisp",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 47,
+      "attack": 33,
+      "defence": 42,
+      "specialAttack": 73,
+      "specialDefence": 67,
+      "speed": 48
+    },
+    "evolution": {
+      "level": 30,
+      "id": 144
+    }
+  },
+  {
+    "id": 144,
+    "name": "Spectrel",
+    "types": [
+      "Spirit",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 143,
+    "ability": "Last Flame",
+    "moves": [
+      "Wisp",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 79,
+      "attack": 65,
+      "defence": 74,
+      "specialAttack": 105,
+      "specialDefence": 99,
+      "speed": 80
+    },
+    "evolution": null
+  },
+  {
+    "id": 145,
+    "name": "Snipleaf",
+    "types": [
+      "Nature",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 144,
+    "ability": "Petal Veil",
+    "moves": [
+      "Leaf Lash",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 41,
+      "attack": 67,
+      "defence": 43,
+      "specialAttack": 48,
+      "specialDefence": 39,
+      "speed": 69
+    },
+    "evolution": {
+      "level": 20,
+      "id": 146
+    }
+  },
+  {
+    "id": 146,
+    "name": "Orchiscy",
+    "types": [
+      "Nature",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 145,
+    "ability": "Petal Veil",
+    "moves": [
+      "Leaf Lash",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 73,
+      "attack": 99,
+      "defence": 75,
+      "specialAttack": 80,
+      "specialDefence": 71,
+      "speed": 101
+    },
+    "evolution": null
+  },
+  {
+    "id": 147,
+    "name": "Corbit",
+    "types": [
+      "Shadow",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 146,
+    "ability": "Silver Wing",
+    "moves": [
+      "Ambush",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 48,
+      "attack": 59,
+      "defence": 50,
+      "specialAttack": 52,
+      "specialDefence": 41,
+      "speed": 67
+    },
+    "evolution": {
+      "level": 31,
+      "id": 148
+    }
+  },
+  {
+    "id": 148,
+    "name": "Argentaw",
+    "types": [
+      "Shadow",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 147,
+    "ability": "Silver Wing",
+    "moves": [
+      "Ambush",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 80,
+      "attack": 91,
+      "defence": 82,
+      "specialAttack": 84,
+      "specialDefence": 73,
+      "speed": 99
+    },
+    "evolution": null
+  },
+  {
+    "id": 149,
+    "name": "Humdrop",
+    "types": [
+      "Insect",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 148,
+    "ability": "Royal Nectar",
+    "moves": [
+      "Needle",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 50,
+      "attack": 46,
+      "defence": 37,
+      "specialAttack": 59,
+      "specialDefence": 50,
+      "speed": 60
+    },
+    "evolution": {
+      "level": 19,
+      "id": 150
+    }
+  },
+  {
+    "id": 150,
+    "name": "Honeyreign",
+    "types": [
+      "Insect",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 149,
+    "ability": "Royal Nectar",
+    "moves": [
+      "Needle",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 82,
+      "attack": 78,
+      "defence": 69,
+      "specialAttack": 91,
+      "specialDefence": 82,
+      "speed": 92
     },
     "evolution": null
   }

@@ -5,7 +5,12 @@ import north from './public/maps/route1.json' with {type:'json'}
 import db from './public/data/monsters.json' with {type:'json'}
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']})
 try{
-for(const [id,area] of [[111,'Sunfall dunes'],[114,'Cindercrest'],[117,'Sunfall Temple'],[119,'Route 1'],[121,'Route 1'],[123,'Saltwick fishing'],[125,'Echo Cave']]){
+const cases=[[111,'Sunfall dunes'],[114,'Cindercrest'],[117,'Sunfall Temple'],[119,'Route 1'],[121,'Route 1'],[123,'Saltwick fishing'],[125,'Echo Cave'],
+ [127,'Saltwick fishing'],[129,'Route 2'],[131,'Saltwick fishing'],[133,'Route 2'],
+ [135,'Cindercrest'],[137,'Echo Cave'],[139,'Sunfall dunes'],[141,'Sunfall dunes'],
+ [143,'Sunfall Temple'],[145,'Route 1'],[147,'Sunfall Temple'],[149,'Route 1']]
+for(const [id,area] of cases){
+if(id<Number(process.argv[2]??0))continue
 const middle=db[id-1],final=db[middle.evolution.id-1]
 const base=db.find(m=>m.evolution?.id===id)??middle
 const level=middle.evolution.level-1
@@ -41,8 +46,11 @@ await p.tap('[data-key=Select]')
 await p.tap('#browse')
 await p.tap('#areaPicker')
 await p.locator('#cards').getByText(area).tap()
-if(!await p.locator('#cards').getByText(base.name).count())await p.locator("#info").getByText("▶").tap()
-await p.locator('#cards').getByText(base.name).tap()
+const card=p.locator('#cards').getByText(base.name,{exact:true})
+for(let page=1;page<Math.ceil(db.length/10)&&!await card.count();page++){
+ await p.locator('#info').getByText('▶').tap()
+}
+await card.tap()
 await p.locator('#info').filter({hasText:db[base.evolution.id-1].name}).waitFor()
 for(let i=base.id;i<final.id;i++)await p.getByLabel('Next species').tap()
 await p.tap('#accept')
