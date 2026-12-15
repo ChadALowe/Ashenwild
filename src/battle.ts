@@ -1,3 +1,4 @@
+import {spritePosition} from './sprites'
 import {contenders,solarTeam} from './arena'
 import {movesAt,element,ailments,multiplier,habitats} from './combat'
 import {saveKey,read} from './saves'
@@ -72,7 +73,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    get(art).classList.toggle('starterPose',row>=0)
    get(art).style.setProperty('--pose-row',row*50+'%')
    get(side).dataset.health=m.hp/max(m)<=.25?'low':m.hp/max(m)<=.5?'half':'healthy'
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/35+'%'
+   get(art).style.backgroundPosition=spritePosition(f,db.length)
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
@@ -314,7 +315,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/35+'%'
+     pose.style.backgroundPosition=spritePosition(frame,db.length)
      b.prepend(pose)
    })
  }

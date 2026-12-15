@@ -2671,5 +2671,161 @@
       "speed": 105
     },
     "evolution": null
+  },
+  {
+    "id": 107,
+    "name": "Curlaw",
+    "types": [
+      "Water",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 106,
+    "ability": "Reef Guard",
+    "moves": [
+      "Splash Jet",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 50,
+      "attack": 53,
+      "defence": 68,
+      "specialAttack": 42,
+      "specialDefence": 46,
+      "speed": 23
+    },
+    "evolution": {
+      "level": 14,
+      "id": 108
+    }
+  },
+  {
+    "id": 108,
+    "name": "Reefclaw",
+    "types": [
+      "Water",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 107,
+    "ability": "Reef Guard",
+    "moves": [
+      "Splash Jet",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 70,
+      "attack": 73,
+      "defence": 88,
+      "specialAttack": 62,
+      "specialDefence": 66,
+      "speed": 43
+    },
+    "evolution": {
+      "level": 28,
+      "id": 109
+    }
+  },
+  {
+    "id": 109,
+    "name": "Bastide",
+    "types": [
+      "Water",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 108,
+    "ability": "Reef Guard",
+    "moves": [
+      "Splash Jet",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 90,
+      "attack": 93,
+      "defence": 108,
+      "specialAttack": 82,
+      "specialDefence": 86,
+      "speed": 63
+    },
+    "evolution": null
+  },
+  {
+    "id": 110,
+    "name": "Zapbug",
+    "types": [
+      "Electric",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 109,
+    "ability": "Static Wing",
+    "moves": [
+      "Spark",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 44,
+      "attack": 42,
+      "defence": 40,
+      "specialAttack": 61,
+      "specialDefence": 48,
+      "speed": 59
+    },
+    "evolution": {
+      "level": 18,
+      "id": 111
+    }
+  },
+  {
+    "id": 111,
+    "name": "Arcarab",
+    "types": [
+      "Electric",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 110,
+    "ability": "Static Wing",
+    "moves": [
+      "Spark",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 64,
+      "attack": 62,
+      "defence": 60,
+      "specialAttack": 81,
+      "specialDefence": 68,
+      "speed": 79
+    },
+    "evolution": {
+      "level": 32,
+      "id": 112
+    }
+  },
+  {
+    "id": 112,
+    "name": "Voltarch",
+    "types": [
+      "Electric",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 111,
+    "ability": "Static Wing",
+    "moves": [
+      "Spark",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 84,
+      "attack": 82,
+      "defence": 80,
+      "specialAttack": 101,
+      "specialDefence": 88,
+      "speed": 99
+    },
+    "evolution": null
   }
 ]
