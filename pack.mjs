@@ -17,7 +17,7 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
 })){
  boxes.push(...(side==="front"?[[4,130,510,441],[560,220,870,440],[950,20,1536,445]]:[[25,600,490,963],[578,705,890,942],[969,520,1521,969]]))
  boxes.push(...(side==="front"?[[118,66,363,250],[420,0,840,274],[910,85,1117,251],[23,255,432,584],[470,359,765,588],[797,274,1238,585]]:[[108,636,329,855],[412,589,805,868],[916,685,1119,859],[16,865,426,1235],[464,984,765,1227],[811,872,1231,1230]]))
- const data=await page.evaluate(async({boxes,url,extra,ash,sheets,side,coast,angling,arena,reef,relics,vault,solara,frostUrl,shellUrl,emberUrl,expansion})=>{
+ const data=await page.evaluate(async({boxes,url,extra,ash,sheets,side,coast,angling,arena,reef,relics,vault,solara,frostUrl,shellUrl,emberUrl,briarUrl,expansion})=>{
  const poses=await Promise.all(sheets.map(async src=>{const im=new Image();im.src=src;await im.decode();return im}))
  for(const [n,rows] of [[0,86,172,255,346,432,520],[1,84,171,255,340,426,520],[2,83,166,256,342,425,520]].entries()){
    for(let i=0;i<(n===2?8:9);i++){
@@ -84,15 +84,33 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
    [45,408,282,656],[308,370,642,658],[662,333,1086,638],
    [36,1122,231,1380],[273,1060,536,1390],[559,1017,1086,1448]
  ]))
+ const briar=new Image();briar.src=briarUrl;await briar.decode()
+ const cuts26=side==='front'?[
+   [12,50,80,106],[89,13,201,106],[210,32,275,106],[281,0,395,106],
+   [3,246,80,302],[71,210,205,301],[205,233,279,301],[281,211,399,301]
+ ]:[
+   [15,146,85,211],[93,109,202,211],[216,129,276,211],[289,106,398,211],
+   [3,330,80,398],[80,302,208,398],[209,325,280,398],[285,302,400,398]
+ ]
+ boxes.push(...cuts26.map(rect=>rect.map(v=>Math.round(v*briar.width/400))))
  const atlas=document.createElement('canvas');atlas.width=288;atlas.height=Math.ceil(boxes.length/3)*96
  const ctx=atlas.getContext('2d');ctx.imageSmoothingQuality='high'
  boxes.forEach(([x,y,r,b],i)=>{
    const w=r-x,h=b-y,k=92/Math.max(w,h),a=Math.round(w*k),d=Math.round(h*k)
-   ctx.drawImage(i>=112?ember:i>=106?shell:i>=100?frost:i>=71?newArt[Math.floor((i-71)/10)]:i>=68?sun:i>=65?tomb:i>=62?sand:i>=59?coral:i>=56?tide:i>=53?fish:i>=50?sea:i>=24?poses[Math.floor((i-24)/9)]:i>=18?fire:i>=15?cave:image,x,y,w,h,i%3*96+Math.floor((96-a)/2),Math.floor(i/3)*96+94-d,a,d)
+   if(i===123&&side==='front'){
+     // The baby narwhal's tail sits below the adult's horn. Pack the two strips separately.
+     const dx=i%3*96+Math.floor((96-a)/2),dy=Math.floor(i/3)*96+94-d
+     const split=Math.round(h*.45),top=Math.round(d*split/h)
+     const inset=Math.round(w*.08),gap=Math.round(a*inset/w)
+     ctx.drawImage(briar,x,y,w,split,dx,dy,a,top)
+     ctx.drawImage(briar,x+inset,y+split,w-inset,h-split,dx+gap,dy+top,a-gap,d-top)
+     return
+   }
+   ctx.drawImage(i>=118?briar:i>=112?ember:i>=106?shell:i>=100?frost:i>=71?newArt[Math.floor((i-71)/10)]:i>=68?sun:i>=65?tomb:i>=62?sand:i>=59?coral:i>=56?tide:i>=53?fish:i>=50?sea:i>=24?poses[Math.floor((i-24)/9)]:i>=18?fire:i>=15?cave:image,x,y,w,h,i%3*96+Math.floor((96-a)/2),Math.floor(i/3)*96+94-d,a,d)
  })
  return atlas.toDataURL().split(',')[1]
  },
- {boxes,side,emberUrl:'data:image/png;base64,'+fs.readFileSync('sources/ember.png','base64'),shellUrl:'data:image/png;base64,'+fs.readFileSync('sources/shell.png','base64'),frostUrl:"data:image/png;base64,"+fs.readFileSync("sources/frost.png","base64"),expansion:['bloom','crystal','wyrm'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),solara:"data:image/png;base64,"+fs.readFileSync("public/art/solara.png","base64"),vault:"data:image/png;base64,"+fs.readFileSync("public/art/vault.png","base64"),relics:"data:image/png;base64,"+fs.readFileSync("public/art/relics.png","base64"),reef:"data:image/png;base64,"+fs.readFileSync("sources/reef.png","base64"),arena:"data:image/png;base64,"+fs.readFileSync("public/art/arena.png","base64"),angling:"data:image/png;base64,"+fs.readFileSync("sources/angling.png","base64"),coast:"data:image/png;base64,"+fs.readFileSync("public/art/coast.png","base64"),sheets:['grove','tide','forge'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),ash:"data:image/png;base64,"+fs.readFileSync("sources/cinder.png","base64"),extra:"data:image/png;base64,"+fs.readFileSync("sources/depths.png","base64"),url:'data:image/png;base64,'+fs.readFileSync('sources/'+side+'.png','base64')})
+ {boxes,side,briarUrl:'data:image/png;base64,'+fs.readFileSync('sources/briar.png','base64'),emberUrl:'data:image/png;base64,'+fs.readFileSync('sources/ember.png','base64'),shellUrl:'data:image/png;base64,'+fs.readFileSync('sources/shell.png','base64'),frostUrl:"data:image/png;base64,"+fs.readFileSync("sources/frost.png","base64"),expansion:['bloom','crystal','wyrm'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),solara:"data:image/png;base64,"+fs.readFileSync("public/art/solara.png","base64"),vault:"data:image/png;base64,"+fs.readFileSync("public/art/vault.png","base64"),relics:"data:image/png;base64,"+fs.readFileSync("public/art/relics.png","base64"),reef:"data:image/png;base64,"+fs.readFileSync("sources/reef.png","base64"),arena:"data:image/png;base64,"+fs.readFileSync("public/art/arena.png","base64"),angling:"data:image/png;base64,"+fs.readFileSync("sources/angling.png","base64"),coast:"data:image/png;base64,"+fs.readFileSync("public/art/coast.png","base64"),sheets:['grove','tide','forge'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),ash:"data:image/png;base64,"+fs.readFileSync("sources/cinder.png","base64"),extra:"data:image/png;base64,"+fs.readFileSync("sources/depths.png","base64"),url:'data:image/png;base64,'+fs.readFileSync('sources/'+side+'.png','base64')})
  fs.writeFileSync('public/art/'+side+'.png',Buffer.from(data,'base64'))
 }
 await browser.close()

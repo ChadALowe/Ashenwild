@@ -2983,5 +2983,209 @@
       "speed": 95
     },
     "evolution": null
+  },
+  {
+    "id": 119,
+    "name": "Sporehop",
+    "types": [
+      "Toxic",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 118,
+    "ability": "Spore Veil",
+    "moves": [
+      "Venom Bite",
+      "Seed Toss"
+    ],
+    "stats": {
+      "hp": 56,
+      "attack": 47,
+      "defence": 48,
+      "specialAttack": 61,
+      "specialDefence": 51,
+      "speed": 35
+    },
+    "evolution": {
+      "level": 22,
+      "id": 120
+    }
+  },
+  {
+    "id": 120,
+    "name": "Mycroak",
+    "types": [
+      "Toxic",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 119,
+    "ability": "Spore Veil",
+    "moves": [
+      "Venom Bite",
+      "Seed Toss"
+    ],
+    "stats": {
+      "hp": 88,
+      "attack": 79,
+      "defence": 80,
+      "specialAttack": 93,
+      "specialDefence": 83,
+      "speed": 67
+    },
+    "evolution": null
+  },
+  {
+    "id": 121,
+    "name": "Budroe",
+    "types": [
+      "Nature",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 120,
+    "ability": "Spring Step",
+    "moves": [
+      "Leaf Lash",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 48,
+      "attack": 49,
+      "defence": 38,
+      "specialAttack": 55,
+      "specialDefence": 51,
+      "speed": 70
+    },
+    "evolution": {
+      "level": 25,
+      "id": 122
+    }
+  },
+  {
+    "id": 122,
+    "name": "Bloomhart",
+    "types": [
+      "Nature",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 121,
+    "ability": "Spring Step",
+    "moves": [
+      "Leaf Lash",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 80,
+      "attack": 81,
+      "defence": 70,
+      "specialAttack": 87,
+      "specialDefence": 83,
+      "speed": 102
+    },
+    "evolution": null
+  },
+  {
+    "id": 123,
+    "name": "Floelet",
+    "types": [
+      "Water",
+      "Ice"
+    ],
+    "starter": false,
+    "frame": 122,
+    "ability": "Cold Current",
+    "moves": [
+      "Splash Jet",
+      "Frost Chirp"
+    ],
+    "stats": {
+      "hp": 65,
+      "attack": 44,
+      "defence": 46,
+      "specialAttack": 61,
+      "specialDefence": 53,
+      "speed": 39
+    },
+    "evolution": {
+      "level": 24,
+      "id": 124
+    }
+  },
+  {
+    "id": 124,
+    "name": "Narwhice",
+    "types": [
+      "Water",
+      "Ice"
+    ],
+    "starter": false,
+    "frame": 123,
+    "ability": "Cold Current",
+    "moves": [
+      "Splash Jet",
+      "Frost Chirp"
+    ],
+    "stats": {
+      "hp": 97,
+      "attack": 76,
+      "defence": 78,
+      "specialAttack": 93,
+      "specialDefence": 85,
+      "speed": 71
+    },
+    "evolution": null
+  },
+  {
+    "id": 125,
+    "name": "Coglet",
+    "types": [
+      "Metal",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 124,
+    "ability": "Clockwork",
+    "moves": [
+      "Iron Claw",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 52,
+      "attack": 59,
+      "defence": 70,
+      "specialAttack": 35,
+      "specialDefence": 47,
+      "speed": 42
+    },
+    "evolution": {
+      "level": 26,
+      "id": 126
+    }
+  },
+  {
+    "id": 126,
+    "name": "Gearquill",
+    "types": [
+      "Metal",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 125,
+    "ability": "Clockwork",
+    "moves": [
+      "Iron Claw",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 84,
+      "attack": 91,
+      "defence": 102,
+      "specialAttack": 67,
+      "specialDefence": 79,
+      "speed": 74
+    },
+    "evolution": null
   }
 ]
