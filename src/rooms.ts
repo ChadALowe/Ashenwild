@@ -59,7 +59,7 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
    layer.add(host)
    blocked.add(5*13+6)
    blocked.add(6*13+6)
-   actor.setPosition(6.5*t,8.6*t)
+   actor.setPosition(6.5*t,8.5*t)
    layer.add(actor)
    refresh=()=>{}
    targets=[{x:6,y:9,label:'Leave '+room.name,exit:true},{x:6,y:5,label:room.speaker,lines:room.lines}]
@@ -82,5 +82,5 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
 }
 export function nearby(list:Target[],p:{x:number,y:number}){
  const dist=(a:Target)=>Math.hypot(p.x/t-a.x-.5,p.y/t-a.y-.65)
- return list.filter(a=>dist(a)<(a.room?1.2:1.85)).sort((a,b)=>dist(a)-dist(b))[0]
+ return list.filter(a=>dist(a)<(a.room?1.2:1.86)).sort((a,b)=>dist(a)-dist(b))[0]
 }

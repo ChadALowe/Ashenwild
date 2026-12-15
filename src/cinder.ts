@@ -96,7 +96,7 @@ export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,des
    })
  }
  function layout(w:number,h:number){
-   const s=Math.ceil(Math.max(w/map.terrain[0].length,h/13))
+   const s=Math.ceil(Math.max(w/map.terrain[0].length,h/10,w/23))
    layer.setScale(s/t)
    const axis=(n:number,v:number,total:number)=>Math.round(Math.min(0,Math.max(n-total*s,n/2-v*s/t)))
    layer.setPosition(axis(w,actor.x,map.terrain[0].length),axis(h,actor.y,map.terrain.length))

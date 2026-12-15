@@ -79,7 +79,7 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
   details.add('deck',0,13,703,294,184)
   details.add('rail',0,13,835,294,52)
   details.add('railFence',0,20,80,274,220)
-  const grass:Phaser.GameObjects.Image[]=[]
+  const grass:{sprite:Phaser.GameObjects.Image,rest:number}[]=[]
   const reduced=matchMedia("(prefers-reduced-motion: reduce)")
   const ripples:Phaser.GameObjects.Image[]=[]
   const floor=scene.add.container()
@@ -100,7 +100,10 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
       sprite.setTexture('traveler',12).setDisplaySize(tile*1.4,tile*1.1)
       ripples.push(sprite)
     }
-    if(kind==='wild'||kind==='grass')grass.push(sprite)
+    if(kind==='wild'||kind==='grass'){
+      if(kind==='wild')sprite.setDisplaySize(tile*1.16,tile*1.05)
+      grass.push({sprite,rest:sprite.scaleY})
+    }
     if(['caps','ripple','flowers','daisy','sunflower','bluebell','lotus'].includes(kind))floor.add(sprite)
     else actors.add(sprite)
   }
@@ -117,10 +120,14 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
       chunk.visible=x>-span-48&&y>-span-48&&x<scene.scale.width+48&&y<scene.scale.height+48
     }
     if(reduced.matches)clock=0
-    grass.forEach(s=>{
+    for(const {sprite:s,rest} of grass){
+      // Bend nearby blades away from the walker's feet, leaving the path clear.
+      const dx=(s.x-hero.x)/tile,dy=(s.y-hero.y)/tile-.5
+      const contact=reduced.matches?0:Math.max(0,1-dx*dx-dy*dy)
       const wind=Math.sin(clock/440+s.x/105+s.y/165)
-      s.setRotation(.055*wind)
-    })
+      s.setRotation(.055*wind+dx*contact*.64)
+      s.scaleY=rest*(1-contact*.34)
+    }
     ripples.forEach((s,i)=>{
       const phase=(clock+i*619)%2300
       s.setFrame(12+Math.min(3,Math.floor(phase/330))).setAlpha(Math.max(0,1-phase/1400))

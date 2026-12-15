@@ -43,7 +43,7 @@ export function cavern(scene:Phaser.Scene,map:MapData,flags:Set<string>){
    })
  }
  function layout(w:number,h:number){
-   const s=Math.ceil(Math.max(w/map.terrain[0].length,h/13))
+   const s=Math.ceil(Math.max(w/map.terrain[0].length,h/10,w/23))
    layer.setScale(s/t)
    const axis=(n:number,v:number,total:number)=>Math.round(Math.min(0,Math.max(n-total*s,n/2-v*s/t)))
    layer.setPosition(axis(w,actor.x,map.terrain[0].length),axis(h,actor.y,map.terrain.length))
@@ -52,6 +52,6 @@ export function cavern(scene:Phaser.Scene,map:MapData,flags:Set<string>){
  }
  return {layer,actor,clear,layout,get active(){return active},
    get targets(){return targets.filter(a=>a.kind!=='boss'||!flags.has('boss'))},
-   enter(){active=true;actor.setPosition(12.5*t,16.1*t)},leave(){active=false},
+   enter(){active=true;actor.setPosition(12.5*t,16.5*t)},leave(){active=false},
    gravel(x:number,y:number){return map.terrain[y]?.[x]==='~'}}
 }

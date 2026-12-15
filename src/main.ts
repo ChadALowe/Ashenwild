@@ -1,3 +1,4 @@
+import {Walker,isDirection} from './walking'
 import {setupAtlas} from './atlas'
 import {nextContender} from './arena'
 import {cindercrest} from './cinder'
@@ -10,7 +11,7 @@ let guide:ReturnType<typeof fieldGuide>
 import {appendCoast,connect,tile} from "./grid"
 import {interactions,interior,nearby} from "./rooms"
 import {buildWorld} from './world'
-import {bind,showPad,paused,down} from './controller'
+import {bind,showPad,paused,down,heading} from './controller'
 import Phaser from 'phaser'
 import '@fontsource/press-start-2p/latin.css'
 import './style.css'
@@ -166,7 +167,7 @@ class Valley extends Phaser.Scene {
     const sample=this.add.image(0,0,'terrain',0).setVisible(false)
     const caption=el('caption')
     const names=['Cottage','Apothecary','Windmill','Market','Oak','Pine','Berries','Wildflowers','Grass','Trail','Cobbles','Water','Shoreline']
-    let inspecting=false,index=0,face=0,step=0,clock=0
+    let inspecting=false,index=0,face=0,clock=0
     const inspect=(open:boolean)=>{
       inspecting=open
       caption.hidden=!open
@@ -176,7 +177,10 @@ class Valley extends Phaser.Scene {
       room.layer.setAlpha(open?.32:1)
       cave.layer.setAlpha(open?.32:1)
     }
-    bind(key=>{
+    const walker=new Walker()
+    let interactOnArrival=false
+    const act=(key:string)=>{
+
       if(battle.active){battle.key(key);return}
       if(guide.active){guide.key(key);return}
       if(cast){
@@ -193,6 +197,11 @@ class Valley extends Phaser.Scene {
         if(key==="B")lines=[]
         return
       }
+      if(isDirection(key)){
+        if(!inspecting)walker.tap(key)
+        return
+      }
+      if(key==="A"&&walker.moving){interactOnArrival=true;return}
       if(key==="A"){
         const a=target()
         if(inspecting)inspect(false)
@@ -231,7 +240,7 @@ class Valley extends Phaser.Scene {
           if(kind==='rest'){battle.heal();lines=['Everyone is rested. The Sun Arena is east of the inn.']}
           if(kind==='bazaar')battle.shop('Pip','Solara Bazaar')
           if(kind==='colosseum'){
-            desert.leave();room.enter(this.cache.json.get('rooms').solar);face=4;step=0
+            desert.leave();room.enter(this.cache.json.get('rooms').solar);face=4
           }
           if(kind==='solar'){
             const c=nextContender(battle.flags,true)
@@ -284,8 +293,8 @@ class Valley extends Phaser.Scene {
           speaker='Fern'
           lines=battle.reward('fern')?['That dent in the whistle… My brother carved it to sound like a Rivolt.','There’s fresh wax inside. He was here recently. Take 100 gold for bringing this back.']:['If you hear those three notes again, follow them.']
         }
-        else if(a?.room){room.enter(a.room);face=4;step=0}
-        else if(a?.exit){if(room.solar)desert.resume();room.leave();face=0;step=0}
+        else if(a?.room){room.enter(a.room);face=4}
+        else if(a?.exit){if(room.solar)desert.resume();room.leave();face=0}
         else if(a?.lines){lines=[...a.lines];speaker=a.label;if(speaker==="Mira")battle.heal();if(speaker==="Nessa"){battle.heal();lines.unshift("Your party is fully healed.")}}
       }
       if(key==='L'||key==='R'){
@@ -295,7 +304,8 @@ class Valley extends Phaser.Scene {
       if(key==='Select'){inspect(false);guide.open()}
       if(key==='B'&&inspecting)inspect(false)
       if(!key.startsWith('Arrow')&&['A','L','R','Select'].includes(key))chime()
-    })
+    }
+    bind(act)
     const resize=()=>{
       const {clientWidth:w,clientHeight:h}=el('game')
       if(!w||!h)return
@@ -303,7 +313,7 @@ class Valley extends Phaser.Scene {
       room.layout(w,h)
       this.scale.updateBounds()
       sky.setPosition(w/2,h/2).setScale(Math.max(w/1672,h/941))
-      world.setScale(Math.ceil(32*Math.max(w/width,h/height,h/1100))/32)
+      world.setScale(Math.ceil(32*Math.max(w/width,h/height,h/(tile*10),w/(tile*23)))/32)
       sample.setPosition(w/2,h/2)
     }
     resize()
@@ -340,6 +350,7 @@ class Valley extends Phaser.Scene {
       const title=desert.active&&tx>=27?'Solara · Sun Arena':vault.active?(battle.flags.has('sphinx')?'Sunfall · Vault cleared':ty<9?'Guardian chamber':ty<17?'Eclipse hall':'Horizon hall'):desert.active?(battle.flags.has('sunfall')?'Sunfall · Quiet dunes':'Sunfall · Sandstorm'):!cave.active&&ty>=coast.start?(ty>=coast.start+south.townRow?'Saltwick · Lantern Bay':'Route 2 · Tideway'):cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')?'Caldera · Return to Vale': 'Caldera · Upper mine'):cave.active?(battle.flags.has('boss')?battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage':battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):inGrass(tx,ty)?"Route 1 · Tall grass":north.name
       if(zone.textContent!==title)zone.textContent=title
       if(speech.textContent!==message)speech.textContent=message
+      if(!playing||paused()){walker.clearInput();interactOnArrival=false}
       if(!playing){lines=[];if(inspecting)inspect(false);return}
       if(!paused()&&!lines.length&&!cast){
         clock+=delta
@@ -350,22 +361,22 @@ class Valley extends Phaser.Scene {
           else sample.setTexture('curves','pond')
           sample.setScale(this.scale.height*.44/sample.width)
         }else{
-          const dx=+down('Right')-+down('Left'),dy=+down('Down')-+down('Up')
-          const distance=Math.min(delta,50)*(down('B')?.42:.22)/Math.max(1,Math.hypot(dx,dy))
-          if(dx||dy){
-            face=dx?8:dy<0?4:0
-            hero.setFlipX(dx<0)
-            const oldX=hero.x,oldY=hero.y
-            if(clear(hero.x+dx*distance,hero.y))hero.x+=dx*distance
-            if(clear(hero.x,hero.y+dy*distance))hero.y+=dy*distance
-            const moved=Math.hypot(hero.x-oldX,hero.y-oldY)
-            step=moved?step+moved:0
+          const {facing,frame,arrived}=walker.advance(hero,tile,clear,heading(),down('B'),delta,
+            face===4?'Up':face===0?'Down':hero.flipX?'Left':'Right')
+          if(facing){
+            face=facing==='Up'?4:facing==='Down'?0:8
+            hero.setFlipX(facing==='Left')
+          }
+          hero.setFrame(face+frame)
+          if(arrived){
             const nx=Math.floor(hero.x/tile),ny=Math.floor(hero.y/tile)
-            if(!room.active&&(nx!==tx||ny!==ty)){
-              if(cave.active?cave.gravel(nx,ny):inGrass(nx,ny)||coast.wild(nx,ny))battle.step(cave.active,cinder.active,!cave.active&&ny>=coast.start,false,desert.active,vault.active)
+            if(!room.active&&(cave.active?cave.gravel(nx,ny):inGrass(nx,ny)||coast.wild(nx,ny))){
+              battle.step(cave.active,cinder.active,!cave.active&&ny>=coast.start,false,desert.active,vault.active)
             }
-          }else step=0
-          hero.setFrame(face+(step?Math.floor(step/24)%4:1))
+            if(battle.active||interactOnArrival)walker.clearInput()
+            if(interactOnArrival&&!battle.active)act('A')
+            interactOnArrival=false
+          }
         }
       }
       const {width:w,height:h}=this.scale

@@ -68,6 +68,8 @@ Run node index.test.mjs to test evolution history and the small landscape layout
 
 Press Start → World Map or M while exploring. The pin marks your region. Tap one of eight landmarks or use the arrow keys for directions. Return, X or M resumes the game. The map is a regional guide, with no fast travel.
 
+Tap a new direction while standing still to turn in place. Tap again for one tile, hold to keep walking, or hold B (X on the keyboard) to run. A direction pressed mid-step takes effect at the next tile. Press A during a step to interact on arrival. Run `node walking.test.mjs` to check the movement rules.
+
 The traveler sheet covers walking, running and water ripples. Grass sways in the wind and movement stops animating against obstacles. Run node atlas.test.mjs and npm test with the game on port 5173 for the map and mobile controls.
 
 ### Battle forecasts and new encounters

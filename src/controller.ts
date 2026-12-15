@@ -1,9 +1,11 @@
+import {isDirection} from './walking'
 const get=(id:string)=>document.getElementById(id)!
 const pad=get('pad'), menu=get('settings'), rotate=get('rotate'), cross=get('cross')
 const touch=navigator.maxTouchPoints>0
 const held=new Map<string,string[]>()
 const directions=['Up','Right','Down','Left']
 const buttons=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-key]'))
+export const heading=()=>Array.from(held.values()).reverse().map(keys=>keys[0]).find(isDirection)
 export const down=(key:string)=>Array.from(held.values()).some(keys=>keys.includes(key))
 export const paused=()=>pad.hidden||!menu.hidden||!rotate.hidden||document.hidden
 function render(){
@@ -75,8 +77,12 @@ export function bind(action:(key:string)=>void){
     if(!cross.hasPointerCapture(e.pointerId)||paused())return
     const r=cross.getBoundingClientRect()
     const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
-    const threshold=Math.max(r.width*.07,Math.hypot(x,y)*.4)
-    held.set(String(e.pointerId),directions.filter((_,i)=>[-y,x,y,-x][i]>threshold))
+    const id=String(e.pointerId)
+    const previous=held.get(id)?.[0]
+    const direction=Math.max(Math.abs(x),Math.abs(y))<r.width*.09?undefined:
+      Math.abs(x)>Math.abs(y)?(x>0?'Right':'Left'):(y>0?'Down':'Up')
+    held.set(id,direction?[direction]:[])
+    if(direction&&direction!==previous)action(direction)
     render()
   }
   cross.onpointermove=move
