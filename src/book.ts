@@ -1,6 +1,6 @@
 import {spritePosition} from './sprites'
 import {contenders,nextContender,solarTeam} from './arena'
-import {movesAt,habitats} from './combat'
+import {movesAt,habitats,passive} from './combat'
 import {saveKey,slots} from "./saves"
 import type {battles} from "./battle"
 export type Species={id:number,name:string,types:string[],frame:number,starter:boolean,stats:Record<string,number>, evolution:{id:number,level:number}|null,ability:string,moves:string[]}
@@ -161,7 +161,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
    }
    const s=current.stats
    const caught=[...battle.party,...battle.box].find(m=>m.id===current.id)
-   byId('info').textContent=(guide?(caught?(caught.partner?"Partner":"Caught")+" · Lv. "+caught.level:registered(current)?'Registered':source(current))+' · '+current.ability+'\n':'')+
+   byId('info').textContent=(guide?(caught?(caught.partner?"Partner":"Caught")+" · Lv. "+caught.level:registered(current)?'Registered':source(current))+' · '+current.ability+' '+passive(current.ability)+'\n':'')+
     'HP '+s.hp+'   ATK '+s.attack+'   DEF '+s.defence+'\nSP. ATK '+s.specialAttack+'   SP. DEF '+s.specialDefence+'   SPD '+s.speed+
     '\n'+current.moves.join('  /  ')+(guide?'\nLv 6 '+movesAt(current,10)[2]+' · Lv 10 '+movesAt(current,10)[3]:'')
    if(guide){

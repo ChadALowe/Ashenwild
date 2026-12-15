@@ -47,3 +47,58 @@ export function chooseResponse(moves:{minimum:number,expected:number,ailment:boo
  const candidates=scores.flatMap((score,i)=>score===best?[i]:[])
  return candidates[Math.floor(Math.random()*candidates.length)]
 }
+
+// Power, accuracy, maximum uses, priority. Move order in a learnset is cosmetic.
+export const techniques:Record<string,[number,number,number,number]>={
+ Ember:[50,100,25,0],'Flame Roll':[64,95,15,0],'Forge Blast':[85,85,8,0],Wildfire:[78,90,10,0],
+ 'Leaf Lash':[56,100,25,0],'Seed Toss':[45,100,25,1],'Bramble Trap':[68,95,15,0],'Canopy Crash':[90,85,8,0],
+ 'Splash Jet':[44,100,25,1],'Tidal Echo':[60,100,18,0],Undertow:[70,95,12,0],Deluge:[85,85,8,0],
+ Scratch:[48,100,30,0],Bite:[54,100,25,0],Chirp:[40,100,30,1],Stampede:[80,90,10,0],
+ Mudslide:[56,100,20,0],Quake:[75,95,12,0],'Fault Line':[90,80,8,0],
+ 'Iron Claw':[55,100,22,0],'Steel Rush':[46,100,18,1],'Anvil Drop':[85,85,10,0],
+ Spark:[50,100,25,0],'Arc Flash':[66,95,15,0],Thunderclap:[80,90,10,0],
+ 'Venom Bite':[50,100,20,0],'Acid Rain':[62,95,18,0],Blight:[76,90,12,0],
+ Wisp:[50,100,25,0],'Soul Drain':[58,95,12,0],Haunting:[75,95,10,0],
+ Ambush:[46,100,20,1],Nightfall:[66,95,15,0],Eclipse:[88,85,8,0],
+ Needle:[48,100,25,0],Swarm:[65,95,16,0],'Hive Fury':[80,90,10,0],
+ 'Frost Chirp':[48,100,25,0],'Ice Fang':[60,95,15,0],Whiteout:[80,85,10,0],
+ Pulse:[55,100,20,0],'Dream Rift':[68,95,15,0],Mindstorm:[84,85,10,0],
+ Gleam:[52,100,25,0],Sunbeam:[68,95,14,0],Daybreak:[80,90,10,0],
+ Desperation:[32,100,0,0]
+}
+element.Desperation='Beast'
+export const physical=new Set(['Leaf Lash','Bite','Scratch','Venom Bite','Ambush','Iron Claw','Quake','Bramble Trap','Ice Fang','Steel Rush','Anvil Drop','Stampede','Needle','Flame Roll','Canopy Crash','Desperation'])
+// Related abilities share a passive effect. The guide shows the exact bonus.
+export const traitLabels={
+ guard:'−10% damage taken',
+ immune:'Status immunity',
+ swift:'+20% speed',
+ precise:'+10 accuracy',
+ keen:'Double crit rate',
+ rally:'+25% power below half HP',
+ affinity:'+10% own-type power',
+}
+export const passive=(ability:string)=>traitLabels[traitId(ability)]
+const groups:Record<keyof typeof traitLabels,string[]>={
+ guard: ["Rooted","Wax Guard","Storm Coat","Scrap Armour","Spore Coat","Blubber","Coral Guard","Shell Wall","Bloom Shell","Solar Guard","Sunscale","Briar Armor","Snow Pelt","Reef Guard","Coal Hide","Pearl Ward","Iron Shell","Snow Coat","Lava Skin","Warm Fur","Oak Husk","Prism Shell","Cloud Fleece","Gel Coat","Hot Coat","Spike Hide","Ivory Guard"],
+ rally: ["Kindle","Sprout","Rekindle","Blossom","Forager","Last Flame","Royal Nectar","Gem Heart","Rebirth"],
+ immune: ["Mist Veil","Molt","Steam Veil","Moon Veil","Refraction","Spore Veil","Mirage","Petal Veil","Camouflage","Smoke Veil","Reflection"],
+ affinity: ["Scavenge","Salvage","Moon Dust","Magma Veins","Hiveborn","Snowblind","Static","Undertow","Halo","Starlight","Dynamo","Excavator","Sea Glass","Moon Ink","High Voltage","Majesty","Heat Current","Sun Mirror","Echo Vessel","Mischief","Ratchet","Ripple","Burrow","Moonwake","Cold Current","Clockwork","Geode","Canopy","Ink Cloud","Frost Echo","Stone Pack","Dream Dust","Resonance","Day Song","Pack Ice","River Pearl","High Charge","Petal Gills","Web Trap","Boiler","Pack Call","Sand Wake","Red Lantern","Royal Pride","Eclipse","Star Tide","Dawn Crest"],
+ keen: ["Briars","Sting","Snap","Barbed Tail","Barbs","Iron Horn","Deep Drill","Fossil Fang","Gambit"],
+ precise: ["Night Watch","Hive Mind","Facet","Sonar","Star Chart","Vigil","Omen","Tomb Watch","Stone Watch","Heat Sense","Keen Eye"],
+ swift: ["Springheel","Slick","Drift","Sandstep","Surge","Static Wing","Spring Step","Storm Sail","Silver Wing","Steam Jet","Hot Hooves","Dust Dash","Silent Step","Reef Rush","Moon Drift","Melt Wing","Long Stride"],
+}
+const traits=new Map<string,keyof typeof traitLabels>()
+for(const key of Object.keys(groups) as (keyof typeof traitLabels)[]){
+ for(const ability of groups[key])traits.set(ability,key)
+}
+export const traitId=(ability:string)=>traits.get(ability)??'affinity'
+export function first(speedA:number,speedB:number,a:string,b:string){
+ const diff=techniques[a][3]-techniques[b][3]||speedA-speedB
+ return diff?diff>0:Math.random()<.5
+}
+export function catchChance(s:Species,hpFraction:number,condition:boolean){
+ const total=Object.values(s.stats).reduce((a,b)=>a+b,0)
+ const base=Math.max(.10,Math.min(.38,.58-total/1100))
+ return Math.min(.97,base+(1-hpFraction)*.56+(condition?.12:0))
+}

@@ -223,7 +223,7 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #battle #lead .xp{height:.6em;accent-color:#68cafa;margin:.45em 0 0}
 #battle:not(.team) #commands{border:4px double #ffda98;line-height:1.6}
 #battle:not(.team) #actions button.focus{background:#804459;color:#fff2c7}
-#battle:not(.team) #actions button.focus::before{content:'▸ ';color:#ffd976}
+#battle:not(.team) #actions button.focus:not([data-cost])::before{content:'▸ ';color:#ffd976}
 @media(prefers-reduced-motion:no-preference){
  #zone:not([hidden]){animation:arrive .24s ease-out}
  #book:not(.guide) [aria-pressed=true] i{animation:bob .85s steps(3) infinite alternate}
@@ -233,3 +233,12 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
  @keyframes encounter{from{opacity:.35;filter:brightness(1.8)}}
 }
 #settings nav :focus-visible{outline:2px solid #ffdf86;outline-offset:2px}
+#actions [data-cost]::before{content:attr(data-cost);display:block;color:#adf0df;font-size:.78em;margin-bottom:.4em}
+#actions .spent{opacity:.55}
+#battle #commands:has([data-cost]){bottom:1.5%;left:2%;right:2%;padding:.45em}
+#battle #commands:has([data-cost]) #actions{margin-top:.45em;gap:.35em}
+#battle #actions button[data-cost]{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;padding:.4em .1em}
+#actions [data-cost]::before{grid-area:1/2;margin:0}
+#actions [data-cost]::after{grid-area:2/2}
+#battle:has([data-cost]) #ally{bottom:46%;width:31vmin}
+#battle:has([data-cost]) #foe{bottom:47%}

@@ -25,6 +25,8 @@ try{
   await p.keyboard.up('ArrowUp')
  }
  await enter(/Deckhand Kit/)
+ // Keep combat rolls stable while testing the badge and reload path.
+ await p.evaluate(()=>{let seed=1;Math.random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296)})
  for(const label of [/Deckhand Kit/,/Navigator Ren/,/Captain Nerida/]){
   await p.getByText(label).waitFor()
   await tap()

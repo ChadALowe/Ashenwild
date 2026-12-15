@@ -1,11 +1,11 @@
-import {chooseResponse} from './combat'
+import {techniques,physical,traitId,traitLabels,first,catchChance,chooseResponse} from './combat'
 import {clues} from './story'
 import {spritePosition} from './sprites'
 import {contenders,solarTeam} from './arena'
 import {movesAt,element,ailments,multiplier,habitats} from './combat'
 import {saveKey,read} from './saves'
 import type {Species} from './book'
-type Member={partner?:boolean,id:number,level:number,hp:number,xp:number}
+type Member={pp?:Record<string,number>,partner?:boolean,id:number,level:number,hp:number,xp:number}
 const get=(id:string)=>document.getElementById(id)!
 export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  const panel=get('battle'),actions=get('actions'),log=get('log')
@@ -20,6 +20,22 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  const status=new Map<Member,string>()
  const party:Member[]=[]
+ const participants=new Set<Member>()
+ let attempts=0
+ const trait=(m:Member)=>traitId(species(m).ability)
+ const speed=(m:Member)=>(species(m).stats.speed+m.level*2)*(trait(m)==='swift'?1.2:1)*(status.get(m)==='Chill'?.6:1)
+ const pp=(m:Member,move:string)=>m.pp?.[move]??techniques[move][2]
+ function available(m:Member){
+   const moves=movesAt(species(m),m.level)
+   return moves.some(move=>pp(m,move)>0)?moves:['Desperation']
+ }
+ function resetFight(){
+   status.clear()
+   participants.clear()
+   participants.add(party[0])
+   attempts=0
+ }
+ function rest(m:Member){m.hp=max(m);delete m.pp}
  let wild:Member, busy=false, cursor=0, cooldown=0
  let choices:Record<string,()=>void>={}
  let cancel:(()=>void)|undefined
@@ -105,11 +121,14 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      b.textContent=label
      if(element[label]){
        const lead=party[0]
-       const index=movesAt(species(lead),lead.level).indexOf(label)
-       const {bonus,loss,canApply}=forecast(lead,wild,label,index)
+       const {bonus,loss,canApply,accuracy}=forecast(lead,wild,label)
        const low=loss(0,false),high=loss(1,!!canApply)
        const range=low===high?String(low):low+'–'+high
+       const [power,,limit,priority]=techniques[label]
        b.dataset.detail=element[label]+(bonus>1?' ↑':bonus<1?' ↓':'')+' · '+range+' HP'
+       b.dataset.cost=(limit?pp(lead,label)+'/'+limit+' PP':'Free')+' · '+accuracy+'%'+(priority?' ↑':'')
+       b.title=power+' power · '+(physical.has(label)?'Physical':'Special')+' · '+b.dataset.cost
+       if(limit&&!pp(lead,label))b.classList.add('spent')
      }
      b.onclick=()=>{if(!busy)fn()}
      actions.append(b)
@@ -165,31 +184,45 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    target.classList.remove('struck')
    fx.remove();flash.remove();number.remove()
  }
- function forecast(a:Member,b:Member,move:string,index:number){
-   const physical=['Bite','Scratch','Venom Bite','Ambush','Iron Claw','Quake','Bramble Trap'].includes(move)
-   const power=species(a).stats[physical?'attack':'specialAttack']
-   const guard=species(b).stats[physical?'defence':'specialDefence']
+ function forecast(a:Member,b:Member,move:string){
+   const [strength,aim]=techniques[move]
+   const accuracy=Math.min(100,aim+(trait(a)==='precise'?10:0))
+   const power=species(a).stats[physical.has(move)?'attack':'specialAttack']
+   const guard=species(b).stats[physical.has(move)?'defence':'specialDefence']
    const bonus=multiplier(move,species(b))
    const type=element[move],condition=ailments[type]
    const penalty=status.get(a)==='Chill'?.65:status.get(a)==='Burn'?.8:1
-   const canApply=condition&&!status.has(b)&&!species(b).types.includes(type)
-   function loss(roll:number,inflict:boolean){
+   const canApply=condition&&trait(b)!=='immune'&&!status.has(b)&&!species(b).types.includes(type)
+   const boost=trait(a)==='affinity'&&species(a).types.includes(type)?1.1:
+     trait(a)==='rally'&&a.hp*2<max(a)?1.25:1
+   const defense=trait(b)==='guard'?.9:1
+   function loss(roll:number,inflict:boolean,critical=false){
      const tick=status.get(b)==='Poison'||(inflict&&condition==='Poison')?Math.ceil(max(b)/10):0
-     const damage=Math.max(1,Math.round((2+a.level*.65+power/14-guard/18+roll*2+index)*bonus*penalty))
+     const damage=Math.max(1,Math.round((2+a.level*.65+power/14-guard/18+roll*2)*(0.5+strength/110)*bonus*penalty*boost*defense*(critical?1.5:1)))
      return Math.min(b.hp,damage+tick)
    }
-   return {bonus,type,condition,canApply,loss}
+   return {accuracy,bonus,type,condition,canApply,loss}
  }
- async function strike(player:boolean,index:number){
+ async function strike(player:boolean,move:string){
    const a=player?party[0]:wild,b=player?wild:party[0]
-   const move=movesAt(species(a),a.level)[index]
-   const {bonus,type,condition,canApply,loss}=forecast(a,b,move,index)
+   const {accuracy,bonus,type,condition,canApply,loss}=forecast(a,b,move)
+   if(techniques[move][2]){
+     a.pp??={}
+     a.pp[move]=pp(a,move)-1
+   }
+   if(Math.random()*100>=accuracy){
+     menu(name(a)+' missed with '+move+'!',{})
+     await wait(750)
+     return
+   }
+   const critical=Math.random()>=1-(trait(a)==='keen'?1/8:1/16)
    const inflict=!!canApply&&Math.random()<.3
-   const amount=loss(Math.random(),inflict)
+   const amount=loss(Math.random(),inflict,critical)
+   if(move==='Soul Drain')a.hp=Math.min(max(a),a.hp+Math.ceil(amount/2))
    if(inflict)status.set(b,condition)
    const tick=status.get(b)==='Poison'
    const note=bonus>1?' · Effective':bonus<1?' · Resisted':''
-   menu(name(a)+' used '+move+'! −'+amount+' HP'+note+(tick?' · Poison':inflict?' · '+condition:''),{})
+   menu(name(a)+' used '+move+'! −'+amount+' HP'+(critical?' · Critical!':'')+note+(tick?' · Poison':inflict?' · '+condition:''),{})
    panel.dataset.element=type
    await impact(player,type,amount,bonus)
    b.hp-=amount
@@ -212,27 +245,33 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    render()
    await wait(300)
  }
- function win(){
-   const m=party[0],xp=(lineup.length?lineup:[wild]).reduce((sum,m)=>sum+m.level*4+4,0)
+ function award(m:Member,xp:number){
    const before=m.level
    if(m.level<100)m.xp+=xp
    while(m.level<100&&m.xp>=need(m)){
      m.xp-=need(m);m.level++;m.hp=max(m)
    }
-   const gold=wild.level*4+6
-   wallet.coins+=gold
    const evo=species(m).evolution,old=name(m)
-   let result=old+' won!'+(before<m.level?' Lv '+m.level:'')
+   let result=before<m.level?old+' Lv '+m.level:''
    if(evo&&m.level>=evo.level){
      m.id=evo.id;m.hp=max(m)
-     get('ally').classList.add('hit')
-     setTimeout(()=>get('ally').classList.remove('hit'),450)
      result=old+' evolved into '+name(m)+'!'
    }
+   const learned=movesAt(species(m),m.level).slice(movesAt(species(m),before).length)
+   return result+(learned.length?' Learned '+learned.join(', ')+'!':'')
+ }
+ function win(){
+   const eligible=[...participants].filter(m=>m.hp&&m.level<100)
+   const total=(lineup.length?lineup:[wild]).reduce((sum,m)=>sum+m.level*4+4,0)
+   const xp=eligible.length?Math.floor(total/eligible.length):0
+   const growth=eligible.map(m=>award(m,xp)).filter(Boolean).join(' · ')
+   const gold=wild.level*4+6
+   wallet.coins+=gold
+   let result=name(party[0])+' won!'
    const contender=[...contenders,...solarTeam].find(c=>c.key===duel)
    if(contender&&!flags.has(duel)){
      flags.add(duel)
-     for(const member of party)member.hp=max(member)
+     party.forEach(rest)
      result=contender.trainer+' defeated! Team rested. Next challenger ready.'
      if(duel==='wave'||duel==='sun'){
        const full=party.length>=6
@@ -270,20 +309,24 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      flags.add('undertow')
      result='The chain falls free. Orrin climbs out! Meet Fern at Hearth Cottage.'
    }
-   const learned=movesAt(species(m),m.level).slice(movesAt(species(m),before).length)
-   if(learned.length)result+=' Learned '+learned.join(', ')+'!'
    if(clues[duel])result+=' '+clues[duel]
-   finish(result+' +'+xp+' XP · +'+gold+'g')
+   finish(result+' +'+xp+' XP'+(eligible.length>1?' each':'')+' · +'+gold+'g'+(growth?' · '+growth:''))
  }
  function swap(i:number){[party[0],party[i]]=[party[i],party[0]]}
- async function respond(){
-   const moves=movesAt(species(wild),wild.level)
-   // Wild creatures improvise. Trainers and guardians consider the current lead.
-   const move=duel?chooseResponse(moves.map((m,i)=>{
-     const hit=forecast(wild,party[0],m,i)
-     return {minimum:hit.loss(0,false),expected:hit.loss(.5,false),ailment:!!hit.canApply}
+ function opponent(){
+   const moves=available(wild).filter(m=>!techniques[m][2]||pp(wild,m)>0)
+   const index=duel?chooseResponse(moves.map(m=>{
+     const hit=forecast(wild,party[0],m)
+     return {minimum:hit.accuracy===100?hit.loss(0,false):0,expected:hit.loss(.5,false)*hit.accuracy/100,ailment:!!hit.canApply}
    }),party[0].hp):Math.floor(Math.random()*moves.length)
-   await strike(false,move)
+   return moves[index]
+ }
+ async function respond(){
+   participants.add(party[0])
+   await strike(false,opponent())
+   endTurn()
+ }
+ function endTurn(){
    let message='Choose an action'
    if(!party[0].hp){
      const next=party.findIndex(m=>m.hp>0)
@@ -292,14 +335,18 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
        finish('Party fainted. Recovered in Bramblevale.')
        return
      }
-     swap(next);message='Go, '+name(party[0])+'!'
+     swap(next);participants.add(party[0]);message='Go, '+name(party[0])+'!'
    }
    render();save();busy=false;main(message)
  }
- async function attack(i:number){
+ async function attack(move:string){
+   if(techniques[move][2]&&!pp(party[0],move)){log.textContent='Out of PP · Pick another move';return}
    busy=true
-   await strike(true,i)
-   if(wild.hp){await respond();return}
+   const counter=opponent()
+   const playerFirst=first(speed(party[0]),speed(wild),move,counter)
+   await strike(playerFirst,playerFirst?move:counter)
+   if(wild.hp&&party[0].hp)await strike(!playerFirst,playerFirst?counter:move)
+   if(wild.hp){endTurn();return}
    if(round+1>=lineup.length){win();return}
    wild=lineup[++round]
    render()
@@ -327,8 +374,14 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    await wait(650)
    await respond()
  }
- function chance(){return .32+.66*(1-wild.hp/max(wild))}
- function heal(){[...party,...box].forEach(m=>m.hp=max(m));save()}
+ function chance(){return catchChance(species(wild),wild.hp/max(wild),status.has(wild))}
+ function flee(){
+   if(duel){menu('Leave without rewards?',{Retreat:()=>finish('You withdrew.'),Back:()=>main()},()=>main());return}
+   if(Math.random()<.55*speed(party[0])/speed(wild)+attempts++*.25){finish('You escaped safely.');return}
+   busy=true;menu('Escape blocked! Try again for better odds.',{})
+   void wait(750).then(respond)
+ }
+ function heal(){[...party,...box].forEach(rest);save()}
  function shop(seller:string,notice=''){
    panel.hidden=false
    panel.classList.add('team')
@@ -427,10 +480,10 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function main(message='Choose an action'){
    menu(message,{
-     Fight:()=>menu(species(wild).types.join('/')+' foe · '+name(party[0])+' '+party[0].hp+'/'+max(party[0])+' HP',Object.fromEntries([...movesAt(species(party[0]),party[0].level).map((m,i)=>[m,()=>attack(i)]),['Potion × '+wallet.potions,()=>potion(true)],['Back',()=>main()]]),()=>main()),
+     Fight:()=>menu(species(wild).types.join('/')+' foe · '+species(party[0]).ability+' '+traitLabels[trait(party[0])],Object.fromEntries([...available(party[0]).map(m=>[m,()=>attack(m)]),['Potion × '+wallet.potions,()=>potion(true)],['Back',()=>main()]]),()=>main()),
      ...(duel?{'Potion':()=>potion(true)}:{['Capture '+Math.round(chance()*100)+'%']:capture}),
      Party:()=>team(true),
-     Flee:()=>finish('You escaped safely.')
+     [duel?'Retreat':'Flee']:flee
    })
  }
  function reward(flag:string){
@@ -448,7 +501,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function challenge(kind:string){
    duel=kind
-   status.clear()
+   resetFight()
    lineup=[];round=0
    panel.classList.remove('desert')
    panel.classList.toggle('vault',kind==='sphinx')
@@ -496,7 +549,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    duel=""
    panel.classList.toggle("underground",cave)
    panel.classList.toggle('volcano',hot)
-   status.clear()
+   resetFight()
    panel.classList.toggle('shore',coast)
    panel.classList.toggle('desert',desert)
    panel.classList.toggle('vault',vault)
