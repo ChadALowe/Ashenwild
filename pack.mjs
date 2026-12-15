@@ -98,7 +98,10 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
  const gutters=[
    [[88,207,280],[92,205,280],[66,191,276],[70,190,271]],
    [[79,201,287],[80,197,280],[81,197,270],[80,193,277]],
-   [[86,189,271],[87,194,276],[76,186,268],[74,182,268]]
+   [[86,189,271],[87,194,276],[76,186,268],[74,182,268]],
+   [[79,202,284],[79,193,283],[77,207,279],[77,205,278]],
+   [[71,202,278],[71,202,278],[68,202,269],[68,202,270]],
+   [[87,205,287],[82,205,287],[86,205,281],[86,205,281]]
  ]
  for(const [sheet,url] of batchUrls.entries()){
    const img=new Image();img.src=url;await img.decode()
@@ -111,7 +114,12 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
    for(const row of side==='front'?[0,2]:[1,3]){
      const edges=[0,...gutters[sheet][row],400].map(x=>Math.round(x*img.width/400))
      for(let col=0;col<4;col++){
-       const boundary=n=>sheet===2&&n===3?[288,288,300,288][col]/400:n/4
+       const boundary=n=>{
+         if(sheet===2&&n===3)return [288,288,300,288][col]/400
+         if(sheet===4)return [0,98,196,295,400][n]/400
+         if(sheet===5)return [0,100,188,292,400][n]/400
+         return n/4
+       }
        let l=img.width,t=img.height,r=0,b=0
        for(let y=Math.round(boundary(row)*img.height);y<Math.round(boundary(row+1)*img.height);y++){
          for(let x=edges[col];x<edges[col+1];x++){
@@ -141,7 +149,7 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
  })
  return atlas.toDataURL().split(',')[1]
  },
- {boxes,side,batchUrls:['surf','ash','veil'].map(name=>'data:image/png;base64,'+fs.readFileSync('sources/'+name+'.png','base64')),briarUrl:'data:image/png;base64,'+fs.readFileSync('sources/briar.png','base64'),emberUrl:'data:image/png;base64,'+fs.readFileSync('sources/ember.png','base64'),shellUrl:'data:image/png;base64,'+fs.readFileSync('sources/shell.png','base64'),frostUrl:"data:image/png;base64,"+fs.readFileSync("sources/frost.png","base64"),expansion:['bloom','crystal','wyrm'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),solara:"data:image/png;base64,"+fs.readFileSync("public/art/solara.png","base64"),vault:"data:image/png;base64,"+fs.readFileSync("public/art/vault.png","base64"),relics:"data:image/png;base64,"+fs.readFileSync("public/art/relics.png","base64"),reef:"data:image/png;base64,"+fs.readFileSync("sources/reef.png","base64"),arena:"data:image/png;base64,"+fs.readFileSync("public/art/arena.png","base64"),angling:"data:image/png;base64,"+fs.readFileSync("sources/angling.png","base64"),coast:"data:image/png;base64,"+fs.readFileSync("public/art/coast.png","base64"),sheets:['grove','tide','forge'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),ash:"data:image/png;base64,"+fs.readFileSync("sources/cinder.png","base64"),extra:"data:image/png;base64,"+fs.readFileSync("sources/depths.png","base64"),url:'data:image/png;base64,'+fs.readFileSync('sources/'+side+'.png','base64')})
+ {boxes,side,batchUrls:['surf','ash','veil','kelp','dusk','gale'].map(name=>'data:image/png;base64,'+fs.readFileSync('sources/'+name+'.png','base64')),briarUrl:'data:image/png;base64,'+fs.readFileSync('sources/briar.png','base64'),emberUrl:'data:image/png;base64,'+fs.readFileSync('sources/ember.png','base64'),shellUrl:'data:image/png;base64,'+fs.readFileSync('sources/shell.png','base64'),frostUrl:"data:image/png;base64,"+fs.readFileSync("sources/frost.png","base64"),expansion:['bloom','crystal','wyrm'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),solara:"data:image/png;base64,"+fs.readFileSync("public/art/solara.png","base64"),vault:"data:image/png;base64,"+fs.readFileSync("public/art/vault.png","base64"),relics:"data:image/png;base64,"+fs.readFileSync("public/art/relics.png","base64"),reef:"data:image/png;base64,"+fs.readFileSync("sources/reef.png","base64"),arena:"data:image/png;base64,"+fs.readFileSync("public/art/arena.png","base64"),angling:"data:image/png;base64,"+fs.readFileSync("sources/angling.png","base64"),coast:"data:image/png;base64,"+fs.readFileSync("public/art/coast.png","base64"),sheets:['grove','tide','forge'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),ash:"data:image/png;base64,"+fs.readFileSync("sources/cinder.png","base64"),extra:"data:image/png;base64,"+fs.readFileSync("sources/depths.png","base64"),url:'data:image/png;base64,'+fs.readFileSync('sources/'+side+'.png','base64')})
  fs.writeFileSync('public/art/'+side+'.png',Buffer.from(data,'base64'))
 }
 await browser.close()

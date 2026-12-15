@@ -14,7 +14,7 @@ for(const id of reachable){
 }
 assert.equal(new Set(db.map(m=>m.name)).size,db.length)
 assert.equal(reachable.size,db.length)
-assert.equal(reachable.size,150)
+assert.equal(reachable.size,174)
 assert.equal(multiplier('Ember',db[0]),1.5)
 assert.equal(multiplier('Ember',db[6]),.75)
-console.log('150 reachable species and learnsets passed')
+console.log('174 reachable species and learnsets passed')

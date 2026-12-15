@@ -3799,5 +3799,617 @@
       "speed": 92
     },
     "evolution": null
+  },
+  {
+    "id": 151,
+    "name": "Reefry",
+    "types": [
+      "Water",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 150,
+    "ability": "Steam Jet",
+    "moves": [
+      "Splash Jet",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 48,
+      "attack": 41,
+      "defence": 43,
+      "specialAttack": 66,
+      "specialDefence": 54,
+      "speed": 60
+    },
+    "evolution": {
+      "level": 26,
+      "id": 152
+    }
+  },
+  {
+    "id": 152,
+    "name": "Dracoral",
+    "types": [
+      "Water",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 151,
+    "ability": "Steam Jet",
+    "moves": [
+      "Splash Jet",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 80,
+      "attack": 73,
+      "defence": 75,
+      "specialAttack": 98,
+      "specialDefence": 86,
+      "speed": 92
+    },
+    "evolution": null
+  },
+  {
+    "id": 153,
+    "name": "Sproutle",
+    "types": [
+      "Water",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 152,
+    "ability": "Canopy",
+    "moves": [
+      "Leaf Lash",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 62,
+      "attack": 46,
+      "defence": 70,
+      "specialAttack": 46,
+      "specialDefence": 60,
+      "speed": 26
+    },
+    "evolution": {
+      "level": 24,
+      "id": 154
+    }
+  },
+  {
+    "id": 154,
+    "name": "Palmback",
+    "types": [
+      "Water",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 153,
+    "ability": "Canopy",
+    "moves": [
+      "Leaf Lash",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 94,
+      "attack": 78,
+      "defence": 102,
+      "specialAttack": 78,
+      "specialDefence": 92,
+      "speed": 58
+    },
+    "evolution": null
+  },
+  {
+    "id": 155,
+    "name": "Inklit",
+    "types": [
+      "Water",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 154,
+    "ability": "Ink Cloud",
+    "moves": [
+      "Ambush",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 58,
+      "attack": 54,
+      "defence": 40,
+      "specialAttack": 65,
+      "specialDefence": 56,
+      "speed": 39
+    },
+    "evolution": {
+      "level": 27,
+      "id": 156
+    }
+  },
+  {
+    "id": 156,
+    "name": "Abyssquid",
+    "types": [
+      "Water",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 155,
+    "ability": "Ink Cloud",
+    "moves": [
+      "Ambush",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 90,
+      "attack": 86,
+      "defence": 72,
+      "specialAttack": 97,
+      "specialDefence": 88,
+      "speed": 71
+    },
+    "evolution": null
+  },
+  {
+    "id": 157,
+    "name": "Puffinip",
+    "types": [
+      "Toxic",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 156,
+    "ability": "Barbs",
+    "moves": [
+      "Venom Bite",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 56,
+      "attack": 61,
+      "defence": 55,
+      "specialAttack": 47,
+      "specialDefence": 50,
+      "speed": 38
+    },
+    "evolution": {
+      "level": 21,
+      "id": 158
+    }
+  },
+  {
+    "id": 158,
+    "name": "Spikewash",
+    "types": [
+      "Toxic",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 157,
+    "ability": "Barbs",
+    "moves": [
+      "Venom Bite",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 88,
+      "attack": 93,
+      "defence": 87,
+      "specialAttack": 79,
+      "specialDefence": 82,
+      "speed": 70
+    },
+    "evolution": null
+  },
+  {
+    "id": 159,
+    "name": "Chirrift",
+    "types": [
+      "Ice",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 158,
+    "ability": "Frost Echo",
+    "moves": [
+      "Frost Chirp",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 42,
+      "attack": 54,
+      "defence": 35,
+      "specialAttack": 62,
+      "specialDefence": 44,
+      "speed": 72
+    },
+    "evolution": {
+      "level": 23,
+      "id": 160
+    }
+  },
+  {
+    "id": 160,
+    "name": "Glacibats",
+    "types": [
+      "Ice",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 159,
+    "ability": "Frost Echo",
+    "moves": [
+      "Frost Chirp",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 74,
+      "attack": 86,
+      "defence": 67,
+      "specialAttack": 94,
+      "specialDefence": 76,
+      "speed": 104
+    },
+    "evolution": null
+  },
+  {
+    "id": 161,
+    "name": "Coalamb",
+    "types": [
+      "Fire",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 160,
+    "ability": "Hot Hooves",
+    "moves": [
+      "Bite",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 62,
+      "attack": 70,
+      "defence": 58,
+      "specialAttack": 41,
+      "specialDefence": 42,
+      "speed": 39
+    },
+    "evolution": {
+      "level": 28,
+      "id": 162
+    }
+  },
+  {
+    "id": 162,
+    "name": "Ramberon",
+    "types": [
+      "Fire",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 161,
+    "ability": "Hot Hooves",
+    "moves": [
+      "Bite",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 94,
+      "attack": 102,
+      "defence": 90,
+      "specialAttack": 73,
+      "specialDefence": 74,
+      "speed": 71
+    },
+    "evolution": null
+  },
+  {
+    "id": 163,
+    "name": "Dunump",
+    "types": [
+      "Earth",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 162,
+    "ability": "Stone Pack",
+    "moves": [
+      "Quake",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 71,
+      "attack": 60,
+      "defence": 65,
+      "specialAttack": 39,
+      "specialDefence": 50,
+      "speed": 27
+    },
+    "evolution": {
+      "level": 30,
+      "id": 164
+    }
+  },
+  {
+    "id": 164,
+    "name": "Cragavan",
+    "types": [
+      "Earth",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 163,
+    "ability": "Stone Pack",
+    "moves": [
+      "Quake",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 103,
+      "attack": 92,
+      "defence": 97,
+      "specialAttack": 71,
+      "specialDefence": 82,
+      "speed": 59
+    },
+    "evolution": null
+  },
+  {
+    "id": 165,
+    "name": "Prickpip",
+    "types": [
+      "Nature",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 164,
+    "ability": "Dust Dash",
+    "moves": [
+      "Leaf Lash",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 46,
+      "attack": 58,
+      "defence": 42,
+      "specialAttack": 54,
+      "specialDefence": 40,
+      "speed": 73
+    },
+    "evolution": {
+      "level": 25,
+      "id": 166
+    }
+  },
+  {
+    "id": 166,
+    "name": "Dashbloom",
+    "types": [
+      "Nature",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 165,
+    "ability": "Dust Dash",
+    "moves": [
+      "Leaf Lash",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 78,
+      "attack": 90,
+      "defence": 74,
+      "specialAttack": 86,
+      "specialDefence": 72,
+      "speed": 105
+    },
+    "evolution": null
+  },
+  {
+    "id": 167,
+    "name": "Rustail",
+    "types": [
+      "Fire",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 166,
+    "ability": "Warm Fur",
+    "moves": [
+      "Ember",
+      "Leaf Lash"
+    ],
+    "stats": {
+      "hp": 55,
+      "attack": 52,
+      "defence": 47,
+      "specialAttack": 58,
+      "specialDefence": 50,
+      "speed": 49
+    },
+    "evolution": {
+      "level": 22,
+      "id": 168
+    }
+  },
+  {
+    "id": 168,
+    "name": "Pandflare",
+    "types": [
+      "Fire",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 167,
+    "ability": "Warm Fur",
+    "moves": [
+      "Ember",
+      "Leaf Lash"
+    ],
+    "stats": {
+      "hp": 87,
+      "attack": 84,
+      "defence": 79,
+      "specialAttack": 90,
+      "specialDefence": 82,
+      "speed": 81
+    },
+    "evolution": null
+  },
+  {
+    "id": 169,
+    "name": "Leafloop",
+    "types": [
+      "Insect",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 168,
+    "ability": "Dream Dust",
+    "moves": [
+      "Pulse",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 48,
+      "attack": 37,
+      "defence": 43,
+      "specialAttack": 64,
+      "specialDefence": 54,
+      "speed": 59
+    },
+    "evolution": {
+      "level": 18,
+      "id": 170
+    }
+  },
+  {
+    "id": 170,
+    "name": "Verdafly",
+    "types": [
+      "Insect",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 169,
+    "ability": "Dream Dust",
+    "moves": [
+      "Pulse",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 80,
+      "attack": 69,
+      "defence": 75,
+      "specialAttack": 96,
+      "specialDefence": 86,
+      "speed": 91
+    },
+    "evolution": null
+  },
+  {
+    "id": 171,
+    "name": "Anupup",
+    "types": [
+      "Shadow",
+      "Spirit"
+    ],
+    "starter": false,
+    "frame": 170,
+    "ability": "Tomb Watch",
+    "moves": [
+      "Ambush",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 49,
+      "attack": 65,
+      "defence": 44,
+      "specialAttack": 56,
+      "specialDefence": 40,
+      "speed": 67
+    },
+    "evolution": {
+      "level": 32,
+      "id": 172
+    }
+  },
+  {
+    "id": 172,
+    "name": "Duskaraoh",
+    "types": [
+      "Shadow",
+      "Spirit"
+    ],
+    "starter": false,
+    "frame": 171,
+    "ability": "Tomb Watch",
+    "moves": [
+      "Ambush",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 81,
+      "attack": 97,
+      "defence": 76,
+      "specialAttack": 88,
+      "specialDefence": 72,
+      "speed": 99
+    },
+    "evolution": null
+  },
+  {
+    "id": 173,
+    "name": "Chimbit",
+    "types": [
+      "Metal",
+      "Spirit"
+    ],
+    "starter": false,
+    "frame": 172,
+    "ability": "Resonance",
+    "moves": [
+      "Iron Claw",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 55,
+      "attack": 46,
+      "defence": 63,
+      "specialAttack": 58,
+      "specialDefence": 66,
+      "speed": 25
+    },
+    "evolution": {
+      "level": 29,
+      "id": 174
+    }
+  },
+  {
+    "id": 174,
+    "name": "Belloracle",
+    "types": [
+      "Metal",
+      "Spirit"
+    ],
+    "starter": false,
+    "frame": 173,
+    "ability": "Resonance",
+    "moves": [
+      "Iron Claw",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 87,
+      "attack": 78,
+      "defence": 95,
+      "specialAttack": 90,
+      "specialDefence": 98,
+      "speed": 57
+    },
+    "evolution": null
   }
 ]

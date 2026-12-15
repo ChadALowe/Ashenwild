@@ -74,7 +74,7 @@ The traveler sheet covers walking, running and water ripples. Grass sways in the
 
 Fight shows each move’s damage range against the current foe. Arrows mark effective and resisted attacks. The range accounts for burn, chill, possible poison damage and the foe’s remaining HP.
 
-Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 150 species.
+Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 174 species.
 
 ### Habitat tracker
 
@@ -108,3 +108,20 @@ On Route 1, Sporehop evolves into Mycroak at level 22 and Budroe evolves into Bl
 | Route 1 | Snipleaf | Orchiscy | 20 | Nature / Insect |
 | Sunfall Temple | Corbit | Argentaw | 31 | Shadow / Metal |
 | Route 1 | Humdrop | Honeyreign | 19 | Insect / Light |
+
+### New encounters in v0.28
+
+| Area | Wild | Evolution | Level | Types |
+|---|---|---|---|---|
+| Saltwick fishing | Reefry | Dracoral | 26 | Water / Fire |
+| Route 2 | Sproutle | Palmback | 24 | Water / Nature |
+| Saltwick fishing | Inklit | Abyssquid | 27 | Water / Shadow |
+| Route 2 | Puffinip | Spikewash | 21 | Toxic / Water |
+| Echo Cave | Chirrift | Glacibats | 23 | Ice / Shadow |
+| Cindercrest | Coalamb | Ramberon | 28 | Fire / Beast |
+| Sunfall dunes | Dunump | Cragavan | 30 | Earth / Metal |
+| Sunfall dunes | Prickpip | Dashbloom | 25 | Nature / Earth |
+| Route 1 | Rustail | Pandflare | 22 | Fire / Nature |
+| Route 1 | Leafloop | Verdafly | 18 | Insect / Mind |
+| Sunfall Temple | Anupup | Duskaraoh | 32 | Shadow / Spirit |
+| Sunfall Temple | Chimbit | Belloracle | 29 | Metal / Spirit |

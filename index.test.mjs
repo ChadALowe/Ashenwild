@@ -44,7 +44,7 @@ await p.getByText('Missing',{exact:true}).tap()
 assert.equal(await p.locator('#cards .caught').count(),0)
 await p.getByText('All',{exact:true}).tap()
 await p.locator('#info').getByText('◀').tap()
-for(const name of ['Honeyreign','Geckinder']){
+for(const name of ['Belloracle','Cragavan','Dracoral','Honeyreign','Geckinder']){
  await p.getByText(name).waitFor()
  await p.screenshot({path:name+'.png'})
  await p.locator('#info').getByText('◀').tap()

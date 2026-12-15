@@ -8,7 +8,8 @@ try{
 const cases=[[111,'Sunfall dunes'],[114,'Cindercrest'],[117,'Sunfall Temple'],[119,'Route 1'],[121,'Route 1'],[123,'Saltwick fishing'],[125,'Echo Cave'],
  [127,'Saltwick fishing'],[129,'Route 2'],[131,'Saltwick fishing'],[133,'Route 2'],
  [135,'Cindercrest'],[137,'Echo Cave'],[139,'Sunfall dunes'],[141,'Sunfall dunes'],
- [143,'Sunfall Temple'],[145,'Route 1'],[147,'Sunfall Temple'],[149,'Route 1']]
+ [143,'Sunfall Temple'],[145,'Route 1'],[147,'Sunfall Temple'],[149,'Route 1'],
+ [151,"Saltwick fishing"],[153,"Route 2"],[155,"Saltwick fishing"],[157,"Route 2"],[159,"Echo Cave"],[161,"Cindercrest"],[163,"Sunfall dunes"],[165,"Sunfall dunes"],[167,"Route 1"],[169,"Route 1"],[171,"Sunfall Temple"],[173,"Sunfall Temple"]]
 for(const [id,area] of cases){
 if(id<Number(process.argv[2]??0))continue
 const middle=db[id-1],final=db[middle.evolution.id-1]
