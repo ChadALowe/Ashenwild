@@ -52,6 +52,16 @@ window.addEventListener('keydown',e=>{
   if(!el('title').hidden&&e.key==='Enter'&&document.activeElement===document.body)explore(true)
 })
 
+// Warm just the current region. CSS carries a matching preview for slow or failed requests.
+const backdrop=new Image()
+backdrop.fetchPriority='low'
+function prepareBackdrop(name:string){
+  if(backdrop.dataset.region===name)return
+  backdrop.dataset.region=name
+  backdrop.src='./art/'+name+'.webp'
+  void backdrop.decode().catch(()=>{ /* CSS can retry when the encounter starts. */ })
+}
+
 class Valley extends Phaser.Scene {
   preload(){
     this.load.json('atlas','./maps/world.json')
@@ -320,6 +330,8 @@ class Valley extends Phaser.Scene {
       const message=cast?(cast>0?'Waiting for a bite…  B Cancel':'A  Bite! Reel in!'):lines.length?speaker+"  ·  A ▶\n"+lines[0]:hint?"A  "+hint.label:""
       speech.hidden=!playing||paused()||inspecting||!message
       const tx=Math.floor(hero.x/tile),ty=Math.floor(hero.y/tile)
+      if(playing&&!room.active)prepareBackdrop(vault.active?'sanctum':desert.active?'sunfall':
+        cinder.active?'caldera':echo.active?'cavern':ty>=coast.start?'shore':'clearing')
       el('game').classList.toggle('dust',playing&&desert.active&&tx<27&&!battle.flags.has('sunfall')&&!paused())
       el('game').classList.toggle('rain',playing&&!paused()&&!room.active&&!cave.active&&ty<offset)
       zone.hidden=!playing||paused()||room.active||inspecting||!!message||(!cave.active&&ty>=offset&&ty<coast.start)

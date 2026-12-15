@@ -51,7 +51,7 @@ body:has(#book:not([hidden])) #pad>button:not(#full),body:has(#book:not([hidden]
 #book.guide:not(.index) #cards button:first-child,#book.guide:not(.index) #cards button:last-child{width:12vw;background:transparent;border:none;font-size:2em}
 #book.guide #info{margin:1.4dvh auto}
 #book.guide header{margin:4dvh auto 2dvh}
-#battle{position:fixed;inset:0;background:url(/art/clearing.png) center/100% 100%;font-size:clamp(9px,2.45vmin,18px);line-height:1.45}
+#battle{position:fixed;inset:0;background-color:#19142e;background-image:url(/art/clearing.webp),url(./previews/clearing.webp?inline);background-position:center;background-size:100% 100%;font-size:clamp(9px,2.45vmin,18px);line-height:1.45}
 body:has(#battle:not([hidden])) :is(#back,#full,#pad>button,#cross){display:none}
 #battle aside,#commands{position:absolute;background:#1e172df5;border:2px solid #ffd790;box-shadow:0 .3em #231027;padding:.8em 1em;border-radius:6px}
 #enemy{left:5%;top:7%}
@@ -93,8 +93,8 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #actions button:has(.memberPose){display:flex;align-items:center;text-align:left;gap:.7em;font-size:clamp(8px,2vmin,16px);padding:.2em .6em}
 .memberPose{flex:none;width:8vmin;aspect-ratio:1;background:url(/art/front.png) 0 0/300% auto;image-rendering:pixelated}
 @media(max-aspect-ratio:16/10){#battle.team #commands{left:3%;right:3%}}
-#battle.underground:not(.team){background-image:url(/art/cavern.png)}
-#battle.volcano:not(.team){background-image:url(/art/caldera.png)}
+#battle.underground:not(.team){background-image:url(/art/cavern.webp),url(./previews/cavern.webp?inline)}
+#battle.volcano:not(.team){background-image:url(/art/caldera.webp),url(./previews/caldera.webp?inline)}
 #game.rain::after{content:"";position:fixed;inset:0;pointer-events:none;background:url(/art/rain.png) repeat 0 0/36vmin 36vmin;opacity:.5;animation:rain 1.2s linear infinite}
 @keyframes rain{to{background-position:-72vmin 108vmin}}
 #actions [data-detail]::after{display:block;content:attr(data-detail);color:#ffd88b;font-size:.86em}
@@ -106,7 +106,7 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
  #book.guide #cards i{width:22dvh}
  #book.guide #info{line-height:1.4}
 }
-#battle.shore:not(.team){background-image:url(/art/shore.png)}
+#battle.shore:not(.team){background-image:url(/art/shore.webp),url(./previews/shore.webp?inline)}
 #book.wave header::before{content:"";display:inline-block;vertical-align:middle;width:2em;height:2em;margin:-.55em .6em -.45em 0;background:url(/art/arena.png) 55% 93%/315% auto}
 #book #badges{padding:.8em 1em;border:2px solid #ffd678;background:#254569}
 #book.guide:not(.collection) #closeBook,#book.guide #accept{padding-inline:1em}
@@ -114,11 +114,11 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 .waveIcon{width:32dvh;aspect-ratio:1;background:url(/art/arena.png) 55% 93%/315% auto}
 #book .locked{filter:grayscale(1);opacity:.55}
 #book.collection #info{line-height:1.9;margin:3dvh auto}
-#battle.desert:not(.team){background-image:url(/art/sunfall.png)}
+#battle.desert:not(.team){background-image:url(/art/sunfall.webp),url(./previews/sunfall.webp?inline)}
 #game.dust::after{content:"";position:fixed;inset:0;pointer-events:none;background:url(/art/dust.png) 0 0/100vmin 100vmin;opacity:.6;animation:gust 2s linear infinite}
 @keyframes gust{to{background-position:-100vmin 0}}
 @media(prefers-reduced-motion:reduce){#game.dust::after{animation:none}}
-#battle.vault:not(.team){background-image:url(/art/sanctum.png)}
+#battle.vault:not(.team){background-image:url(/art/sanctum.webp),url(./previews/sanctum.webp?inline)}
 .sunIcon{width:27dvh;height:32dvh;background:url(/art/vault.png) 2% 93%/345% auto no-repeat}
 #book.collection #cards{position:relative}
 #book.collection #cards #changeBadge{position:absolute;top:32%;left:65%;width:20vw;background:#342542;border:2px solid #ffd678;font-size:1em;padding:1em .2em}
