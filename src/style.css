@@ -193,3 +193,5 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #book.areas #cards [aria-pressed=true]{background:#184b49}
 #book.areas header{margin:5dvh auto 8dvh}
 #book.index #cards:not(:has(button)){display:grid;grid-template-columns:1fr;place-items:center;color:#acf5c1}
+#gallery{position:absolute;pointer-events:auto;bottom:calc(env(safe-area-inset-bottom) + 2vmin);right:calc(env(safe-area-inset-right) + 3vmin);background:#201832eb;color:#ffeec1;border:2px solid #ffdf92;border-radius:5px;font-size:clamp(9px,1.8vmin,16px);padding:1.25em 1em;text-decoration:none}
+#gallery:hover,#gallery:focus-visible{background:#70364c}

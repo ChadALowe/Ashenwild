@@ -174,3 +174,7 @@ On Route 1, Sporehop evolves into Mycroak at level 22 and Budroe evolves into Bl
 The game ships WebP files in `public/art`. The original PNG sheets live in `sources/originals`. With ImageMagick 6 and WebP support installed, run `node optimize.mjs` to regenerate the optimized assets from those sheets. This keeps the character, attack and monster sprites lossless. The six battle scenes have separate source files in `sources/battles`.
 
 Run `node pack.mjs` after editing monster artwork. It rebuilds the two monster sheets and the compact overworld guardian texture. To measure cold startup artwork, serve the production build on port 5173 and run `node assets.test.mjs`.
+
+### Monster gallery
+
+Choose Monster gallery from the title screen or open `monsters.html` on the game site. The gallery shows all 250 species without a save. Scroll the full list, enter a name or exact number, filter by type, or toggle Rear view. The gallery works in either screen orientation.

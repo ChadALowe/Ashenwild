@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171328">
+<title>Monster gallery · Ashenwild</title>
+</head>
+<body>
+<header><div><a href="./index.html">← Ashenwild</a><h1>Monster gallery</h1></div></header>
+<main>
+<form role="search">
+<input type="search" aria-label="Search by name or number" placeholder="Name or number" autocomplete="off">
+<select aria-label="Filter by type"><option value="">All types</option></select>
+<button type="button" id="turn" aria-pressed="false">Rear view</button>
+</form>
+<p id="count" role="status"></p>
+<div id="grid"></div>
+<button id="reset" hidden>Clear filters</button>
+</main>
+<script type="module" src="./src/gallery.ts"></script>
+</body>
+</html>
