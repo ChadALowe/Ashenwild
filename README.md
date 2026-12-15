@@ -75,3 +75,7 @@ The traveler sheet covers walking, running and water ripples. Grass sways in the
 Fight shows each move’s damage range against the current foe. Arrows mark effective and resisted attacks. The range accounts for burn, chill, possible poison damage and the foe’s remaining HP.
 
 Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 106 species.
+
+### Habitat tracker
+
+Open the field guide and choose Index. Tap All areas or press H to see collection totals by habitat, reward or evolution. Choose a source and tap Missing to find the species you still need. Choose Index from a species detail to return to the same filtered page. Each habitat counts distinct species, so a monster found in two places contributes to both totals.

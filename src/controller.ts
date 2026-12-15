@@ -84,6 +84,7 @@ export function bind(action:(key:string)=>void){
     KeyW:'Up',KeyA:'Left',KeyS:'Down',KeyD:'Right',KeyZ:'A',KeyX:'B',KeyQ:'L',KeyE:'R',Space:'Select',Enter:'Start'}
   window.addEventListener('keydown',e=>{
     if(pad.hidden||!rotate.hidden||e.target instanceof HTMLInputElement)return
+    if(e.code==='KeyH'&&!e.repeat&&!get('book').hidden&&get('book').classList.contains('index')){action('Habitats');return}
     if(e.code==='KeyF'&&!e.repeat)get('full').click()
     if(e.code==="KeyM"&&!e.repeat&&get("battle").hidden&&get("book").hidden){
       if(!get("atlas").hidden)settings(false)

@@ -185,3 +185,10 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
  #battle .damage{transform:translateY(-10vmin)}
 }
 #battle:has(#actions [data-detail]) #lead{visibility:hidden}
+#book.index header{margin:3dvh auto 5dvh;font-size:1.05em}
+#book #areaPicker{font-size:.78em;padding:.65em;margin-left:1em;background:#254569;border-color:#ffd678}
+#book.areas #cards{grid-template-columns:repeat(2,1fr);width:min(78vw,132dvh);min-height:57dvh}
+#book.areas #cards button{display:flex;align-items:center;justify-content:space-between;padding:0 1em;font-size:1em}
+#book.areas #cards small{color:#ffda79}
+#book.areas #cards [aria-pressed=true]{background:#184b49}
+#book.areas header{margin:5dvh auto 8dvh}

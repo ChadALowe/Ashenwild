@@ -7,11 +7,12 @@ const locations:Record<keyof typeof habitats,string>={
  grove:'Route 1',coast:'Route 2',fishing:'Saltwick fishing',vault:'Sunfall Temple',
  depths:'Echo Cave',caldera:'Cindercrest',desert:'Sunfall dunes'
 }
+const rewards:Record<number,string>={18:'Echo Cave guardian',24:'Caldera guardian',59:'Tide Arena',68:'Temple guardian',71:'Sun Arena'}
+const areas=['grove','depths','caldera','coast','fishing','desert','vault'] as const
 function source(m:Species){
  const area=(Object.keys(habitats) as (keyof typeof habitats)[]).find(k=>habitats[k].includes(m.id))
  if(area)return locations[area]
- const reward:Record<number,string>={18:'Echo Cave guardian',24:'Caldera guardian',59:'Tide Arena',68:'Temple guardian',71:'Sun Arena'}
- return reward[m.id]??'Evolution'
+ return rewards[m.id]??'Evolution'
 }
 const byId=(id:string)=>document.getElementById(id)!
 export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof battles>){
@@ -26,14 +27,45 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
  const badges=byId('badges'),browse=byId('browse')
  let filter=0,page=0,focus=0
  const registered=(m:Species)=>battle.registered.has(m.id)
+ const groups=[
+   {label:'All areas',members:db},
+   ...areas.map(k=>({label:locations[k],members:db.filter(m=>habitats[k].includes(m.id))})),
+   {label:'Rewards',members:db.filter(m=>rewards[m.id])},
+   {label:'Evolution only',members:db.filter(m=>source(m)==='Evolution')}
+ ]
+ let area=0,selection=0,fromIndex=false
+ const header=book.querySelector('header')!
+ function chooseArea(){
+   book.classList.add('areas')
+   header.textContent='Collection by source'
+   cards.replaceChildren()
+   groups.forEach(({label,members},i)=>{
+     const button=document.createElement('button')
+     button.classList.toggle('selected',selection===i)
+     button.setAttribute('aria-pressed',String(area===i))
+     const progress=document.createElement('small')
+     progress.textContent=members.filter(registered).length+' / '+members.length
+     button.append(label,progress)
+     button.onclick=()=>{area=i;page=focus=0;index()}
+     cards.append(button)
+   })
+   byId('info').textContent='Choose where to look'
+ }
  function index(){
-   const list=db.filter(m=>!filter||registered(m)===(filter===1))
+   book.classList.remove('areas')
+   const {label,members}=groups[area]
+   const list=members.filter(m=>!filter||registered(m)===(filter===1))
    const count=Math.max(1,Math.ceil(list.length/10))
    page=(page+count)%count
    const slice=list.slice(page*10,page*10+10)
    focus=Math.min(focus,Math.max(0,slice.length-1))
    book.classList.add('index')
-   book.querySelector('header')!.textContent='Registered · '+battle.registered.size+' / '+db.length
+   header.textContent='Registered · '+members.filter(registered).length+' / '+members.length
+   const picker=document.createElement('button')
+   picker.id='areaPicker'
+   picker.textContent=label+' ▾'
+   picker.onclick=()=>{selection=area;chooseArea()}
+   header.append(picker)
    accept.hidden=badges.hidden=browse.hidden=byId('partyView').hidden=true
    close.textContent='Back'
    cards.replaceChildren()
@@ -44,10 +76,10 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      const art=document.createElement('i')
      art.style.backgroundPosition=(m.frame%3*50)+'% '+Math.floor(m.frame/3)*100/35+'%'
      b.append(art,m.name)
-     b.onclick=()=>{cursor=m.id-1;reverse=false;draw()}
+     b.onclick=()=>{cursor=m.id-1;focus=i;reverse=false;fromIndex=true;draw()}
      cards.append(b)
    }
-   if(!slice.length)cards.textContent='All species registered!'
+   if(!slice.length)cards.textContent=filter===1?'None registered here yet':'All species registered!'
    const bar=byId('info')
    bar.replaceChildren()
    const control=(label:string,fn:()=>void)=>{
@@ -64,7 +96,8 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
  }
  function openIndex(){
    if(!owned)return
-   filter=0;page=Math.floor(cursor/10);focus=cursor%10;index()
+   if(fromIndex){fromIndex=false;index();return}
+   area=filter=0;page=Math.floor(cursor/10);focus=cursor%10;index()
  }
  browse.onclick=openIndex
  let solar=false
@@ -144,7 +177,15 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
    draw()
  }
  function key(k:string){
+   if(book.classList.contains('areas')){
+     if(k==='B'||k==='Select'){index();return}
+     if(k==='A'){(cards.children[selection] as HTMLButtonElement).click();return}
+     const delta=({Left:-1,Right:1,Up:-2,Down:2} as Record<string,number>)[k]??0
+     selection=(selection+delta+groups.length)%groups.length
+     chooseArea();return
+   }
    if(book.classList.contains('index')){
+     if(k==='Habitats'){selection=area;chooseArea();return}
      if(k==='B'||k==='Select'){draw();return}
      if(k==='A'){(cards.children[focus] as HTMLButtonElement)?.click();return}
      if(k==='L')page--
@@ -176,6 +217,6 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
  }
  accept.onclick=()=>key('A')
  close.onclick=()=>key('B')
- return {key,open(){cursor=owned?db.indexOf(owned):0;reverse=false;draw();book.hidden=false},
+ return {key,open(){fromIndex=false;cursor=owned?db.indexOf(owned):0;reverse=false;draw();book.hidden=false},
    get active(){return !book.hidden},get chosen(){return !!owned}}
 }
