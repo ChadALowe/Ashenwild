@@ -2827,5 +2827,161 @@
       "speed": 99
     },
     "evolution": null
+  },
+  {
+    "id": 113,
+    "name": "Sootsnout",
+    "types": [
+      "Fire",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 112,
+    "ability": "Coal Hide",
+    "moves": [
+      "Ember",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 58,
+      "attack": 66,
+      "defence": 53,
+      "specialAttack": 38,
+      "specialDefence": 36,
+      "speed": 42
+    },
+    "evolution": {
+      "level": 15,
+      "id": 114
+    }
+  },
+  {
+    "id": 114,
+    "name": "Tusklava",
+    "types": [
+      "Fire",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 113,
+    "ability": "Coal Hide",
+    "moves": [
+      "Ember",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 78,
+      "attack": 86,
+      "defence": 73,
+      "specialAttack": 58,
+      "specialDefence": 56,
+      "speed": 62
+    },
+    "evolution": {
+      "level": 30,
+      "id": 115
+    }
+  },
+  {
+    "id": 115,
+    "name": "Pyrohog",
+    "types": [
+      "Fire",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 114,
+    "ability": "Coal Hide",
+    "moves": [
+      "Ember",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 98,
+      "attack": 106,
+      "defence": 93,
+      "specialAttack": 78,
+      "specialDefence": 76,
+      "speed": 82
+    },
+    "evolution": null
+  },
+  {
+    "id": 116,
+    "name": "Wispip",
+    "types": [
+      "Spirit",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 115,
+    "ability": "Night Watch",
+    "moves": [
+      "Wisp",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 43,
+      "attack": 33,
+      "defence": 42,
+      "specialAttack": 68,
+      "specialDefence": 61,
+      "speed": 55
+    },
+    "evolution": {
+      "level": 20,
+      "id": 117
+    }
+  },
+  {
+    "id": 117,
+    "name": "Jadewing",
+    "types": [
+      "Spirit",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 116,
+    "ability": "Night Watch",
+    "moves": [
+      "Wisp",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 63,
+      "attack": 53,
+      "defence": 62,
+      "specialAttack": 88,
+      "specialDefence": 81,
+      "speed": 75
+    },
+    "evolution": {
+      "level": 34,
+      "id": 118
+    }
+  },
+  {
+    "id": 118,
+    "name": "Aurelume",
+    "types": [
+      "Spirit",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 117,
+    "ability": "Night Watch",
+    "moves": [
+      "Wisp",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 83,
+      "attack": 73,
+      "defence": 82,
+      "specialAttack": 108,
+      "specialDefence": 101,
+      "speed": 95
+    },
+    "evolution": null
   }
 ]

@@ -74,7 +74,7 @@ The traveler sheet covers walking, running and water ripples. Grass sways in the
 
 Fight shows each move’s damage range against the current foe. Arrows mark effective and resisted attacks. The range accounts for burn, chill, possible poison damage and the foe’s remaining HP.
 
-Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 112 species.
+Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 118 species.
 
 ### Habitat tracker
 
@@ -83,3 +83,7 @@ Open the field guide and choose Index. Tap All areas or press H to see collectio
 ### Coast and dunes
 
 On Route 2, Curlaw evolves into Reefclaw at level 14 and Bastide at 28. In the Sunfall dunes, Zapbug evolves into Arcarab at 18 and Voltarch at 32. Rebuild both sprite sheets from the generated source images with `node pack.mjs`.
+
+### Cindercrest and Sunfall Temple
+
+Find Sootsnout in Cindercrest. It evolves into Tusklava at level 15 and Pyrohog at 30. Find Wispip in Sunfall Temple. It evolves into Jadewing at level 20 and Aurelume at 34.

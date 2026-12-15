@@ -2,12 +2,12 @@ import type {Species} from './book'
 
 export const habitats={
  desert:[63,64,65,69,70,97,110],
- vault:[66,67,87,100],
+ vault:[66,67,87,100,116],
  coast:[51,51,52,52,53,57,60,92,107],
  fishing:[54,55,56,58,61,62,95],
  grove:[10,10,12,12,14,11,13,15,25,27,29,31,33,38,1,72,75,77,80,104],
  depths:[16,17,17,14,34,36,40,42,47,7,82,90,101],
- caldera:[19,21,23,19,21,23,20,22,43,45,47,49,4,85]
+ caldera:[19,21,23,19,21,23,20,22,43,45,47,49,4,85,113]
 }
 // Each type supplies a pool of techniques and the types it counters.
 const chart:Record<string,[string[],string[]]>={
