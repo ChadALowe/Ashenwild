@@ -4,7 +4,7 @@ import map from './public/maps/bramblevale.json' with {type:'json'}
 import north from './public/maps/route1.json' with {type:'json'}
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']})
 try{
-const p=await browser.newPage({hasTouch:true,viewport:{width:640,height:360}})
+const p=await browser.newPage({hasTouch:true,viewport:{width:568,height:320}})
 p.setDefaultTimeout(10000)
 const errors=[]
 p.on('pageerror',e=>errors.push(e.message))
@@ -33,8 +33,13 @@ await p.evaluate(()=>{
 await p.waitForTimeout(500)
 await p.locator('#ally.starterPose').waitFor()
 await tap('Fight')
+const preview=await p.getByText('Ember',{exact:true}).getAttribute('data-detail')
+assert.match(preview,/Fire.*[0-9]+ HP/)
+await p.screenshot({path:'preview.png'})
+const initial=await p.locator('#enemy progress').evaluate(el=>el.value)
 await tap('Ember')
 await p.locator('#enemy').filter({hasText:'Burn'}).waitFor()
+assert.equal(initial-await p.locator('#enemy progress').evaluate(el=>el.value),Number(preview.match(/[0-9]+/)[0]))
 await p.getByText('Fight',{exact:true}).waitFor()
 assert.equal(await p.locator('.battleEffect,.damage').count(),0)
 assert.deepEqual(await p.evaluate(()=>window.attacks),['Fire','Beast'])

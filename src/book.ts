@@ -42,7 +42,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      b.classList.toggle('caught',registered(m))
      b.classList.toggle('selected',i===focus)
      const art=document.createElement('i')
-     art.style.backgroundPosition=(m.frame%3*50)+'% '+Math.floor(m.frame/3)*100/33+'%'
+     art.style.backgroundPosition=(m.frame%3*50)+'% '+Math.floor(m.frame/3)*100/35+'%'
      b.append(art,m.name)
      b.onclick=()=>{cursor=m.id-1;reverse=false;draw()}
      cards.append(b)
@@ -107,7 +107,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      const button=document.createElement('button')
      const art=document.createElement('i')
      art.style.backgroundImage='url(./art/'+(reverse?'back':'front')+'.png)'
-     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/33)+'%'
+     art.style.backgroundPosition=(m.frame%3*50)+'% '+(Math.floor(m.frame/3)*100/35)+'%'
      const type=document.createElement('small')
      type.textContent=m.types.join(' / ')
      type.style.color=({Nature:'#a9ef92',Water:'#8deaff',Fire:'#ffb177'} as Record<string,string>)[m.types[0]]??'#e6c4ff'

@@ -2515,5 +2515,161 @@
       "speed": 86
     },
     "evolution": null
+  },
+  {
+    "id": 101,
+    "name": "Rimekit",
+    "types": [
+      "Ice",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 100,
+    "ability": "Snow Pelt",
+    "moves": [
+      "Frost Chirp",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 45,
+      "attack": 57,
+      "defence": 42,
+      "specialAttack": 48,
+      "specialDefence": 38,
+      "speed": 60
+    },
+    "evolution": {
+      "level": 13,
+      "id": 102
+    }
+  },
+  {
+    "id": 102,
+    "name": "Glacilynx",
+    "types": [
+      "Ice",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 101,
+    "ability": "Snow Pelt",
+    "moves": [
+      "Frost Chirp",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 65,
+      "attack": 77,
+      "defence": 62,
+      "specialAttack": 68,
+      "specialDefence": 58,
+      "speed": 80
+    },
+    "evolution": {
+      "level": 26,
+      "id": 103
+    }
+  },
+  {
+    "id": 103,
+    "name": "Sabreice",
+    "types": [
+      "Ice",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 102,
+    "ability": "Snow Pelt",
+    "moves": [
+      "Frost Chirp",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 85,
+      "attack": 97,
+      "defence": 82,
+      "specialAttack": 88,
+      "specialDefence": 78,
+      "speed": 100
+    },
+    "evolution": null
+  },
+  {
+    "id": 104,
+    "name": "Starmewl",
+    "types": [
+      "Mind",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 103,
+    "ability": "Moonwake",
+    "moves": [
+      "Pulse",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 40,
+      "attack": 30,
+      "defence": 38,
+      "specialAttack": 60,
+      "specialDefence": 52,
+      "speed": 65
+    },
+    "evolution": {
+      "level": 15,
+      "id": 105
+    }
+  },
+  {
+    "id": 105,
+    "name": "Lunep",
+    "types": [
+      "Mind",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 104,
+    "ability": "Moonwake",
+    "moves": [
+      "Pulse",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 60,
+      "attack": 50,
+      "defence": 58,
+      "specialAttack": 80,
+      "specialDefence": 72,
+      "speed": 85
+    },
+    "evolution": {
+      "level": 29,
+      "id": 106
+    }
+  },
+  {
+    "id": 106,
+    "name": "Hareclipse",
+    "types": [
+      "Mind",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 105,
+    "ability": "Moonwake",
+    "moves": [
+      "Pulse",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 80,
+      "attack": 70,
+      "defence": 78,
+      "specialAttack": 100,
+      "specialDefence": 92,
+      "speed": 105
+    },
+    "evolution": null
   }
 ]

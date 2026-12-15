@@ -72,7 +72,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    get(art).classList.toggle('starterPose',row>=0)
    get(art).style.setProperty('--pose-row',row*50+'%')
    get(side).dataset.health=m.hp/max(m)<=.25?'low':m.hp/max(m)<=.5?'half':'healthy'
-   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/33+'%'
+   get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/35+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
  }
@@ -95,8 +95,12 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const b=document.createElement('button')
      b.textContent=label
      if(element[label]){
-       const bonus=multiplier(label,species(wild))
-       b.dataset.detail=element[label]+(bonus>1?' ↑':bonus<1?' ↓':'')
+       const lead=party[0]
+       const index=movesAt(species(lead),lead.level).indexOf(label)
+       const {bonus,loss,canApply}=forecast(lead,wild,label,index)
+       const low=loss(0,false),high=loss(1,!!canApply)
+       const range=low===high?String(low):low+'–'+high
+       b.dataset.detail=element[label]+(bonus>1?' ↑':bonus<1?' ↓':'')+' · '+range+' HP'
      }
      b.onclick=()=>{if(!busy)fn()}
      actions.append(b)
@@ -152,25 +156,34 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    target.classList.remove('struck')
    fx.remove();flash.remove();number.remove()
  }
- async function strike(player:boolean,index:number){
-   const a=player?party[0]:wild,b=player?wild:party[0]
-   const move=movesAt(species(a),a.level)[index]
+ function forecast(a:Member,b:Member,move:string,index:number){
    const physical=['Bite','Scratch','Venom Bite','Ambush','Iron Claw','Quake','Bramble Trap'].includes(move)
    const power=species(a).stats[physical?'attack':'specialAttack']
    const guard=species(b).stats[physical?'defence':'specialDefence']
    const bonus=multiplier(move,species(b))
    const type=element[move],condition=ailments[type]
-   const inflict=condition&&!status.has(b)&&!species(b).types.includes(type)&&Math.random()<.3
-   if(inflict)status.set(b,condition)
    const penalty=status.get(a)==='Chill'?.65:status.get(a)==='Burn'?.8:1
-   const tick=status.get(b)==='Poison'?Math.ceil(max(b)/10):0
-   const damage=Math.max(1,Math.round((2+a.level*.65+power/14-guard/18+Math.random()*2+index)*bonus*penalty))
+   const canApply=condition&&!status.has(b)&&!species(b).types.includes(type)
+   function loss(roll:number,inflict:boolean){
+     const tick=status.get(b)==='Poison'||(inflict&&condition==='Poison')?Math.ceil(max(b)/10):0
+     const damage=Math.max(1,Math.round((2+a.level*.65+power/14-guard/18+roll*2+index)*bonus*penalty))
+     return Math.min(b.hp,damage+tick)
+   }
+   return {bonus,type,condition,canApply,loss}
+ }
+ async function strike(player:boolean,index:number){
+   const a=player?party[0]:wild,b=player?wild:party[0]
+   const move=movesAt(species(a),a.level)[index]
+   const {bonus,type,condition,canApply,loss}=forecast(a,b,move,index)
+   const inflict=!!canApply&&Math.random()<.3
+   const amount=loss(Math.random(),inflict)
+   if(inflict)status.set(b,condition)
+   const tick=status.get(b)==='Poison'
    const note=bonus>1?' · Effective':bonus<1?' · Resisted':''
-   const loss=Math.min(b.hp,damage+tick)
-   menu(name(a)+' used '+move+'! −'+loss+' HP'+note+(tick?' · Poison':inflict?' · '+condition:''),{})
+   menu(name(a)+' used '+move+'! −'+amount+' HP'+note+(tick?' · Poison':inflict?' · '+condition:''),{})
    panel.dataset.element=type
-   await impact(player,type,loss,bonus)
-   b.hp=Math.max(0,b.hp-damage-tick)
+   await impact(player,type,amount,bonus)
+   b.hp-=amount
    if(!b.hp)await animatePose(player?'foe':'ally',false)
    render()
    await wait(300)
@@ -301,7 +314,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      const pose=document.createElement('span')
      const frame=species(m).frame
      pose.className='memberPose'
-     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/33+'%'
+     pose.style.backgroundPosition=(frame%3*50)+'% '+Math.floor(frame/3)*100/35+'%'
      b.prepend(pose)
    })
  }
@@ -378,7 +391,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function main(message='Choose an action'){
    menu(message,{
-     Fight:()=>menu('Choose a move',Object.fromEntries([...movesAt(species(party[0]),party[0].level).map((m,i)=>[m,()=>attack(i)]),['Potion × '+wallet.potions,()=>potion(true)],['Back',()=>main()]]),()=>main()),
+     Fight:()=>menu(species(wild).types.join('/')+' foe · '+name(party[0])+' '+party[0].hp+'/'+max(party[0])+' HP',Object.fromEntries([...movesAt(species(party[0]),party[0].level).map((m,i)=>[m,()=>attack(i)]),['Potion × '+wallet.potions,()=>potion(true)],['Back',()=>main()]]),()=>main()),
      ...(duel?{'Potion':()=>potion(true)}:{['Capture '+Math.round(chance()*100)+'%']:capture}),
      Party:()=>team(true),
      Flee:()=>finish('You escaped safely.')

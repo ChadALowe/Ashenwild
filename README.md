@@ -69,3 +69,9 @@ Run node index.test.mjs to test evolution history and the small landscape layout
 Press Start → World Map or M while exploring. The pin marks your region. Tap one of eight landmarks or use the arrow keys for directions. Return, X or M resumes the game. The map is a regional guide, with no fast travel.
 
 The traveler sheet covers walking, running and water ripples. Grass sways in the wind and movement stops animating against obstacles. Run node atlas.test.mjs and npm test with the game on port 5173 for the map and mobile controls.
+
+### Battle forecasts and new encounters
+
+Fight shows each move’s damage range against the current foe. Arrows mark effective and resisted attacks. The range accounts for burn, chill, possible poison damage and the foe’s remaining HP.
+
+Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 106 species.
