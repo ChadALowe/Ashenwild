@@ -195,3 +195,41 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #book.index #cards:not(:has(button)){display:grid;grid-template-columns:1fr;place-items:center;color:#acf5c1}
 #gallery{position:absolute;pointer-events:auto;bottom:calc(env(safe-area-inset-bottom) + 2vmin);right:calc(env(safe-area-inset-right) + 3vmin);background:#201832eb;color:#ffeec1;border:2px solid #ffdf92;border-radius:5px;font-size:clamp(9px,1.8vmin,16px);padding:1.25em 1em;text-decoration:none}
 #gallery:hover,#gallery:focus-visible{background:#70364c}
+
+/* The three pedestals are part of the glade artwork. */
+#book:not(.guide){background:linear-gradient(#14132999,transparent 28% 58%,#12102dbb 82%),url(/art/glade.webp) center/100% 100%}
+#book:not(.guide) header{margin:0;position:absolute;top:9%;width:100%;font-size:min(2.05vw,3.8dvh);color:#ffedbf;text-shadow:0 3px #171127,0 0 8px #151122}
+#book:not(.guide) #cards{position:absolute;bottom:28%;width:81%;left:9.5%;gap:0}
+#book:not(.guide) #cards button{background:none;box-shadow:none;border:0;padding:0;width:33.333%;text-shadow:0 2px 2px #12122d,0 0 5px #12122d}
+#book:not(.guide) #cards i{width:28dvh;margin-bottom:3dvh}
+#book:not(.guide) #cards button[aria-pressed=false] i{filter:brightness(.78);scale:.87;transform-origin:bottom}
+#book:not(.guide) #cards button[aria-pressed=true] i{filter:drop-shadow(0 0 6px #fffbaa)}
+#book:not(.guide) #cards button[aria-pressed=true]{color:#ffed8e}
+#book:not(.guide) #cards small{opacity:1}
+#book:not(.guide) #info{position:absolute;inset:75% 4% 3%;border:2px solid #eac381;margin:0;text-align:left;padding:1em 32% 1em 2%;background:#20172bf7;display:flex;align-items:center;font-size:min(1.44vw,2.55dvh);line-height:1.75;border-radius:7px}
+#book:not(.guide) #accept{position:absolute;right:6%;bottom:14%;transform:translateY(50%);max-width:25%;padding:1em;font-size:min(1.38vw,2.5dvh)}
+#settings:not([hidden]){flex-direction:row;gap:5vw;background:linear-gradient(90deg,#151027f7,#221837e8),url(/art/sunset.webp) center/cover;z-index:3}
+#settings nav{width:30vw;display:grid;gap:1.7dvh}
+#settings nav button{position:static;min-height:11dvh;background:#392a49;border:2px solid #bc9272;border-radius:5px;padding:.65em;font-size:inherit;margin:0}
+#settings nav button:hover,#settings nav #resume{background:#793d4f;border-color:#ffdc93}
+#settings nav label{display:grid;gap:1dvh;text-align:center;margin:0;font-size:.85em}
+#settings nav input{width:100%;margin:0}
+#journal{width:50vw;font-size:clamp(9px,2.4vmin,18px);line-height:1.8}
+#journal small{position:static;font-size:.85em;color:#eabd89}
+#journal h2{color:#ffe492;font-size:1.35em;line-height:1.5}
+#journal p{color:#fff6e9}
+#totals{border-top:2px solid #79596b;padding-top:1em;font-size:.85em;color:#a4e7c3}
+#speech.dialogue{width:62vw;max-width:62vw;top:6%;border:3px double #ffdc9b;padding:1em 1.2em;line-height:1.75}
+#battle #lead .xp{height:.6em;accent-color:#68cafa;margin:.45em 0 0}
+#battle:not(.team) #commands{border:4px double #ffda98;line-height:1.6}
+#battle:not(.team) #actions button.focus{background:#804459;color:#fff2c7}
+#battle:not(.team) #actions button.focus::before{content:'▸ ';color:#ffd976}
+@media(prefers-reduced-motion:no-preference){
+ #zone:not([hidden]){animation:arrive .24s ease-out}
+ #book:not(.guide) [aria-pressed=true] i{animation:bob .85s steps(3) infinite alternate}
+ #battle:not(.team):not([hidden]){animation:encounter .27s ease-out}
+ #battle:not(.team) #enemy,#battle:not(.team) #lead{animation:arrive .35s ease-out}
+ @keyframes arrive{from{opacity:0;translate:0 -2dvh}}
+ @keyframes encounter{from{opacity:.35;filter:brightness(1.8)}}
+}
+#settings nav :focus-visible{outline:2px solid #ffdf86;outline-offset:2px}

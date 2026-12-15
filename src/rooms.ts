@@ -31,11 +31,12 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
  }
  const layer=scene.add.container().setVisible(false)
  const actor=scene.add.image(0,0,'traveler',5).setOrigin(.5,1).setScale(.34)
- let active=false,solar=false
+ let active=false,solar=false,name=''
  let targets:Target[]=[]
  const blocked=new Set<number>()
  let refresh=()=>{}
  function enter(room:Room){
+   name=room.name
    active=true;solar=!!room.solar
    layer.remove(actor)
    layer.removeAll(true)
@@ -57,6 +58,10 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
    }
    const host=scene.add.image(6.5*t,5.45*t,'people',room.npc).setScale(.31).setOrigin(.5,1)
    layer.add(host)
+   if(room.speaker==='Fern'&&flags.has('undertow')){
+     layer.add(scene.add.image(7.65*t,5.45*t,'villagers',8).setOrigin(.5,1).setDisplaySize(t*1.5,t*1.5))
+     blocked.add(5*13+7)
+   }
    blocked.add(5*13+6)
    blocked.add(6*13+6)
    actor.setPosition(6.5*t,8.5*t)
@@ -78,7 +83,7 @@ export function interior(scene:Phaser.Scene,flags:Set<string>){
    const s=Math.floor(Math.min(w/13,h/11))/t
    layer.setScale(s).setPosition(Math.round((w-13*t*s)/2),Math.round((h-11*t*s)/2))
  }
- return {layer,actor,enter,clear,layout,get solar(){return solar},get active(){return active},get targets(){refresh();return targets},leave(){active=false}}
+ return {layer,actor,enter,clear,layout,get name(){return name},get solar(){return solar},get active(){return active},get targets(){refresh();return targets},leave(){active=false}}
 }
 export function nearby(list:Target[],p:{x:number,y:number}){
  const dist=(a:Target)=>Math.hypot(p.x/t-a.x-.5,p.y/t-a.y-.65)

@@ -1,3 +1,4 @@
+import {journal,atBridge} from './story'
 import {Walker,isDirection} from './walking'
 import {setupAtlas} from './atlas'
 import {nextContender} from './arena'
@@ -65,6 +66,7 @@ function prepareBackdrop(name:string){
 
 class Valley extends Phaser.Scene {
   preload(){
+    this.load.spritesheet('villagers','./art/villagers.webp',{frameWidth:96,frameHeight:96})
     this.load.json('atlas','./maps/world.json')
     this.load.image('traveler','./art/traveler.webp')
     this.load.json('echo','./maps/echo.json')
@@ -145,6 +147,22 @@ class Valley extends Phaser.Scene {
       if(kind==="cave")targets.push({x,y:y+1,label:"Enter Echo Cave",kind:"enter"})
     }
     const speech=el("speech")
+    const bridge=map.objects.find(([kind])=>kind==='bridge')
+    const bridgeTarget=()=>{
+      if(!bridge||!atBridge(battle.flags))return
+      const x=Math.floor(outside.x/tile),y=Math.floor(outside.y/tile)
+      if(Math.abs(x-bridge[1])<=2&&[bridge[2],bridge[2]+1].includes(y))
+        return {x,y,label:'Play the whistle',kind:'whistle'}
+    }
+    let lastArea='',areaTime=0
+    el('settings').addEventListener('openJournal',()=>{
+      const entry=journal(battle.flags)
+      el('chapter').textContent=entry.name
+      el('objective').textContent=entry.text
+      el('totals').textContent=battle.registered.size+' / 250 species · '+['wave','sun'].filter(k=>battle.flags.has(k)).length+' / 2 badges'
+    })
+    el('menuParty').onclick=()=>{el('resume').click();battle.team()}
+    el('menuGuide').onclick=()=>{el('resume').click();guide.open()}
     let lines:string[]=[], speaker=""
     let cast=0
     function shoreline(){
@@ -162,7 +180,7 @@ class Valley extends Phaser.Scene {
       const row=Math.floor(outside.y/tile)
       return row<offset?1:row<coast.start?4:row<coast.start+south.townRow?6:7
     })
-    const target=()=>cave.active?nearby(cave.targets,cave.actor):room.active?nearby(room.targets,room.actor):nearby(targets,outside)??shoreline()
+    const target=():ReturnType<typeof nearby>=>cave.active?nearby(cave.targets,cave.actor):room.active?nearby(room.targets,room.actor):bridgeTarget()??nearby(targets,outside)??shoreline()
     const sky=this.add.image(0,0,'sunset')
     const sample=this.add.image(0,0,'terrain',0).setVisible(false)
     const caption=el('caption')
@@ -208,6 +226,13 @@ class Valley extends Phaser.Scene {
         else if(a?.kind){
           const kind=a.kind
           speaker=a.label
+          if(kind==='whistle'){
+            if(!battle.flags.has('answer')){
+              battle.reward('answer')
+              speaker='West Mill'
+              lines=['Three notes. A fourth comes from below the boards.', '“Fern? It’s Orrin! I followed the channel from Sunfall. I’m trapped under the wheel!”','Play again when you’re ready to open the gate.']
+            }else battle.challenge('undertow')
+          }
           if(kind==='enter'||kind==='east'){cave=kind==='east'?cinder:echo;cave.enter();face=4}
           if(kind==='west'){cave=desert;cave.enter();face=4}
           if(kind==='gate'){cave.leave();face=8;outside.setFlipX(false)}
@@ -265,7 +290,7 @@ class Valley extends Phaser.Scene {
           if(kind==='clinic')battle.shop('Pip')
           if(kind==='forge')lines=[battle.reward('forge')?'The foreman left you three prisms. Find him beside the east road.':'The glowing fields north of town are full of wild monsters.']
           if(kind==='miner'){
-            if(battle.flags.has('sentinel'))lines=[battle.reward('license')?'The miners are free. Take your Cinder licence and 120 gold.':'The furnaces are running again, thanks to you.']
+            if(battle.flags.has('sentinel'))lines=[battle.reward('license')?'Orrin’s name is in the ferry ledger! Take your Cinder licence and 120 gold.':'The furnaces are running again, thanks to you.']
             else if(battle.flags.has('vale'))lines=['Head north. Geodread has sealed the upper mine.']
             else battle.challenge('vale')
           }
@@ -289,9 +314,19 @@ class Valley extends Phaser.Scene {
           }
           if(kind==='rune')lines=['Three notes ring out. Something whistles back from the northern wall.']
         }
+        else if(a?.label==='Fern'&&battle.flags.has('undertow')){
+          speaker='Hearth Cottage'
+          lines=battle.reward('homecoming')?[
+            'Fern takes the whistle. “I heard you every night. Why couldn’t you hear me?”',
+            'Orrin turns it over. “I could. That’s why I kept blowing.”',
+            'Outside, the wheel turns for the first time since winter.',
+            'Fern slips the whistle back into your hand. “Next time, just knock.”',
+            'Three notes · Complete. The millers left you 500 gold.'
+          ]:['Fern: “Four notes means come home. That was his idea.”']
+        }
         else if(a?.label==='Fern'&&battle.flags.has('boss')){
           speaker='Fern'
-          lines=battle.reward('fern')?['That dent in the whistle… My brother carved it to sound like a Rivolt.','There’s fresh wax inside. He was here recently. Take 100 gold for bringing this back.']:['If you hear those three notes again, follow them.']
+          lines=battle.reward('fern')?['That dent in the whistle… My brother carved it to sound like a Rivolt.','Cindercrest wax! Ask Vale in the east about it. Here’s 100 gold.']:['If you hear those three notes again, follow them.']
         }
         else if(a?.room){room.enter(a.room);face=4}
         else if(a?.exit){if(room.solar)desert.resume();room.leave();face=0}
@@ -332,6 +367,10 @@ class Valley extends Phaser.Scene {
       room.layer.setVisible(playing&&room.active)
       const hero=cave.active?cave.actor:room.active?room.actor:outside
       const clear=cave.active?cave.clear:room.active?room.clear:walk
+      for(const [i,[,x,y]] of map.npcs.entries()){
+        targets[i].x=x
+        targets[i].y=y
+      }
       const hint=target()
       if(cast&&!paused()){
         const waiting=cast>0
@@ -340,15 +379,26 @@ class Valley extends Phaser.Scene {
         if(cast < -2400){cast=0;lines=['It slipped away. Try another cast.']}
       }
       const message=cast?(cast>0?'Waiting for a bite…  B Cancel':'A  Bite! Reel in!'):lines.length?speaker+"  ·  A ▶\n"+lines[0]:hint?"A  "+hint.label:""
+      speech.classList.toggle('dialogue',lines.length>0)
       speech.hidden=!playing||paused()||inspecting||!message
       const tx=Math.floor(hero.x/tile),ty=Math.floor(hero.y/tile)
       if(playing&&!room.active)prepareBackdrop(vault.active?'sanctum':desert.active?'sunfall':
-        cinder.active?'caldera':echo.active?'cavern':ty>=coast.start?'shore':'clearing')
+        cinder.active?'caldera':echo.active?'cavern':(ty>=coast.start||atBridge(battle.flags)&&ty>=offset)?'shore':'clearing')
       el('game').classList.toggle('dust',playing&&desert.active&&tx<27&&!battle.flags.has('sunfall')&&!paused())
       el('game').classList.toggle('rain',playing&&!paused()&&!room.active&&!cave.active&&ty<offset)
-      zone.hidden=!playing||paused()||room.active||inspecting||!!message||(!cave.active&&ty>=offset&&ty<coast.start)
-      const title=desert.active&&tx>=27?'Solara · Sun Arena':vault.active?(battle.flags.has('sphinx')?'Sunfall · Vault cleared':ty<9?'Guardian chamber':ty<17?'Eclipse hall':'Horizon hall'):desert.active?(battle.flags.has('sunfall')?'Sunfall · Quiet dunes':'Sunfall · Sandstorm'):!cave.active&&ty>=coast.start?(ty>=coast.start+south.townRow?'Saltwick · Lantern Bay':'Route 2 · Tideway'):cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')?'Caldera · Return to Vale': 'Caldera · Upper mine'):cave.active?(battle.flags.has('boss')?battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage':battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):inGrass(tx,ty)?"Route 1 · Tall grass":north.name
-      if(zone.textContent!==title)zone.textContent=title
+      const title=room.active?room.name:vault.active?(battle.flags.has('sphinx')?'Sunfall · Vault cleared':ty<9?'Guardian chamber':ty<17?'Eclipse hall':'Horizon hall'):
+        desert.active?(tx>=27?'Solara · Sun Arena':battle.flags.has('sunfall')?'Sunfall · Quiet dunes':'Sunfall · Sandstorm'):
+        cinder.active?(ty>13?'Cindercrest · Hearthgate':battle.flags.has('sentinel')&&!battle.flags.has('license')?'Caldera · Return to Vale':'Caldera · Upper mine'):
+        echo.active?(battle.flags.has('boss')?(battle.flags.has('fern')?'Echo Cave':'Return to Fern · Cottage'):battle.flags.has('trainer')?'North · Ferrivore':'Echo Cave · Find Mara'):ty<offset?(inGrass(tx,ty)?'Route 1 · Tall grass':north.name):ty<coast.start?'Bramblevale':
+        ty>=coast.start+south.townRow?'Saltwick · Lantern Bay':'Route 2 · Tideway'
+      if(!playing)lastArea=''
+      else if(title!==lastArea){
+        lastArea=title
+        areaTime=2800
+        zone.textContent=title
+      }
+      zone.hidden=!playing||paused()||inspecting||!!message||areaTime<=0
+      if(!zone.hidden)areaTime-=delta
       if(speech.textContent!==message)speech.textContent=message
       if(!playing||paused()){walker.clearInput();interactOnArrival=false}
       if(!playing){lines=[];if(inspecting)inspect(false);return}
@@ -385,7 +435,7 @@ class Valley extends Phaser.Scene {
       const clamp=Phaser.Math.Clamp
       world.setPosition(Math.round(clamp(w/2-hero.x*world.scaleX,w-width*world.scaleX,0)),
                         Math.round(clamp(h/2-hero.y*world.scaleY,h-height*world.scaleY,0)))
-      animate(clock)
+      animate(clock,paused()||lines.length||inspecting?0:delta)
     })
   }
 }

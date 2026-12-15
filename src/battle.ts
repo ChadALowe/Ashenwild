@@ -1,3 +1,5 @@
+import {chooseResponse} from './combat'
+import {clues} from './story'
 import {spritePosition} from './sprites'
 import {contenders,solarTeam} from './arena'
 import {movesAt,element,ailments,multiplier,habitats} from './combat'
@@ -81,6 +83,12 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    display(party[0],'lead','ally')
    display(wild,'enemy','foe')
    if(lineup.length)get('enemy').append(' · '+(round+1)+'/'+lineup.length)
+   const xp=document.createElement('progress')
+   xp.className='xp'
+   xp.setAttribute('aria-label','Experience')
+   xp.max=need(party[0])
+   xp.value=party[0].level===100?xp.max:party[0].xp
+   get('lead').append(xp)
  }
  function highlight(){
    Array.from(actions.children).forEach((b,i)=>b.classList.toggle('focus',cursor===i))
@@ -185,6 +193,21 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    panel.dataset.element=type
    await impact(player,type,amount,bonus)
    b.hp-=amount
+   const hp=get(player?'enemy':'lead').querySelector('progress')!
+   if(!reduced.matches){
+     const from=hp.value
+     const start=performance.now()
+     await new Promise<void>(done=>{
+       function tick(now:number){
+         const t=Math.min(1,Math.max(0,(now-start)/230))
+         hp.value=from+(b.hp-from)*t
+         if(t<1)requestAnimationFrame(tick)
+         else done()
+       }
+       requestAnimationFrame(tick)
+     })
+   }
+   hp.value=b.hp
    if(!b.hp)await animatePose(player?'foe':'ally',false)
    render()
    await wait(300)
@@ -209,11 +232,12 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    const contender=[...contenders,...solarTeam].find(c=>c.key===duel)
    if(contender&&!flags.has(duel)){
      flags.add(duel)
-     result=contender.trainer+' defeated! Next challenger ready.'
+     for(const member of party)member.hp=max(member)
+     result=contender.trainer+' defeated! Team rested. Next challenger ready.'
      if(duel==='wave'||duel==='sun'){
        const full=party.length>=6
        ;(full?box:party).push(create(contender.id,contender.level))
-       result=(duel==='sun'?'Sun':'Wave')+' Badge earned! '+db[contender.id-1].name+' joined '+(full?'storage':'your party')+'!'
+       result=(duel==='sun'?'Sun':'Wave')+' Badge earned! Team rested. '+db[contender.id-1].name+' joined '+(full?'storage':'your party')+'!'
      }
    }
    if(duel==='vale'){
@@ -242,13 +266,24 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      ;(full?box:party).push(create(18,wild.level))
      result='Ferrivore joined '+(full?'storage':'you')+'! Take the whistle to Fern.'
    }
+   if(duel==='undertow'){
+     flags.add('undertow')
+     result='The chain falls free. Orrin climbs out! Meet Fern at Hearth Cottage.'
+   }
    const learned=movesAt(species(m),m.level).slice(movesAt(species(m),before).length)
    if(learned.length)result+=' Learned '+learned.join(', ')+'!'
+   if(clues[duel])result+=' '+clues[duel]
    finish(result+' +'+xp+' XP · +'+gold+'g')
  }
  function swap(i:number){[party[0],party[i]]=[party[i],party[0]]}
  async function respond(){
-   await strike(false,Math.floor(Math.random()*movesAt(species(wild),wild.level).length))
+   const moves=movesAt(species(wild),wild.level)
+   // Wild creatures improvise. Trainers and guardians consider the current lead.
+   const move=duel?chooseResponse(moves.map((m,i)=>{
+     const hit=forecast(wild,party[0],m,i)
+     return {minimum:hit.loss(0,false),expected:hit.loss(.5,false),ailment:!!hit.canApply}
+   }),party[0].hp):Math.floor(Math.random()*moves.length)
+   await strike(false,move)
    let message='Choose an action'
    if(!party[0].hp){
      const next=party.findIndex(m=>m.hp>0)
@@ -401,6 +436,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  function reward(flag:string){
    if(flags.has(flag))return false
    flags.add(flag)
+   if(flag==='homecoming')wallet.coins+=500
    if(flag==='sunfall'){wallet.coins+=150;wallet.prisms+=5}
    if(flag==='license')wallet.coins+=120
    if(flag==='forge'||flag==='chest')wallet.prisms+=3
@@ -416,6 +452,15 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    lineup=[];round=0
    panel.classList.remove('desert')
    panel.classList.toggle('vault',kind==='sphinx')
+   if(kind==='undertow'){
+     panel.classList.remove('team','underground','volcano')
+     panel.classList.add('shore')
+     lineup=[create(156,21),create(246,24)]
+     wild=lineup[0]
+     panel.hidden=false
+     render();main('The mill gate opens. Abyssquid drags the chain taut!')
+     return
+   }
    if(kind==='sphinx'){
      panel.classList.remove('shore','underground','volcano','team')
      wild=create(68,18)

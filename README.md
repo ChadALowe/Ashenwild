@@ -8,7 +8,7 @@ Use Node 24 and run `npm ci` followed by `npm run dev`. Run `npm run build` to g
 
 ## Playing
 
-Use the directional pad to walk and A to interact. Select opens the field guide and party. The guide shows moves unlocked at levels 6 and 10. Evolution can change a monster's moves. In battle, arrows indicate favorable and resisted attacks. Burn and chill reduce damage dealt. Poison adds damage on each incoming strike. Conditions clear after battle.
+Use the directional pad to walk and A to interact. Start opens the field journal with your next story objective, badge and species counts, world map and party. Follow Fern’s three-note whistle through the regions and return to West Mill with both badges. Existing saves use completed quests to determine the next lead. Select opens the field guide and party. The guide shows moves unlocked at levels 6 and 10. Evolution can change a monster's moves. In battle, arrows indicate favorable and resisted attacks. Burn and chill reduce damage dealt. Poison adds damage on each incoming strike. Conditions clear after battle. Arena staff restore your party between trainers. Damage carries through each trainer’s lineup.
 
 ## Editing
 

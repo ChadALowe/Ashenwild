@@ -39,3 +39,11 @@ export function multiplier(move:string,target:Species){
  return weak===resist?1:weak?1.5:0.75
 }
 export const ailments:Record<string,string>={Fire:'Burn',Toxic:'Poison',Ice:'Chill'}
+
+// Prefer reliable knockouts. Otherwise value inflicting a new condition in a long fight.
+export function chooseResponse(moves:{minimum:number,expected:number,ailment:boolean}[],hp:number){
+ const scores=moves.map(m=>m.minimum>=hp?Infinity:m.expected+(m.ailment?Math.min(3,hp*.12):0))
+ const best=Math.max(...scores)
+ const candidates=scores.flatMap((score,i)=>score===best?[i]:[])
+ return candidates[Math.floor(Math.random()*candidates.length)]
+}

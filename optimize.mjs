@@ -2,12 +2,13 @@ import {execFileSync} from 'node:child_process'
 import {readdirSync} from 'node:fs'
 const source='sources/originals'
 const output='public/art'
-const lossless=new Set(['front','back','people','traveler','starter-attacks','elements'])
+const lossless=new Set(['front','back','people','villagers','traveler','starter-attacks','elements'])
 const encode=(name,...input)=>execFileSync('convert',[
  ...input,'-strip',...(lossless.has(name)||name==='guardians'?['-define','webp:lossless=true']:['-quality','90']),
  output+'/'+name+'.webp'
 ])
 for(const file of readdirSync(source)){
+ if(file==='villagers.png'){encode('villagers',source+'/'+file,'-resize','384x384');continue}
  if(!file.endsWith('.png')||file==='edges.png')continue
  const name=file.slice(0,-4)
  if(process.argv.includes('--monsters')&&!['front','back'].includes(name))continue

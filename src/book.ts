@@ -134,7 +134,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
    const current=list[cursor]
    book.classList.toggle('guide',guide)
    book.classList.toggle('wave',guide&&battle.flags.has('wave'))
-   book.querySelector('header')!.textContent=guide?'Field guide · '+(cursor+1)+' / '+db.length:'Choose your starter'
+   book.querySelector('header')!.textContent=guide?'Field guide · '+(cursor+1)+' / '+db.length:'Who will follow the whistle?'
    cards.replaceChildren()
    for(const [index,m] of list.entries()){
      if(guide&&m!==current)continue
@@ -147,7 +147,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      type.style.color=({Nature:'#a9ef92',Water:'#8deaff',Fire:'#ffb177'} as Record<string,string>)[m.types[0]]??'#e6c4ff'
      button.append(art,m.name,type)
      button.setAttribute('aria-pressed',String(m===current))
-     button.onclick=()=>{if(guide)key('A');else{cursor=index;draw()}}
+     button.onclick=()=>{if(guide)key('A');else{cursor=index;sound();draw()}}
      cards.append(button)
    }
    if(guide){
@@ -168,6 +168,14 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      const evo=current.evolution
      const parent=db.find(m=>m.evolution?.id===current.id)
      if(evo||parent)byId('info').append('\n'+(parent?'From '+parent.name+' Lv '+parent.evolution!.level+'  ':'')+(evo?'Lv '+evo.level+' → '+db[evo.id-1].name:''))
+   }
+   if(!guide){
+     const reactions=[
+       'Mossjaw digs in beside you. A sturdy defender.',
+       'Cindermite claws at the trail. A fierce attacker.',
+       'Drizzlet darts ahead. Fast with special moves.'
+     ]
+     byId('info').textContent='Fern: “Three notes from Echo Cave. That’s my brother’s call!”\n'+reactions[cursor]
    }
    accept.textContent=guide?(reverse?'Front view':'Rear view'):'Choose '+current.name
    close.hidden=!guide

@@ -1,9 +1,10 @@
+import {villagers} from './villagers'
 import {quarter} from "./autotile"
 import type Phaser from 'phaser'
 import {grid,props,tile,type Village} from './grid'
 
 export function buildWorld(scene:Phaser.Scene,map:Village){
-  const bounds=grid(map)
+  const bounds=grid({...map,npcs:[]})
   const world=scene.add.container()
   const actors=scene.add.container()
   const shore:Phaser.GameObjects.Image[]=[]
@@ -107,13 +108,16 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
     if(['caps','ripple','flowers','daisy','sunflower','bluebell','lotus'].includes(kind))floor.add(sprite)
     else actors.add(sprite)
   }
-  for(const [frame,x,y] of map.npcs)
-    actors.add(scene.add.image((x+.5)*tile,(y+.8)*tile,'people',frame).setOrigin(.5,1).setScale(.31))
+  const residents=villagers(scene,actors,map)
+  function clear(x:number,y:number){
+    return bounds.clear(x,y)&&!residents.occupied(Math.floor(x/tile),Math.floor(y/tile))
+  }
   const hero=scene.add.image(0,0,'traveler',1).setOrigin(.5,1).setScale(.34)
   actors.add(hero)
   const reset=()=>hero.setPosition((map.spawn[0]+.5)*tile,(map.spawn[1]+.5)*tile)
   reset()
-  function animate(clock:number){
+  function animate(clock:number,dt:number){
+    if(dt>0&&!reduced.matches)residents.update(dt,hero,bounds.free)
     const span=tile*6*world.scaleX
     for(const [id,chunk] of chunks){
       const x=world.x+(id%1000)*span,y=world.y+Math.floor(id/1000)*span
@@ -135,5 +139,5 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
     actors.sort('y')
     shore.forEach(s=>s.setAlpha(.98+.02*Math.cos(clock/420)))
   }
-  return {...bounds,world,hero,reset,animate}
+  return {...bounds,clear,world,hero,reset,animate}
 }

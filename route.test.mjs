@@ -10,7 +10,7 @@ try{
  const key=page.keyboard
  await key.down('x')
  await key.down('ArrowUp')
- await page.waitForSelector('#zone')
+ await page.waitForSelector('#zone:has-text("Whisperwood")')
  await page.waitForSelector('#speech:has-text("Echo Cave")')
  await key.up('ArrowUp')
  await key.up('x')
@@ -21,8 +21,7 @@ try{
  await page.tap("[data-key=A]")
  await key.down('x')
  await key.down('ArrowDown')
- await page.waitForSelector('#zone')
- await page.waitForSelector('#zone',{state:'hidden'})
+ await page.waitForSelector('#zone:has-text("Bramblevale")')
  await key.up('ArrowDown')
  await key.up('x')
  console.log('Echo Cave round trip passed')
