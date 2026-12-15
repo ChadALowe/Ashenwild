@@ -77,6 +77,9 @@ class Valley extends Phaser.Scene {
       this.load.image(key,'./art/'+key+'.png')
   }
   create(){
+    // Quarter tiles can be an odd number of pixels wide. Keep their half-pixel
+    // centers intact. The world offset and quarter-tile edges already snap to pixels.
+    this.cameras.main.setRoundPixels(false)
     // The source sheets have uneven gutters. Use each pose's own baseline.
     const people=this.textures.get('people')
     const traveler=this.textures.get('traveler')
