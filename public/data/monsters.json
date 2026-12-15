@@ -4411,5 +4411,1943 @@
       "speed": 57
     },
     "evolution": null
+  },
+  {
+    "id": 175,
+    "name": "Nutkin",
+    "types": [
+      "Nature",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 174,
+    "ability": "Oak Husk",
+    "moves": [
+      "Leaf Lash",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 54,
+      "attack": 51,
+      "defence": 44,
+      "specialAttack": 59,
+      "specialDefence": 51,
+      "speed": 51
+    },
+    "evolution": {
+      "level": 20,
+      "id": 176
+    }
+  },
+  {
+    "id": 176,
+    "name": "Acroak",
+    "types": [
+      "Nature",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 175,
+    "ability": "Oak Husk",
+    "moves": [
+      "Leaf Lash",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 86,
+      "attack": 83,
+      "defence": 76,
+      "specialAttack": 91,
+      "specialDefence": 83,
+      "speed": 83
+    },
+    "evolution": null
+  },
+  {
+    "id": 177,
+    "name": "Daislet",
+    "types": [
+      "Light",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 176,
+    "ability": "Day Song",
+    "moves": [
+      "Gleam",
+      "Leaf Lash"
+    ],
+    "stats": {
+      "hp": 52,
+      "attack": 40,
+      "defence": 39,
+      "specialAttack": 67,
+      "specialDefence": 54,
+      "speed": 61
+    },
+    "evolution": {
+      "level": 23,
+      "id": 178
+    }
+  },
+  {
+    "id": 178,
+    "name": "Sunheron",
+    "types": [
+      "Light",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 177,
+    "ability": "Day Song",
+    "moves": [
+      "Gleam",
+      "Leaf Lash"
+    ],
+    "stats": {
+      "hp": 84,
+      "attack": 72,
+      "defence": 71,
+      "specialAttack": 99,
+      "specialDefence": 86,
+      "speed": 93
+    },
+    "evolution": null
+  },
+  {
+    "id": 179,
+    "name": "Snuggleam",
+    "types": [
+      "Mind",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 178,
+    "ability": "Prism Shell",
+    "moves": [
+      "Pulse",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 42,
+      "attack": 31,
+      "defence": 46,
+      "specialAttack": 71,
+      "specialDefence": 61,
+      "speed": 47
+    },
+    "evolution": {
+      "level": 24,
+      "id": 180
+    }
+  },
+  {
+    "id": 180,
+    "name": "Geosnail",
+    "types": [
+      "Mind",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 179,
+    "ability": "Prism Shell",
+    "moves": [
+      "Pulse",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 74,
+      "attack": 63,
+      "defence": 78,
+      "specialAttack": 103,
+      "specialDefence": 93,
+      "speed": 79
+    },
+    "evolution": null
+  },
+  {
+    "id": 181,
+    "name": "Tintail",
+    "types": [
+      "Nature",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 180,
+    "ability": "Camouflage",
+    "moves": [
+      "Leaf Lash",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 59,
+      "attack": 49,
+      "defence": 48,
+      "specialAttack": 56,
+      "specialDefence": 54,
+      "speed": 47
+    },
+    "evolution": {
+      "level": 25,
+      "id": 182
+    }
+  },
+  {
+    "id": 182,
+    "name": "Chromeleo",
+    "types": [
+      "Nature",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 181,
+    "ability": "Camouflage",
+    "moves": [
+      "Leaf Lash",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 91,
+      "attack": 81,
+      "defence": 80,
+      "specialAttack": 88,
+      "specialDefence": 86,
+      "speed": 79
+    },
+    "evolution": null
+  },
+  {
+    "id": 183,
+    "name": "Maskit",
+    "types": [
+      "Shadow",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 182,
+    "ability": "Silent Step",
+    "moves": [
+      "Ambush",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 43,
+      "attack": 62,
+      "defence": 37,
+      "specialAttack": 51,
+      "specialDefence": 39,
+      "speed": 67
+    },
+    "evolution": {
+      "level": 22,
+      "id": 184
+    }
+  },
+  {
+    "id": 184,
+    "name": "Bandusk",
+    "types": [
+      "Shadow",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 183,
+    "ability": "Silent Step",
+    "moves": [
+      "Ambush",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 75,
+      "attack": 94,
+      "defence": 69,
+      "specialAttack": 83,
+      "specialDefence": 71,
+      "speed": 99
+    },
+    "evolution": null
+  },
+  {
+    "id": 185,
+    "name": "Tuftling",
+    "types": [
+      "Electric",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 184,
+    "ability": "Cloud Fleece",
+    "moves": [
+      "Spark",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 46,
+      "attack": 55,
+      "defence": 32,
+      "specialAttack": 63,
+      "specialDefence": 45,
+      "speed": 74
+    },
+    "evolution": {
+      "level": 26,
+      "id": 186
+    }
+  },
+  {
+    "id": 186,
+    "name": "Nimbusram",
+    "types": [
+      "Electric",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 185,
+    "ability": "Cloud Fleece",
+    "moves": [
+      "Spark",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 78,
+      "attack": 87,
+      "defence": 64,
+      "specialAttack": 95,
+      "specialDefence": 77,
+      "speed": 106
+    },
+    "evolution": null
+  },
+  {
+    "id": 187,
+    "name": "Jesterfin",
+    "types": [
+      "Water",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 186,
+    "ability": "Reef Rush",
+    "moves": [
+      "Splash Jet",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 52,
+      "attack": 49,
+      "defence": 51,
+      "specialAttack": 54,
+      "specialDefence": 53,
+      "speed": 44
+    },
+    "evolution": {
+      "level": 28,
+      "id": 188
+    }
+  },
+  {
+    "id": 188,
+    "name": "Riptiger",
+    "types": [
+      "Water",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 187,
+    "ability": "Reef Rush",
+    "moves": [
+      "Splash Jet",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 84,
+      "attack": 81,
+      "defence": 83,
+      "specialAttack": 86,
+      "specialDefence": 85,
+      "speed": 76
+    },
+    "evolution": null
+  },
+  {
+    "id": 189,
+    "name": "Jellume",
+    "types": [
+      "Water",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 188,
+    "ability": "Moon Drift",
+    "moves": [
+      "Splash Jet",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 58,
+      "attack": 44,
+      "defence": 48,
+      "specialAttack": 53,
+      "specialDefence": 54,
+      "speed": 47
+    },
+    "evolution": {
+      "level": 27,
+      "id": 190
+    }
+  },
+  {
+    "id": 190,
+    "name": "Medusky",
+    "types": [
+      "Water",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 189,
+    "ability": "Moon Drift",
+    "moves": [
+      "Splash Jet",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 90,
+      "attack": 76,
+      "defence": 80,
+      "specialAttack": 85,
+      "specialDefence": 86,
+      "speed": 79
+    },
+    "evolution": null
+  },
+  {
+    "id": 191,
+    "name": "Icepeep",
+    "types": [
+      "Ice",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 190,
+    "ability": "Pack Ice",
+    "moves": [
+      "Frost Chirp",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 47,
+      "attack": 49,
+      "defence": 48,
+      "specialAttack": 58,
+      "specialDefence": 57,
+      "speed": 44
+    },
+    "evolution": {
+      "level": 24,
+      "id": 192
+    }
+  },
+  {
+    "id": 192,
+    "name": "Glacrown",
+    "types": [
+      "Ice",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 191,
+    "ability": "Pack Ice",
+    "moves": [
+      "Frost Chirp",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 79,
+      "attack": 81,
+      "defence": 80,
+      "specialAttack": 90,
+      "specialDefence": 89,
+      "speed": 76
+    },
+    "evolution": null
+  },
+  {
+    "id": 193,
+    "name": "Otterly",
+    "types": [
+      "Water",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 192,
+    "ability": "River Pearl",
+    "moves": [
+      "Splash Jet",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 57,
+      "attack": 47,
+      "defence": 42,
+      "specialAttack": 51,
+      "specialDefence": 56,
+      "speed": 53
+    },
+    "evolution": {
+      "level": 25,
+      "id": 194
+    }
+  },
+  {
+    "id": 194,
+    "name": "Pearlswim",
+    "types": [
+      "Water",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 193,
+    "ability": "River Pearl",
+    "moves": [
+      "Splash Jet",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 89,
+      "attack": 79,
+      "defence": 74,
+      "specialAttack": 83,
+      "specialDefence": 88,
+      "speed": 85
+    },
+    "evolution": null
+  },
+  {
+    "id": 195,
+    "name": "Eelimp",
+    "types": [
+      "Electric",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 194,
+    "ability": "High Charge",
+    "moves": [
+      "Spark",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 37,
+      "attack": 43,
+      "defence": 30,
+      "specialAttack": 58,
+      "specialDefence": 37,
+      "speed": 63
+    },
+    "evolution": {
+      "level": 26,
+      "id": 196
+    }
+  },
+  {
+    "id": 196,
+    "name": "Thundereel",
+    "types": [
+      "Electric",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 195,
+    "ability": "High Charge",
+    "moves": [
+      "Spark",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 69,
+      "attack": 75,
+      "defence": 62,
+      "specialAttack": 90,
+      "specialDefence": 69,
+      "speed": 95
+    },
+    "evolution": null
+  },
+  {
+    "id": 197,
+    "name": "Gillrose",
+    "types": [
+      "Water",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 196,
+    "ability": "Petal Gills",
+    "moves": [
+      "Splash Jet",
+      "Leaf Lash"
+    ],
+    "stats": {
+      "hp": 56,
+      "attack": 50,
+      "defence": 49,
+      "specialAttack": 62,
+      "specialDefence": 45,
+      "speed": 46
+    },
+    "evolution": {
+      "level": 23,
+      "id": 198
+    }
+  },
+  {
+    "id": 198,
+    "name": "Axolily",
+    "types": [
+      "Water",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 197,
+    "ability": "Petal Gills",
+    "moves": [
+      "Splash Jet",
+      "Leaf Lash"
+    ],
+    "stats": {
+      "hp": 88,
+      "attack": 82,
+      "defence": 81,
+      "specialAttack": 94,
+      "specialDefence": 77,
+      "speed": 78
+    },
+    "evolution": null
+  },
+  {
+    "id": 199,
+    "name": "Rubblehorn",
+    "types": [
+      "Metal",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 198,
+    "ability": "Iron Horn",
+    "moves": [
+      "Iron Claw",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 57,
+      "attack": 57,
+      "defence": 72,
+      "specialAttack": 42,
+      "specialDefence": 44,
+      "speed": 34
+    },
+    "evolution": {
+      "level": 28,
+      "id": 200
+    }
+  },
+  {
+    "id": 200,
+    "name": "Ferrhino",
+    "types": [
+      "Metal",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 199,
+    "ability": "Iron Horn",
+    "moves": [
+      "Iron Claw",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 89,
+      "attack": 89,
+      "defence": 104,
+      "specialAttack": 74,
+      "specialDefence": 76,
+      "speed": 66
+    },
+    "evolution": null
+  },
+  {
+    "id": 201,
+    "name": "Silklet",
+    "types": [
+      "Toxic",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 200,
+    "ability": "Web Trap",
+    "moves": [
+      "Venom Bite",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 50,
+      "attack": 61,
+      "defence": 41,
+      "specialAttack": 61,
+      "specialDefence": 46,
+      "speed": 51
+    },
+    "evolution": {
+      "level": 24,
+      "id": 202
+    }
+  },
+  {
+    "id": 202,
+    "name": "Hourglass",
+    "types": [
+      "Toxic",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 201,
+    "ability": "Web Trap",
+    "moves": [
+      "Venom Bite",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 82,
+      "attack": 93,
+      "defence": 73,
+      "specialAttack": 93,
+      "specialDefence": 78,
+      "speed": 83
+    },
+    "evolution": null
+  },
+  {
+    "id": 203,
+    "name": "Digletto",
+    "types": [
+      "Earth",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 202,
+    "ability": "Deep Drill",
+    "moves": [
+      "Quake",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 65,
+      "attack": 62,
+      "defence": 59,
+      "specialAttack": 41,
+      "specialDefence": 41,
+      "speed": 38
+    },
+    "evolution": {
+      "level": 26,
+      "id": 204
+    }
+  },
+  {
+    "id": 204,
+    "name": "Augerclaw",
+    "types": [
+      "Earth",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 203,
+    "ability": "Deep Drill",
+    "moves": [
+      "Quake",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 97,
+      "attack": 94,
+      "defence": 91,
+      "specialAttack": 73,
+      "specialDefence": 73,
+      "speed": 70
+    },
+    "evolution": null
+  },
+  {
+    "id": 205,
+    "name": "Gloplet",
+    "types": [
+      "Toxic",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 204,
+    "ability": "Gel Coat",
+    "moves": [
+      "Venom Bite",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 49,
+      "attack": 51,
+      "defence": 48,
+      "specialAttack": 59,
+      "specialDefence": 48,
+      "speed": 44
+    },
+    "evolution": {
+      "level": 27,
+      "id": 206
+    }
+  },
+  {
+    "id": 206,
+    "name": "Slimerald",
+    "types": [
+      "Toxic",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 205,
+    "ability": "Gel Coat",
+    "moves": [
+      "Venom Bite",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 81,
+      "attack": 83,
+      "defence": 80,
+      "specialAttack": 91,
+      "specialDefence": 80,
+      "speed": 76
+    },
+    "evolution": null
+  },
+  {
+    "id": 207,
+    "name": "Archimp",
+    "types": [
+      "Spirit",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 206,
+    "ability": "Stone Watch",
+    "moves": [
+      "Wisp",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 49,
+      "attack": 43,
+      "defence": 48,
+      "specialAttack": 66,
+      "specialDefence": 60,
+      "speed": 46
+    },
+    "evolution": {
+      "level": 32,
+      "id": 208
+    }
+  },
+  {
+    "id": 208,
+    "name": "Gargolith",
+    "types": [
+      "Spirit",
+      "Earth"
+    ],
+    "starter": false,
+    "frame": 207,
+    "ability": "Stone Watch",
+    "moves": [
+      "Wisp",
+      "Quake"
+    ],
+    "stats": {
+      "hp": 81,
+      "attack": 75,
+      "defence": 80,
+      "specialAttack": 98,
+      "specialDefence": 92,
+      "speed": 78
+    },
+    "evolution": null
+  },
+  {
+    "id": 209,
+    "name": "Gemfist",
+    "types": [
+      "Earth",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 208,
+    "ability": "Gem Heart",
+    "moves": [
+      "Quake",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 57,
+      "attack": 60,
+      "defence": 63,
+      "specialAttack": 38,
+      "specialDefence": 44,
+      "speed": 34
+    },
+    "evolution": {
+      "level": 30,
+      "id": 210
+    }
+  },
+  {
+    "id": 210,
+    "name": "Rubytan",
+    "types": [
+      "Earth",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 209,
+    "ability": "Gem Heart",
+    "moves": [
+      "Quake",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 89,
+      "attack": 92,
+      "defence": 95,
+      "specialAttack": 70,
+      "specialDefence": 76,
+      "speed": 66
+    },
+    "evolution": null
+  },
+  {
+    "id": 211,
+    "name": "Flitcoal",
+    "types": [
+      "Fire",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 210,
+    "ability": "Rebirth",
+    "moves": [
+      "Ember",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 51,
+      "attack": 59,
+      "defence": 38,
+      "specialAttack": 64,
+      "specialDefence": 42,
+      "speed": 61
+    },
+    "evolution": {
+      "level": 31,
+      "id": 212
+    }
+  },
+  {
+    "id": 212,
+    "name": "Pyrecrest",
+    "types": [
+      "Fire",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 211,
+    "ability": "Rebirth",
+    "moves": [
+      "Ember",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 83,
+      "attack": 91,
+      "defence": 70,
+      "specialAttack": 96,
+      "specialDefence": 74,
+      "speed": 93
+    },
+    "evolution": null
+  },
+  {
+    "id": 213,
+    "name": "Kilnkin",
+    "types": [
+      "Metal",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 212,
+    "ability": "Boiler",
+    "moves": [
+      "Iron Claw",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 47,
+      "attack": 61,
+      "defence": 77,
+      "specialAttack": 35,
+      "specialDefence": 51,
+      "speed": 29
+    },
+    "evolution": {
+      "level": 29,
+      "id": 214
+    }
+  },
+  {
+    "id": 214,
+    "name": "Smeltron",
+    "types": [
+      "Metal",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 213,
+    "ability": "Boiler",
+    "moves": [
+      "Iron Claw",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 79,
+      "attack": 93,
+      "defence": 109,
+      "specialAttack": 67,
+      "specialDefence": 83,
+      "speed": 61
+    },
+    "evolution": null
+  },
+  {
+    "id": 215,
+    "name": "Ashcub",
+    "types": [
+      "Beast",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 214,
+    "ability": "Hot Coat",
+    "moves": [
+      "Bite",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 62,
+      "attack": 62,
+      "defence": 48,
+      "specialAttack": 31,
+      "specialDefence": 45,
+      "speed": 56
+    },
+    "evolution": {
+      "level": 27,
+      "id": 216
+    }
+  },
+  {
+    "id": 216,
+    "name": "Vulkursa",
+    "types": [
+      "Beast",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 215,
+    "ability": "Hot Coat",
+    "moves": [
+      "Bite",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 94,
+      "attack": 94,
+      "defence": 80,
+      "specialAttack": 63,
+      "specialDefence": 77,
+      "speed": 88
+    },
+    "evolution": null
+  },
+  {
+    "id": 217,
+    "name": "Sizzlet",
+    "types": [
+      "Fire",
+      "Toxic"
+    ],
+    "starter": false,
+    "frame": 216,
+    "ability": "Heat Sense",
+    "moves": [
+      "Ember",
+      "Venom Bite"
+    ],
+    "stats": {
+      "hp": 43,
+      "attack": 57,
+      "defence": 42,
+      "specialAttack": 61,
+      "specialDefence": 45,
+      "speed": 57
+    },
+    "evolution": {
+      "level": 25,
+      "id": 218
+    }
+  },
+  {
+    "id": 218,
+    "name": "Flarehood",
+    "types": [
+      "Fire",
+      "Toxic"
+    ],
+    "starter": false,
+    "frame": 217,
+    "ability": "Heat Sense",
+    "moves": [
+      "Ember",
+      "Venom Bite"
+    ],
+    "stats": {
+      "hp": 75,
+      "attack": 89,
+      "defence": 74,
+      "specialAttack": 93,
+      "specialDefence": 77,
+      "speed": 89
+    },
+    "evolution": null
+  },
+  {
+    "id": 219,
+    "name": "Puffsoul",
+    "types": [
+      "Spirit",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 218,
+    "ability": "Smoke Veil",
+    "moves": [
+      "Wisp",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 46,
+      "attack": 39,
+      "defence": 43,
+      "specialAttack": 60,
+      "specialDefence": 66,
+      "speed": 51
+    },
+    "evolution": {
+      "level": 30,
+      "id": 220
+    }
+  },
+  {
+    "id": 220,
+    "name": "Djinnash",
+    "types": [
+      "Spirit",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 219,
+    "ability": "Smoke Veil",
+    "moves": [
+      "Wisp",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 78,
+      "attack": 71,
+      "defence": 75,
+      "specialAttack": 92,
+      "specialDefence": 98,
+      "speed": 83
+    },
+    "evolution": null
+  },
+  {
+    "id": 221,
+    "name": "Charnewt",
+    "types": [
+      "Fire",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 220,
+    "ability": "Melt Wing",
+    "moves": [
+      "Ember",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 42,
+      "attack": 47,
+      "defence": 36,
+      "specialAttack": 59,
+      "specialDefence": 34,
+      "speed": 50
+    },
+    "evolution": {
+      "level": 34,
+      "id": 222
+    }
+  },
+  {
+    "id": 222,
+    "name": "Lavaryx",
+    "types": [
+      "Fire",
+      "Shadow"
+    ],
+    "starter": false,
+    "frame": 221,
+    "ability": "Melt Wing",
+    "moves": [
+      "Ember",
+      "Ambush"
+    ],
+    "stats": {
+      "hp": 74,
+      "attack": 79,
+      "defence": 68,
+      "specialAttack": 91,
+      "specialDefence": 66,
+      "speed": 82
+    },
+    "evolution": null
+  },
+  {
+    "id": 223,
+    "name": "Sandpeek",
+    "types": [
+      "Beast",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 222,
+    "ability": "Keen Eye",
+    "moves": [
+      "Bite",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 60,
+      "attack": 68,
+      "defence": 49,
+      "specialAttack": 40,
+      "specialDefence": 36,
+      "speed": 55
+    },
+    "evolution": {
+      "level": 25,
+      "id": 224
+    }
+  },
+  {
+    "id": 224,
+    "name": "Sentrikat",
+    "types": [
+      "Beast",
+      "Light"
+    ],
+    "starter": false,
+    "frame": 223,
+    "ability": "Keen Eye",
+    "moves": [
+      "Bite",
+      "Gleam"
+    ],
+    "stats": {
+      "hp": 92,
+      "attack": 100,
+      "defence": 81,
+      "specialAttack": 72,
+      "specialDefence": 68,
+      "speed": 87
+    },
+    "evolution": null
+  },
+  {
+    "id": 225,
+    "name": "Thornip",
+    "types": [
+      "Earth",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 224,
+    "ability": "Spike Hide",
+    "moves": [
+      "Quake",
+      "Leaf Lash"
+    ],
+    "stats": {
+      "hp": 66,
+      "attack": 59,
+      "defence": 65,
+      "specialAttack": 43,
+      "specialDefence": 39,
+      "speed": 32
+    },
+    "evolution": {
+      "level": 28,
+      "id": 226
+    }
+  },
+  {
+    "id": 226,
+    "name": "Barbscale",
+    "types": [
+      "Earth",
+      "Nature"
+    ],
+    "starter": false,
+    "frame": 225,
+    "ability": "Spike Hide",
+    "moves": [
+      "Quake",
+      "Leaf Lash"
+    ],
+    "stats": {
+      "hp": 98,
+      "attack": 91,
+      "defence": 97,
+      "specialAttack": 75,
+      "specialDefence": 71,
+      "speed": 64
+    },
+    "evolution": null
+  },
+  {
+    "id": 227,
+    "name": "Boneling",
+    "types": [
+      "Spirit",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 226,
+    "ability": "Fossil Fang",
+    "moves": [
+      "Wisp",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 44,
+      "attack": 45,
+      "defence": 44,
+      "specialAttack": 69,
+      "specialDefence": 57,
+      "speed": 50
+    },
+    "evolution": {
+      "level": 32,
+      "id": 228
+    }
+  },
+  {
+    "id": 228,
+    "name": "Rexcrypt",
+    "types": [
+      "Spirit",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 227,
+    "ability": "Fossil Fang",
+    "moves": [
+      "Wisp",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 76,
+      "attack": 77,
+      "defence": 76,
+      "specialAttack": 101,
+      "specialDefence": 89,
+      "speed": 82
+    },
+    "evolution": null
+  },
+  {
+    "id": 229,
+    "name": "Stridlet",
+    "types": [
+      "Beast",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 228,
+    "ability": "Long Stride",
+    "moves": [
+      "Bite",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 65,
+      "attack": 66,
+      "defence": 40,
+      "specialAttack": 37,
+      "specialDefence": 39,
+      "speed": 64
+    },
+    "evolution": {
+      "level": 26,
+      "id": 230
+    }
+  },
+  {
+    "id": 230,
+    "name": "Plumerush",
+    "types": [
+      "Beast",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 229,
+    "ability": "Long Stride",
+    "moves": [
+      "Bite",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 97,
+      "attack": 98,
+      "defence": 72,
+      "specialAttack": 69,
+      "specialDefence": 71,
+      "speed": 96
+    },
+    "evolution": null
+  },
+  {
+    "id": 231,
+    "name": "Yipdust",
+    "types": [
+      "Shadow",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 230,
+    "ability": "Pack Call",
+    "moves": [
+      "Ambush",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 44,
+      "attack": 59,
+      "defence": 43,
+      "specialAttack": 53,
+      "specialDefence": 37,
+      "speed": 61
+    },
+    "evolution": {
+      "level": 29,
+      "id": 232
+    }
+  },
+  {
+    "id": 232,
+    "name": "Ironlaugh",
+    "types": [
+      "Shadow",
+      "Metal"
+    ],
+    "starter": false,
+    "frame": 231,
+    "ability": "Pack Call",
+    "moves": [
+      "Ambush",
+      "Iron Claw"
+    ],
+    "stats": {
+      "hp": 76,
+      "attack": 91,
+      "defence": 75,
+      "specialAttack": 85,
+      "specialDefence": 69,
+      "speed": 93
+    },
+    "evolution": null
+  },
+  {
+    "id": 233,
+    "name": "Grubgrit",
+    "types": [
+      "Earth",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 232,
+    "ability": "Sand Wake",
+    "moves": [
+      "Quake",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 64,
+      "attack": 65,
+      "defence": 66,
+      "specialAttack": 39,
+      "specialDefence": 43,
+      "speed": 31
+    },
+    "evolution": {
+      "level": 31,
+      "id": 234
+    }
+  },
+  {
+    "id": 234,
+    "name": "Dunejaw",
+    "types": [
+      "Earth",
+      "Insect"
+    ],
+    "starter": false,
+    "frame": 233,
+    "ability": "Sand Wake",
+    "moves": [
+      "Quake",
+      "Needle"
+    ],
+    "stats": {
+      "hp": 96,
+      "attack": 97,
+      "defence": 98,
+      "specialAttack": 71,
+      "specialDefence": 75,
+      "speed": 63
+    },
+    "evolution": null
+  },
+  {
+    "id": 235,
+    "name": "Glowfold",
+    "types": [
+      "Spirit",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 234,
+    "ability": "Red Lantern",
+    "moves": [
+      "Wisp",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 42,
+      "attack": 38,
+      "defence": 45,
+      "specialAttack": 65,
+      "specialDefence": 61,
+      "speed": 49
+    },
+    "evolution": {
+      "level": 30,
+      "id": 236
+    }
+  },
+  {
+    "id": 236,
+    "name": "Wyrmlamp",
+    "types": [
+      "Spirit",
+      "Fire"
+    ],
+    "starter": false,
+    "frame": 235,
+    "ability": "Red Lantern",
+    "moves": [
+      "Wisp",
+      "Ember"
+    ],
+    "stats": {
+      "hp": 74,
+      "attack": 70,
+      "defence": 77,
+      "specialAttack": 97,
+      "specialDefence": 93,
+      "speed": 81
+    },
+    "evolution": null
+  },
+  {
+    "id": 237,
+    "name": "Trunklet",
+    "types": [
+      "Metal",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 236,
+    "ability": "Ivory Guard",
+    "moves": [
+      "Iron Claw",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 54,
+      "attack": 66,
+      "defence": 67,
+      "specialAttack": 36,
+      "specialDefence": 50,
+      "speed": 39
+    },
+    "evolution": {
+      "level": 34,
+      "id": 238
+    }
+  },
+  {
+    "id": 238,
+    "name": "Auradon",
+    "types": [
+      "Metal",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 237,
+    "ability": "Ivory Guard",
+    "moves": [
+      "Iron Claw",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 86,
+      "attack": 98,
+      "defence": 99,
+      "specialAttack": 68,
+      "specialDefence": 82,
+      "speed": 71
+    },
+    "evolution": null
+  },
+  {
+    "id": 239,
+    "name": "Pawnium",
+    "types": [
+      "Metal",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 238,
+    "ability": "Gambit",
+    "moves": [
+      "Iron Claw",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 47,
+      "attack": 61,
+      "defence": 77,
+      "specialAttack": 35,
+      "specialDefence": 51,
+      "speed": 29
+    },
+    "evolution": {
+      "level": 33,
+      "id": 240
+    }
+  },
+  {
+    "id": 240,
+    "name": "Knightaur",
+    "types": [
+      "Metal",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 239,
+    "ability": "Gambit",
+    "moves": [
+      "Iron Claw",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 79,
+      "attack": 93,
+      "defence": 109,
+      "specialAttack": 67,
+      "specialDefence": 83,
+      "speed": 61
+    },
+    "evolution": null
+  },
+  {
+    "id": 241,
+    "name": "Glintwit",
+    "types": [
+      "Mind",
+      "Spirit"
+    ],
+    "starter": false,
+    "frame": 240,
+    "ability": "Reflection",
+    "moves": [
+      "Pulse",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 46,
+      "attack": 32,
+      "defence": 44,
+      "specialAttack": 66,
+      "specialDefence": 66,
+      "speed": 49
+    },
+    "evolution": {
+      "level": 31,
+      "id": 242
+    }
+  },
+  {
+    "id": 242,
+    "name": "Mirrora",
+    "types": [
+      "Mind",
+      "Spirit"
+    ],
+    "starter": false,
+    "frame": 241,
+    "ability": "Reflection",
+    "moves": [
+      "Pulse",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 78,
+      "attack": 64,
+      "defence": 76,
+      "specialAttack": 98,
+      "specialDefence": 98,
+      "speed": 81
+    },
+    "evolution": null
+  },
+  {
+    "id": 243,
+    "name": "Snowmane",
+    "types": [
+      "Light",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 242,
+    "ability": "Royal Pride",
+    "moves": [
+      "Gleam",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 42,
+      "attack": 44,
+      "defence": 44,
+      "specialAttack": 60,
+      "specialDefence": 61,
+      "speed": 56
+    },
+    "evolution": {
+      "level": 36,
+      "id": 244
+    }
+  },
+  {
+    "id": 244,
+    "name": "Solroar",
+    "types": [
+      "Light",
+      "Beast"
+    ],
+    "starter": false,
+    "frame": 243,
+    "ability": "Royal Pride",
+    "moves": [
+      "Gleam",
+      "Bite"
+    ],
+    "stats": {
+      "hp": 85,
+      "attack": 87,
+      "defence": 87,
+      "specialAttack": 103,
+      "specialDefence": 104,
+      "speed": 99
+    },
+    "evolution": null
+  },
+  {
+    "id": 245,
+    "name": "Umbrake",
+    "types": [
+      "Shadow",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 244,
+    "ability": "Eclipse",
+    "moves": [
+      "Ambush",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 47,
+      "attack": 63,
+      "defence": 35,
+      "specialAttack": 46,
+      "specialDefence": 44,
+      "speed": 69
+    },
+    "evolution": {
+      "level": 39,
+      "id": 246
+    }
+  },
+  {
+    "id": 246,
+    "name": "Voidwyrm",
+    "types": [
+      "Shadow",
+      "Mind"
+    ],
+    "starter": false,
+    "frame": 245,
+    "ability": "Eclipse",
+    "moves": [
+      "Ambush",
+      "Pulse"
+    ],
+    "stats": {
+      "hp": 90,
+      "attack": 106,
+      "defence": 78,
+      "specialAttack": 89,
+      "specialDefence": 87,
+      "speed": 112
+    },
+    "evolution": null
+  },
+  {
+    "id": 247,
+    "name": "Starlingo",
+    "types": [
+      "Light",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 246,
+    "ability": "Star Tide",
+    "moves": [
+      "Gleam",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 41,
+      "attack": 34,
+      "defence": 38,
+      "specialAttack": 58,
+      "specialDefence": 50,
+      "speed": 49
+    },
+    "evolution": {
+      "level": 40,
+      "id": 248
+    }
+  },
+  {
+    "id": 248,
+    "name": "Astraciel",
+    "types": [
+      "Light",
+      "Water"
+    ],
+    "starter": false,
+    "frame": 247,
+    "ability": "Star Tide",
+    "moves": [
+      "Gleam",
+      "Splash Jet"
+    ],
+    "stats": {
+      "hp": 84,
+      "attack": 77,
+      "defence": 81,
+      "specialAttack": 101,
+      "specialDefence": 93,
+      "speed": 92
+    },
+    "evolution": null
+  },
+  {
+    "id": 249,
+    "name": "Silvlet",
+    "types": [
+      "Light",
+      "Spirit"
+    ],
+    "starter": false,
+    "frame": 248,
+    "ability": "Dawn Crest",
+    "moves": [
+      "Gleam",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 47,
+      "attack": 42,
+      "defence": 48,
+      "specialAttack": 70,
+      "specialDefence": 51,
+      "speed": 52
+    },
+    "evolution": {
+      "level": 42,
+      "id": 250
+    }
+  },
+  {
+    "id": 250,
+    "name": "Prismane",
+    "types": [
+      "Light",
+      "Spirit"
+    ],
+    "starter": false,
+    "frame": 249,
+    "ability": "Dawn Crest",
+    "moves": [
+      "Gleam",
+      "Wisp"
+    ],
+    "stats": {
+      "hp": 90,
+      "attack": 85,
+      "defence": 91,
+      "specialAttack": 113,
+      "specialDefence": 94,
+      "speed": 95
+    },
+    "evolution": null
   }
 ]

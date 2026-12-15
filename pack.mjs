@@ -94,7 +94,7 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
  ]
  boxes.push(...cuts26.map(rect=>rect.map(v=>Math.round(v*briar.width/400))))
  // Layer four rows as front/back pairs. Column breaks follow the transparent gutters.
- const batch=[]
+
  const gutters=[
    [[88,207,280],[92,205,280],[66,191,276],[70,190,271]],
    [[79,201,287],[80,197,280],[81,197,270],[80,193,277]],
@@ -103,18 +103,33 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
    [[71,202,278],[71,202,278],[68,202,269],[68,202,270]],
    [[87,205,287],[82,205,287],[86,205,281],[86,205,281]]
  ]
+ // Row boundaries and column gutters measured in a 300px-wide preview.
+ const layouts=[
+   [[0,80,161,230,297,374,450],[74,153,220],[72,153,220],[69,147,219],[70,151,217],[70,148,214],[69,147,214]],
+   [[0,84,158,231,305,373,450],[65,151,206],[66,150,207],[58,133,210],[58,133,210],[59,141,202],[60,140,203]],
+   [[0,76,148,220,294,371,450],[69,153,215],[69,152,215],[64,151,211],[65,151,211],[63,152,210],[64,152,210]],
+   [[0,73,150,224,298,374,450],[65,150,215],[62,150,218],[58,153,216],[58,154,213],[58,142,202],[58,142,202]],
+   [[0,78,150,228,302,375,450],[62,128,196],[62,127,194],[55,149,203],[63,150,207],[57,141,200],[60,139,197]],
+   [[0,74,148,223,295,370,450],[59,149,212],[61,149,214],[62,147,209],[62,146,208],[58,147,210],[58,144,205]],
+   [[0,70,150],[66,149,211],[66,149,209]]
+ ]
+ const batchFrames=[]
  for(const [sheet,url] of batchUrls.entries()){
    const img=new Image();img.src=url;await img.decode()
-   batch.push(img)
+
    const scan=document.createElement('canvas')
    scan.width=img.width;scan.height=img.height
    const pixels=scan.getContext('2d')
    pixels.drawImage(img,0,0)
    const data=pixels.getImageData(0,0,img.width,img.height).data
-   for(const row of side==='front'?[0,2]:[1,3]){
-     const edges=[0,...gutters[sheet][row],400].map(x=>Math.round(x*img.width/400))
+   const layout=layouts[sheet-6]
+   const rows=layout?layout.length-1:4
+   for(let row=side==='front'?0:1;row<rows;row+=2){
+     const width=layout?300:400
+     const edges=[0,...(layout?layout[row+1]:gutters[sheet][row]),width].map(x=>Math.round(x*img.width/width))
      for(let col=0;col<4;col++){
        const boundary=n=>{
+         if(layout)return layout[0][n]/layout[0][rows]
          if(sheet===2&&n===3)return [288,288,300,288][col]/400
          if(sheet===4)return [0,98,196,295,400][n]/400
          if(sheet===5)return [0,100,188,292,400][n]/400
@@ -128,10 +143,12 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
          }
        }
        if(r<=l||b<=t)throw Error('Missing pose '+[sheet,row,col])
+       batchFrames.push(img)
        boxes.push([l,t,r,b])
      }
    }
  }
+ if(boxes.length!==250)throw Error('Unexpected frame count '+boxes.length)
  const atlas=document.createElement('canvas');atlas.width=288;atlas.height=Math.ceil(boxes.length/3)*96
  const ctx=atlas.getContext('2d');ctx.imageSmoothingQuality='high'
  boxes.forEach(([x,y,r,b],i)=>{
@@ -145,11 +162,11 @@ back:[[35,114,250,316],[300,89,556,317],[597,5,956,325],
      ctx.drawImage(briar,x+inset,y+split,w-inset,h-split,dx+gap,dy+top,a-gap,d-top)
      return
    }
-   ctx.drawImage(i>=126?batch[Math.floor((i-126)/8)]:i>=118?briar:i>=112?ember:i>=106?shell:i>=100?frost:i>=71?newArt[Math.floor((i-71)/10)]:i>=68?sun:i>=65?tomb:i>=62?sand:i>=59?coral:i>=56?tide:i>=53?fish:i>=50?sea:i>=24?poses[Math.floor((i-24)/9)]:i>=18?fire:i>=15?cave:image,x,y,w,h,i%3*96+Math.floor((96-a)/2),Math.floor(i/3)*96+94-d,a,d)
+   ctx.drawImage(i>=126?batchFrames[i-126]:i>=118?briar:i>=112?ember:i>=106?shell:i>=100?frost:i>=71?newArt[Math.floor((i-71)/10)]:i>=68?sun:i>=65?tomb:i>=62?sand:i>=59?coral:i>=56?tide:i>=53?fish:i>=50?sea:i>=24?poses[Math.floor((i-24)/9)]:i>=18?fire:i>=15?cave:image,x,y,w,h,i%3*96+Math.floor((96-a)/2),Math.floor(i/3)*96+94-d,a,d)
  })
  return atlas.toDataURL().split(',')[1]
  },
- {boxes,side,batchUrls:['surf','ash','veil','kelp','dusk','gale'].map(name=>'data:image/png;base64,'+fs.readFileSync('sources/'+name+'.png','base64')),briarUrl:'data:image/png;base64,'+fs.readFileSync('sources/briar.png','base64'),emberUrl:'data:image/png;base64,'+fs.readFileSync('sources/ember.png','base64'),shellUrl:'data:image/png;base64,'+fs.readFileSync('sources/shell.png','base64'),frostUrl:"data:image/png;base64,"+fs.readFileSync("sources/frost.png","base64"),expansion:['bloom','crystal','wyrm'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),solara:"data:image/png;base64,"+fs.readFileSync("public/art/solara.png","base64"),vault:"data:image/png;base64,"+fs.readFileSync("public/art/vault.png","base64"),relics:"data:image/png;base64,"+fs.readFileSync("public/art/relics.png","base64"),reef:"data:image/png;base64,"+fs.readFileSync("sources/reef.png","base64"),arena:"data:image/png;base64,"+fs.readFileSync("public/art/arena.png","base64"),angling:"data:image/png;base64,"+fs.readFileSync("sources/angling.png","base64"),coast:"data:image/png;base64,"+fs.readFileSync("public/art/coast.png","base64"),sheets:['grove','tide','forge'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),ash:"data:image/png;base64,"+fs.readFileSync("sources/cinder.png","base64"),extra:"data:image/png;base64,"+fs.readFileSync("sources/depths.png","base64"),url:'data:image/png;base64,'+fs.readFileSync('sources/'+side+'.png','base64')})
+ {boxes,side,batchUrls:['surf','ash','veil','kelp','dusk','gale','final-wood','final-brine','final-ore','final-blaze','final-sand','final-relic','final-zenith'].map(name=>'data:image/png;base64,'+fs.readFileSync('sources/'+name+'.png','base64')),briarUrl:'data:image/png;base64,'+fs.readFileSync('sources/briar.png','base64'),emberUrl:'data:image/png;base64,'+fs.readFileSync('sources/ember.png','base64'),shellUrl:'data:image/png;base64,'+fs.readFileSync('sources/shell.png','base64'),frostUrl:"data:image/png;base64,"+fs.readFileSync("sources/frost.png","base64"),expansion:['bloom','crystal','wyrm'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),solara:"data:image/png;base64,"+fs.readFileSync("public/art/solara.png","base64"),vault:"data:image/png;base64,"+fs.readFileSync("public/art/vault.png","base64"),relics:"data:image/png;base64,"+fs.readFileSync("public/art/relics.png","base64"),reef:"data:image/png;base64,"+fs.readFileSync("sources/reef.png","base64"),arena:"data:image/png;base64,"+fs.readFileSync("public/art/arena.png","base64"),angling:"data:image/png;base64,"+fs.readFileSync("sources/angling.png","base64"),coast:"data:image/png;base64,"+fs.readFileSync("public/art/coast.png","base64"),sheets:['grove','tide','forge'].map(n=>'data:image/png;base64,'+fs.readFileSync('sources/'+n+'.png','base64')),ash:"data:image/png;base64,"+fs.readFileSync("sources/cinder.png","base64"),extra:"data:image/png;base64,"+fs.readFileSync("sources/depths.png","base64"),url:'data:image/png;base64,'+fs.readFileSync('sources/'+side+'.png','base64')})
  fs.writeFileSync('public/art/'+side+'.png',Buffer.from(data,'base64'))
 }
 await browser.close()

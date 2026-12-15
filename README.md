@@ -74,7 +74,7 @@ The traveler sheet covers walking, running and water ripples. Grass sways in the
 
 Fight shows each move’s damage range against the current foe. Arrows mark effective and resisted attacks. The range accounts for burn, chill, possible poison damage and the foe’s remaining HP.
 
-Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 174 species.
+Look for Rimekit in the depths and Starmewl in the grove. Rimekit evolves at levels 13 and 26. Starmewl evolves at levels 15 and 29. Run `node roster.test.mjs` to check all 250 species.
 
 ### Habitat tracker
 
@@ -125,3 +125,46 @@ On Route 1, Sporehop evolves into Mycroak at level 22 and Budroe evolves into Bl
 | Route 1 | Leafloop | Verdafly | 18 | Insect / Mind |
 | Sunfall Temple | Anupup | Duskaraoh | 32 | Shadow / Spirit |
 | Sunfall Temple | Chimbit | Belloracle | 29 | Metal / Spirit |
+
+### Final collection · v0.29
+
+| ID | Area | Wild | Evolution | Level | Types |
+|---|---|---|---|---|---|
+| 175 | Route 1 | Nutkin | Acroak | 20 | Nature / Beast |
+| 177 | Route 1 | Daislet | Sunheron | 23 | Light / Nature |
+| 179 | Route 2 | Snuggleam | Geosnail | 24 | Mind / Earth |
+| 181 | Route 1 | Tintail | Chromeleo | 25 | Nature / Mind |
+| 183 | Route 1 | Maskit | Bandusk | 22 | Shadow / Beast |
+| 185 | Route 2 | Tuftling | Nimbusram | 26 | Electric / Beast |
+| 187 | Saltwick fishing | Jesterfin | Riptiger | 28 | Water / Beast |
+| 189 | Saltwick fishing | Jellume | Medusky | 27 | Water / Mind |
+| 191 | Route 2 | Icepeep | Glacrown | 24 | Ice / Water |
+| 193 | Route 2 | Otterly | Pearlswim | 25 | Water / Light |
+| 195 | Saltwick fishing | Eelimp | Thundereel | 26 | Electric / Water |
+| 197 | Saltwick fishing | Gillrose | Axolily | 23 | Water / Nature |
+| 199 | Echo Cave | Rubblehorn | Ferrhino | 28 | Metal / Earth |
+| 201 | Echo Cave | Silklet | Hourglass | 24 | Toxic / Insect |
+| 203 | Echo Cave | Digletto | Augerclaw | 26 | Earth / Metal |
+| 205 | Echo Cave | Gloplet | Slimerald | 27 | Toxic / Mind |
+| 207 | Sunfall Temple | Archimp | Gargolith | 32 | Spirit / Earth |
+| 209 | Echo Cave | Gemfist | Rubytan | 30 | Earth / Fire |
+| 211 | Cindercrest | Flitcoal | Pyrecrest | 31 | Fire / Light |
+| 213 | Cindercrest | Kilnkin | Smeltron | 29 | Metal / Fire |
+| 215 | Cindercrest | Ashcub | Vulkursa | 27 | Beast / Fire |
+| 217 | Cindercrest | Sizzlet | Flarehood | 25 | Fire / Toxic |
+| 219 | Cindercrest | Puffsoul | Djinnash | 30 | Spirit / Shadow |
+| 221 | Cindercrest | Charnewt | Lavaryx | 34 | Fire / Shadow |
+| 223 | Sunfall dunes | Sandpeek | Sentrikat | 25 | Beast / Light |
+| 225 | Sunfall dunes | Thornip | Barbscale | 28 | Earth / Nature |
+| 227 | Sunfall dunes | Boneling | Rexcrypt | 32 | Spirit / Beast |
+| 229 | Sunfall dunes | Stridlet | Plumerush | 26 | Beast / Metal |
+| 231 | Sunfall dunes | Yipdust | Ironlaugh | 29 | Shadow / Metal |
+| 233 | Sunfall dunes | Grubgrit | Dunejaw | 31 | Earth / Insect |
+| 235 | Sunfall Temple | Glowfold | Wyrmlamp | 30 | Spirit / Fire |
+| 237 | Sunfall Temple | Trunklet | Auradon | 34 | Metal / Water |
+| 239 | Sunfall Temple | Pawnium | Knightaur | 33 | Metal / Mind |
+| 241 | Sunfall Temple | Glintwit | Mirrora | 31 | Mind / Spirit |
+| 243 | Sunfall Temple | Snowmane | Solroar | 36 | Light / Beast |
+| 245 | Sunfall Temple | Umbrake | Voidwyrm | 39 | Shadow / Mind |
+| 247 | Saltwick fishing | Starlingo | Astraciel | 40 | Light / Water |
+| 249 | Sunfall Temple | Silvlet | Prismane | 42 | Light / Spirit |

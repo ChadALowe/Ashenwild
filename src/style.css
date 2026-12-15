@@ -192,3 +192,4 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #book.areas #cards small{color:#ffda79}
 #book.areas #cards [aria-pressed=true]{background:#184b49}
 #book.areas header{margin:5dvh auto 8dvh}
+#book.index #cards:not(:has(button)){display:grid;grid-template-columns:1fr;place-items:center;color:#acf5c1}
