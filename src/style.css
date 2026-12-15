@@ -62,7 +62,7 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #foe{width:34vmin;left:calc(74% - 17vmin);bottom:46%;background-image:url(/art/front.png);--dir:-15%}
 #ally{width:40vmin;left:calc(26% - 20vmin);bottom:25%;background-image:url(/art/back.png);--dir:15%}
 @keyframes bob{to{translate:0 -1vmin}}
-#battle .lunge{transform:translateX(var(--dir))}
+
 .hit::after{content:"";position:absolute;inset:0;background:url(/art/burst.png) 0 0/200% 200%;animation:burst .44s steps(1)}
 @keyframes burst{25%{background-position:100% 0}50%{background-position:0 100%}75%{background-position:100% 100%}}
 #commands{left:3%;right:3%;bottom:2%;display:flex;gap:1em;align-items:center;min-height:17dvh}
@@ -98,12 +98,8 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #game.rain::after{content:"";position:fixed;inset:0;pointer-events:none;background:url(/art/rain.png) repeat 0 0/36vmin 36vmin;opacity:.5;animation:rain 1.2s linear infinite}
 @keyframes rain{to{background-position:-72vmin 108vmin}}
 #actions [data-detail]::after{display:block;content:attr(data-detail);color:#ffd88b;font-size:.86em}
-#battle .hit{animation:recoil .42s steps(5)}
+#battle .struck{animation:recoil .36s steps(5)}
 @keyframes recoil{25%{translate:calc(-1 * var(--dir)) 0;filter:brightness(2)}65%{translate:3% 0}}
-#battle[data-element=Fire] .hit::after{filter:hue-rotate(-35deg)}
-#battle:is([data-element=Water],[data-element=Ice]) .hit::after{filter:hue-rotate(170deg)}
-#battle[data-element=Nature] .hit::after{filter:hue-rotate(75deg)}
-#battle[data-element=Toxic] .hit::after{filter:hue-rotate(240deg)}
 @media(prefers-reduced-motion:reduce){#game.rain::after,#battle .hit{animation:none}}
 @media(max-height:400px){
  #book.guide header{margin:2dvh auto}
@@ -157,3 +153,34 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #here{color:#a5e9d5}
 #rotate{z-index:6}
 @media(max-height:400px){#settings{line-height:1.55}#settings label{margin:.5em}#resume{margin-top:.5em}}
+
+#battle [data-health=half] progress{accent-color:#ffc457}
+#battle [data-health=low] progress{accent-color:#ff645b}
+#ally.starterPose{background-image:url(/art/starter-attacks.png);background-size:400% 300%;background-position:0 var(--pose-row)!important}
+#battle .lunge{animation:attackStep .43s ease-out}
+#battle #ally.starterPose.lunge{animation:attackStep .43s ease-out,poses .43s steps(1)}
+#ally.starterPose.lunge{background-position:var(--pose-x,0%) var(--pose-row)!important}
+@keyframes poses{0%{--pose-x:0%}12%{--pose-x:33.3333%}35%{--pose-x:66.6667%}78%{--pose-x:100%}}
+@keyframes attackStep{22%{translate:calc(-.45 * var(--dir)) 0}50%{translate:calc(1.5 * var(--dir)) -2vmin}100%{translate:0 0}}
+#battle .near{left:26%;top:56%;--dx:42vw;--dy:-21dvh}
+#battle .far{left:74%;top:36%;--dx:-42vw;--dy:21dvh}
+.battleEffect,.damage{pointer-events:none;position:absolute;translate:-50% -50%;z-index:1}
+.battleEffect{width:33vmin;aspect-ratio:1;background:url(/art/elements.png) no-repeat;background-size:400% 400%;image-rendering:pixelated}
+.flight{animation:flight .65s ease-out both}
+.near.flight{scale:-1 1;--dx:-42vw!important}
+@keyframes flight{
+ 0%{transform:translate(var(--dx),var(--dy)) scale(.35);opacity:.35}
+ 43%{transform:translate(0,0) scale(1);opacity:1}
+ 66%{transform:scale(1.25);opacity:.9}
+ 100%{transform:scale(1.45);opacity:0}
+}
+.flash,.heal{animation:flare .36s ease-out both}
+.heal{animation-duration:.5s}
+@keyframes flare{from{transform:scale(.4);opacity:.9}to{transform:scale(1.4);opacity:0}}
+.damage{font-size:5vmin;text-shadow:2px 2px #211833,-2px -2px #211833,2px -2px #211833,-2px 2px #211833;animation:floatDamage .37s ease-out both}
+@keyframes floatDamage{from{transform:translateY(-5vmin)}to{transform:translateY(-14vmin)}}
+@media(prefers-reduced-motion:reduce){
+ #battle #ally,#battle #foe,#battle #ally.starterPose.lunge,#battle .battleEffect,#battle .damage{animation:none}
+ #battle .flash{display:none}
+ #battle .damage{transform:translateY(-10vmin)}
+}

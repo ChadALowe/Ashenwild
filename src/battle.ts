@@ -68,6 +68,10 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
  }
  function display(m:Member,side:string,art:string){
    const f=species(m).frame
+   const row=art==='ally'?[1,4,7].indexOf(m.id):-1
+   get(art).classList.toggle('starterPose',row>=0)
+   get(art).style.setProperty('--pose-row',row*50+'%')
+   get(side).dataset.health=m.hp/max(m)<=.25?'low':m.hp/max(m)<=.5?'half':'healthy'
    get(art).style.backgroundPosition=(f%3*50)+'% '+Math.floor(f/3)*100/33+'%'
    get(art).style.visibility=m.hp?'visible':'hidden'
    get(side).innerHTML=name(m)+' · Lv '+m.level+(status.has(m)?' · '+status.get(m):'')+'<progress max="'+max(m)+'" value="'+m.hp+'"></progress>'+m.hp+'/'+max(m)+' HP'+(side==='lead'?' · '+m.xp+'/'+need(m)+' XP':'')
@@ -116,12 +120,37 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    menu(message,{Continue:close},close)
  }
  const wait=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms))
- async function burst(target:string){
-   const sprite=get(target)
-   sprite.classList.add('hit')
+ const effects=['Fire','Nature','Water','Beast','Earth','Metal','Electric','Toxic',
+   'Spirit','Shadow','Insect','Ice','Mind','Light','Impact','Heal']
+ function effect(type:string,position:string){
+   const i=effects.indexOf(type)
+   const fx=document.createElement('div')
+   fx.className='battleEffect '+position
+   fx.dataset.kind=type
+   fx.setAttribute('aria-hidden','true')
+   fx.style.backgroundPosition=(i%4*100/3)+'% '+Math.floor(i/4)*100/3+'%'
+   panel.append(fx)
+   return fx
+ }
+ async function impact(player:boolean,type:string,loss:number,bonus:number){
+   const attacker=get(player?'ally':'foe'),target=get(player?'foe':'ally')
+   const side=player?'far':'near'
+   attacker.classList.add('lunge')
+   await wait(reduced.matches?60:150)
+   const fx=effect(type,side+' flight')
+   await wait(reduced.matches?110:280)
+   attacker.classList.remove('lunge')
+   target.classList.add('struck')
    sound()
-   await wait(440)
-   sprite.classList.remove('hit')
+   const flash=effect('Impact',side+' flash')
+   const number=document.createElement('strong')
+   number.className='damage '+side
+   number.textContent='−'+loss
+   number.style.color=bonus>1?'#ffdc61':bonus<1?'#bce6ff':'white'
+   panel.append(number)
+   await wait(370)
+   target.classList.remove('struck')
+   fx.remove();flash.remove();number.remove()
  }
  async function strike(player:boolean,index:number){
    const a=player?party[0]:wild,b=player?wild:party[0]
@@ -137,13 +166,10 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    const tick=status.get(b)==='Poison'?Math.ceil(max(b)/10):0
    const damage=Math.max(1,Math.round((2+a.level*.65+power/14-guard/18+Math.random()*2+index)*bonus*penalty))
    const note=bonus>1?' · Effective':bonus<1?' · Resisted':''
-   menu(move+' −'+damage+note+(tick?' · Poison −'+tick:inflict?' · '+condition:''),{})
+   const loss=Math.min(b.hp,damage+tick)
+   menu(name(a)+' used '+move+'! −'+loss+' HP'+note+(tick?' · Poison':inflict?' · '+condition:''),{})
    panel.dataset.element=type
-   const attacker=get(player?'ally':'foe')
-   attacker.classList.add('lunge')
-   await wait(200)
-   attacker.classList.remove('lunge')
-   await burst(player?'foe':'ally')
+   await impact(player,type,loss,bonus)
    b.hp=Math.max(0,b.hp-damage-tick)
    if(!b.hp)await animatePose(player?'foe':'ally',false)
    render()
@@ -324,7 +350,8 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
      m.hp=Math.min(max(m),m.hp+20);wallet.potions--;save();sound()
      if(!inBattle){team();return}
      busy=true;render();menu(name(m)+' recovered!',{})
-     void wait(500).then(respond)
+     const heal=m===party[0]?effect('Heal','near heal'):null
+     void wait(500).then(()=>{heal?.remove();return respond()})
    },back)
  }
  function team(inBattle=false){
