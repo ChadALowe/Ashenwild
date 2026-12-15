@@ -65,31 +65,33 @@ function prepareBackdrop(name:string){
 class Valley extends Phaser.Scene {
   preload(){
     this.load.json('atlas','./maps/world.json')
-    this.load.image('traveler','./art/traveler.png')
+    this.load.image('traveler','./art/traveler.webp')
     this.load.json('echo','./maps/echo.json')
-    this.load.image('solara','./art/solara.png')
-    this.load.image('vault','./art/vault.png')
+    this.load.image('solara','./art/solara.webp')
+    this.load.image('vault','./art/vault.webp')
     this.load.json('vault','./maps/vault.json')
     this.load.json('sunfall','./maps/sunfall.json')
-    for(const key of ['dunes','relics'])this.load.image(key,'./art/'+key+'.png')
+    for(const key of ['dunes','relics'])this.load.image(key,'./art/'+key+'.webp')
     this.load.json('region','./maps/cindercrest.json')
-    this.load.image('ash','./art/ash.png')
-    this.load.image('cave','./art/cave.png')
+    this.load.image('ash','./art/ash.webp')
+    this.load.image('cave','./art/cave.webp')
     this.load.json('map','./maps/bramblevale.json')
     this.load.json("species","./data/monsters.json")
-    for(const pose of ["front","back"])this.load.spritesheet(pose,"./art/"+pose+".png",{frameWidth:96,frameHeight:96})
+    this.load.image("front","./art/guardians.webp")
     this.load.json('south','./maps/saltwick.json')
-    this.load.image('arena','./art/arena.png')
-    this.load.image('coast','./art/coast.png')
+    this.load.image('arena','./art/arena.webp')
+    this.load.image('coast','./art/coast.webp')
     this.load.json("north" ,"./maps/route1.json")
     this.load.json("rooms","./maps/rooms.json")
     for(const key of ['sunset','people','terrain','ground','curves','details',"inside","forest"])
-      this.load.image(key,'./art/'+key+'.png')
+      this.load.image(key,'./art/'+key+'.webp')
   }
   create(){
     // Quarter tiles can be an odd number of pixels wide. Keep their half-pixel
     // centers intact. The world offset and quarter-tile edges already snap to pixels.
     this.cameras.main.setRoundPixels(false)
+    const guardians=this.textures.get("front")
+    ;[17,23,67].forEach((frame,i)=>guardians.add(frame,0,i*96,0,96,96))
     // The source sheets have uneven gutters. Use each pose's own baseline.
     const people=this.textures.get('people')
     const traveler=this.textures.get('traveler')

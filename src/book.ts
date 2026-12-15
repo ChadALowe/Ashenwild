@@ -140,7 +140,7 @@ export function fieldGuide(db:Species[],sound:()=>void,battle:ReturnType<typeof 
      if(guide&&m!==current)continue
      const button=document.createElement('button')
      const art=document.createElement('i')
-     art.style.backgroundImage='url(./art/'+(reverse?'back':'front')+'.png)'
+     art.style.backgroundImage='url(./art/'+(reverse?'back':'front')+'.webp)'
      art.style.backgroundPosition=spritePosition(m.frame,db.length)
      const type=document.createElement('small')
      type.textContent=m.types.join(' / ')

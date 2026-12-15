@@ -37,7 +37,7 @@ i.active{color:#ffac42}
 #speech{position:fixed;top:4%;left:50%;transform:translateX(-50%);max-width:54vw;width:max-content;box-sizing:border-box;white-space:pre-line;padding:.8em 1em;background:#20152df5;border:2px solid #ffdf92;box-shadow:0 3px #2d163e;color:#fff7d5;font-size:clamp(9px,2.35vmin,18px);line-height:1.55;pointer-events:none}
 #speech::first-line{color:#ffce74}
 #zone{position:fixed;left:50%;transform:translateX(-50%);top:4%;background:#19142ee6;color:#ffe8a7;font-size:clamp(8px,2vmin,16px);padding:1em;white-space:nowrap;pointer-events:none;border-bottom:2px solid #ecac54}
-#book{position:fixed;inset:0;text-align:center;background:linear-gradient(#160f29cb,#19132bef),url(/art/sunset.png) center/cover;font-size:clamp(9px,2.45vmin,20px);line-height:1.6}
+#book{position:fixed;inset:0;text-align:center;background:linear-gradient(#160f29cb,#19132bef),url(/art/sunset.webp) center/cover;font-size:clamp(9px,2.45vmin,20px);line-height:1.6}
 #book header{margin:6dvh auto 3dvh;font-size:1.28em;color:#ffde91}
 #cards{display:flex;justify-content:center;gap:2vw}
 #book button{position:static;border-radius:5px;line-height:1.5}
@@ -59,11 +59,11 @@ body:has(#battle:not([hidden])) :is(#back,#full,#pad>button,#cross){display:none
 #battle aside{min-width:25vw}
 progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em 0}
 #foe,#ally{position:absolute;aspect-ratio:1;image-rendering:pixelated;background-size:300% auto;animation:bob 1.8s steps(4) infinite alternate}
-#foe{width:34vmin;left:calc(74% - 17vmin);bottom:46%;background-image:url(/art/front.png);--dir:-15%}
-#ally{width:40vmin;left:calc(26% - 20vmin);bottom:25%;background-image:url(/art/back.png);--dir:15%}
+#foe{width:34vmin;left:calc(74% - 17vmin);bottom:46%;background-image:url(/art/front.webp);--dir:-15%}
+#ally{width:40vmin;left:calc(26% - 20vmin);bottom:25%;background-image:url(/art/back.webp);--dir:15%}
 @keyframes bob{to{translate:0 -1vmin}}
 
-.hit::after{content:"";position:absolute;inset:0;background:url(/art/burst.png) 0 0/200% 200%;animation:burst .44s steps(1)}
+.hit::after{content:"";position:absolute;inset:0;background:url(/art/burst.webp) 0 0/200% 200%;animation:burst .44s steps(1)}
 @keyframes burst{25%{background-position:100% 0}50%{background-position:0 100%}75%{background-position:100% 100%}}
 #commands{left:3%;right:3%;bottom:2%;display:flex;gap:1em;align-items:center;min-height:17dvh}
 #log{flex:1}
@@ -82,20 +82,20 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #slots button[aria-pressed=true]{border-color:#ffe8a7;background:#70364c}
 #supplies{display:none;justify-content:center;gap:2em;margin-bottom:1em}
 #battle.team #supplies{display:flex}
-#supplies b{display:inline-block;vertical-align:middle;width:6vmin;aspect-ratio:1;background:url(/art/items.png) 0 0/300% 300%;image-rendering:pixelated}
+#supplies b{display:inline-block;vertical-align:middle;width:6vmin;aspect-ratio:1;background:url(/art/items.webp) 0 0/300% 300%;image-rendering:pixelated}
 #supplies span:nth-child(2) b{background-position:50% 0}
 #supplies span:nth-child(3) b{background-position:100% 0}
 #battle.team #commands{bottom:50%;transform:translateY(50%);max-height:84dvh;overflow:auto}
 #battle.team #actions button{min-height:9dvh}
-#foe.binding::after{content:"";position:absolute;inset:0;background:url(/art/items.png) 0 50%/300% 300%;animation:bindPrism .9s steps(1)}
+#foe.binding::after{content:"";position:absolute;inset:0;background:url(/art/items.webp) 0 50%/300% 300%;animation:bindPrism .9s steps(1)}
 @keyframes bindPrism{16%{background-position:50% 50%}32%{background-position:100% 50%}48%{background-position:0 100%}64%{background-position:50% 100%}80%{background-position:100% 100%}}
 @media(orientation:portrait){#slots{flex-direction:column;align-items:center;top:40%}}
 #actions button:has(.memberPose){display:flex;align-items:center;text-align:left;gap:.7em;font-size:clamp(8px,2vmin,16px);padding:.2em .6em}
-.memberPose{flex:none;width:8vmin;aspect-ratio:1;background:url(/art/front.png) 0 0/300% auto;image-rendering:pixelated}
+.memberPose{flex:none;width:8vmin;aspect-ratio:1;background:url(/art/front.webp) 0 0/300% auto;image-rendering:pixelated}
 @media(max-aspect-ratio:16/10){#battle.team #commands{left:3%;right:3%}}
 #battle.underground:not(.team){background-image:url(/art/cavern.webp),url(./previews/cavern.webp?inline)}
 #battle.volcano:not(.team){background-image:url(/art/caldera.webp),url(./previews/caldera.webp?inline)}
-#game.rain::after{content:"";position:fixed;inset:0;pointer-events:none;background:url(/art/rain.png) repeat 0 0/36vmin 36vmin;opacity:.5;animation:rain 1.2s linear infinite}
+#game.rain::after{content:"";position:fixed;inset:0;pointer-events:none;background:url(/art/rain.webp) repeat 0 0/36vmin 36vmin;opacity:.5;animation:rain 1.2s linear infinite}
 @keyframes rain{to{background-position:-72vmin 108vmin}}
 #actions [data-detail]::after{display:block;content:attr(data-detail);color:#ffd88b;font-size:.86em}
 #battle .struck{animation:recoil .36s steps(5)}
@@ -107,19 +107,19 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
  #book.guide #info{line-height:1.4}
 }
 #battle.shore:not(.team){background-image:url(/art/shore.webp),url(./previews/shore.webp?inline)}
-#book.wave header::before{content:"";display:inline-block;vertical-align:middle;width:2em;height:2em;margin:-.55em .6em -.45em 0;background:url(/art/arena.png) 55% 93%/315% auto}
+#book.wave header::before{content:"";display:inline-block;vertical-align:middle;width:2em;height:2em;margin:-.55em .6em -.45em 0;background:url(/art/arena.webp) 55% 93%/315% auto}
 #book #badges{padding:.8em 1em;border:2px solid #ffd678;background:#254569}
 #book.guide:not(.collection) #closeBook,#book.guide #accept{padding-inline:1em}
 #book.collection header::before{display:none}
-.waveIcon{width:32dvh;aspect-ratio:1;background:url(/art/arena.png) 55% 93%/315% auto}
+.waveIcon{width:32dvh;aspect-ratio:1;background:url(/art/arena.webp) 55% 93%/315% auto}
 #book .locked{filter:grayscale(1);opacity:.55}
 #book.collection #info{line-height:1.9;margin:3dvh auto}
 #battle.desert:not(.team){background-image:url(/art/sunfall.webp),url(./previews/sunfall.webp?inline)}
-#game.dust::after{content:"";position:fixed;inset:0;pointer-events:none;background:url(/art/dust.png) 0 0/100vmin 100vmin;opacity:.6;animation:gust 2s linear infinite}
+#game.dust::after{content:"";position:fixed;inset:0;pointer-events:none;background:url(/art/dust.webp) 0 0/100vmin 100vmin;opacity:.6;animation:gust 2s linear infinite}
 @keyframes gust{to{background-position:-100vmin 0}}
 @media(prefers-reduced-motion:reduce){#game.dust::after{animation:none}}
 #battle.vault:not(.team){background-image:url(/art/sanctum.webp),url(./previews/sanctum.webp?inline)}
-.sunIcon{width:27dvh;height:32dvh;background:url(/art/vault.png) 2% 93%/345% auto no-repeat}
+.sunIcon{width:27dvh;height:32dvh;background:url(/art/vault.webp) 2% 93%/345% auto no-repeat}
 #book.collection #cards{position:relative}
 #book.collection #cards #changeBadge{position:absolute;top:32%;left:65%;width:20vw;background:#342542;border:2px solid #ffd678;font-size:1em;padding:1em .2em}
 #book #browse,#book.index #info button{background:#254569;border:2px solid #ffd678;padding:.8em}
@@ -128,7 +128,7 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #book.index #cards button{width:100%;background:#30233c;border:2px solid #706287;font-size:.88em;padding:.4em .1em}
 #book.index #cards .caught{background:#184b49;color:#acf5c1}
 #book.index #cards .selected,#book.index #cards button:hover{border-color:#ffda79}
-#book.index #cards i{width:18dvh;background-image:url(/art/front.png)}
+#book.index #cards i{width:18dvh;background-image:url(/art/front.webp)}
 #book.index #info{margin:2dvh auto}
 #book.index #info button{margin:0 .4em}
 #book.index #info [aria-pressed=true]{background:#854632}
@@ -137,12 +137,12 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #atlas{position:fixed;inset:0;z-index:4;background:#18142b;font-size:clamp(9px,2.35vmin,19px);line-height:1.7}
 #atlas:not([hidden]){display:flex;align-items:center;justify-content:center;gap:3vw}
 #land{width:min(65vw,122dvh);display:grid;position:relative;border:3px solid #d0aa67;image-rendering:pixelated}
-#land span{background:url(/art/curves.png) 16% 16%/780% 780%}
+#land span{background:url(/art/curves.webp) 16% 16%/780% 780%}
 #land .g{background-position:74% 16%}
 #land .w{background-position:16% 74%}
-#land .d,#land .v{background:url(/art/dunes.png) 20% 20%/360% 360%}
+#land .d,#land .v{background:url(/art/dunes.webp) 20% 20%/360% 360%}
 #land .v{background-position:80% 80%}
-#land button,#land button.here::after{position:absolute;width:13%;aspect-ratio:1;padding:0;transform:translate(-50%,-50%);background:url(/art/landmarks.png) 0 0/300% 300% no-repeat;border:0;image-rendering:pixelated}
+#land button,#land button.here::after{position:absolute;width:13%;aspect-ratio:1;padding:0;transform:translate(-50%,-50%);background:url(/art/landmarks.webp) 0 0/300% 300% no-repeat;border:0;image-rendering:pixelated}
 #land button[aria-pressed=true]{filter:drop-shadow(0 0 4px #fffbd2) drop-shadow(0 0 2px white)}
 #land button.here::after{content:"";width:54%;background-position:100% 100%;left:92%;top:12%}
 #atlas aside{width:25vw}
@@ -156,7 +156,7 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 
 #battle [data-health=half] progress{accent-color:#ffc457}
 #battle [data-health=low] progress{accent-color:#ff645b}
-#ally.starterPose{background-image:url(/art/starter-attacks.png);background-size:400% 300%;background-position:0 var(--pose-row)!important}
+#ally.starterPose{background-image:url(/art/starter-attacks.webp);background-size:400% 300%;background-position:0 var(--pose-row)!important}
 #battle .lunge{animation:attackStep .43s ease-out}
 #battle #ally.starterPose.lunge{animation:attackStep .43s ease-out,poses .43s steps(1)}
 #ally.starterPose.lunge{background-position:var(--pose-x,0%) var(--pose-row)!important}
@@ -165,7 +165,7 @@ progress{display:block;width:100%;accent-color:#8fde75;height:1.2em;margin:.25em
 #battle .near{left:26%;top:56%;--dx:42vw;--dy:-21dvh}
 #battle .far{left:74%;top:36%;--dx:-42vw;--dy:21dvh}
 .battleEffect,.damage{pointer-events:none;position:absolute;translate:-50% -50%;z-index:1}
-.battleEffect{width:33vmin;aspect-ratio:1;background:url(/art/elements.png) no-repeat;background-size:400% 400%;image-rendering:pixelated}
+.battleEffect{width:33vmin;aspect-ratio:1;background:url(/art/elements.webp) no-repeat;background-size:400% 400%;image-rendering:pixelated}
 .flight{animation:flight .65s ease-out both}
 .near.flight{scale:-1 1;--dx:-42vw!important}
 @keyframes flight{

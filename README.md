@@ -168,3 +168,9 @@ On Route 1, Sporehop evolves into Mycroak at level 22 and Budroe evolves into Bl
 | 245 | Sunfall Temple | Umbrake | Voidwyrm | 39 | Shadow / Mind |
 | 247 | Saltwick fishing | Starlingo | Astraciel | 40 | Light / Water |
 | 249 | Sunfall Temple | Silvlet | Prismane | 42 | Light / Spirit |
+
+### Artwork builds
+
+The game ships WebP files in `public/art`. The original PNG sheets live in `sources/originals`. With ImageMagick 6 and WebP support installed, run `node optimize.mjs` to regenerate the optimized assets from those sheets. This keeps the character, attack and monster sprites lossless. The six battle scenes have separate source files in `sources/battles`.
+
+Run `node pack.mjs` after editing monster artwork. It rebuilds the two monster sheets and the compact overworld guardian texture. To measure cold startup artwork, serve the production build on port 5173 and run `node assets.test.mjs`.

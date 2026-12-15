@@ -69,24 +69,24 @@ Edit public/maps/saltwick.json. The map joins the southern edge of Bramblevale a
 
 The beacon, lodge and fish props use five-cell sprites anchored at the bottom center. Place a walkable tile immediately below each entrance. The zones array defines grass rectangles by left, top, width and height. Run node coast.test.mjs with the built game served on port 5173 to check paths, the lighthouse survey and a capture.
 
-Tide Arena occupies a five-cell-wide plot centered at (17, 21) in Saltwick. Keep the entrance at (17, 22) clear. The arena room uses the existing interior grid and generated banners from public/art/arena.png. The trainer sequence is defined in src/arena.ts.
+Tide Arena occupies a five-cell-wide plot centered at (17, 21) in Saltwick. Keep the entrance at (17, 22) clear. The arena room uses the existing interior grid and generated banners from sources/originals/arena.png. The trainer sequence is defined in src/arena.ts.
 
 ## Sunfall
 
-Edit public/maps/sunfall.json. Each terrain character occupies one grid cell. Use `.` for sand, `~` for wild dunes, `=` for paving and `#` for impassable gravel. Each material repeats in mirrored three-cell sections using public/art/dunes.png. The spawn pair and object anchors are zero-based [x, y]. Keep the temple entrance and both pillar approaches clear. The gate interaction is one cell north of its anchor.
+Edit public/maps/sunfall.json. Each terrain character occupies one grid cell. Use `.` for sand, `~` for wild dunes, `=` for paving and `#` for impassable gravel. Each material repeats in mirrored three-cell sections using sources/originals/dunes.png. The spawn pair and object anchors are zero-based [x, y]. Keep the temple entrance and both pillar approaches clear. The gate interaction is one cell north of its anchor.
 
-The temple, two pillars and cacti share public/art/relics.png with the three species. Run node pack.mjs when changing monster artwork.
+The temple, two pillars and cacti share sources/originals/relics.png with the three species. Run node pack.mjs when changing monster artwork.
 
 ## Temple vault
 
 The 27-column map in public/maps/vault.json uses the Sunfall terrain grid with a darker palette. Place each seal across a narrow corridor on its own row. A closed seal blocks its row until the matching pedestal is activated. The guardian also blocks its row until defeated. The south stairs use the interaction cell one row above their anchor. Keep that cell and the entrance spawn accessible.
 
-The top two rows of public/art/vault.png supply front and rear poses for species 66–68. The bottom row supplies sun, moon and arch scenery. Run node pack.mjs after changing the poses.
+The top two rows of sources/originals/vault.png supply front and rear poses for species 66–68. The bottom row supplies sun, moon and arch scenery. Run node pack.mjs after changing the poses.
 
 ## Solara
 
-Solara shares the Sunfall grid east of column 26. Follow row 20 east from spawn. The rest, colosseum and bazaar props use the bottom row of public/art/solara.png. Their interaction cells sit one tile south of each anchor. Keep row 20 passable. The arena interior uses the solar entry in rooms.json. Edit solarTeam in src/arena.ts to change trainer lineups.
+Solara shares the Sunfall grid east of column 26. Follow row 20 east from spawn. The rest, colosseum and bazaar props use the bottom row of sources/originals/solara.png. Their interaction cells sit one tile south of each anchor. Keep row 20 passable. The arena interior uses the solar entry in rooms.json. Edit solarTeam in src/arena.ts to change trainer lineups.
 
 ## Regional overview
 
-Edit public/maps/world.json to change the world map. Each letter represents a terrain tile. Use w for water, g for grass, d for sand, v for volcanic rock and p for paths. Each site uses [label, sprite frame, column, row, directions]. Coordinates start at zero. Keep site ordering consistent with the current-region lookup in src/main.ts. Frames 0–7 in public/art/landmarks.png are sites and frame 8 is the player pin. The overview is schematic and does not define player collision.
+Edit public/maps/world.json to change the world map. Each letter represents a terrain tile. Use w for water, g for grass, d for sand, v for volcanic rock and p for paths. Each site uses [label, sprite frame, column, row, directions]. Coordinates start at zero. Keep site ordering consistent with the current-region lookup in src/main.ts. Frames 0–7 in sources/originals/landmarks.png are sites and frame 8 is the player pin. The overview is schematic and does not define player collision.
