@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {grid,connect,appendCoast,props} from './src/grid.ts'
-import {surface} from './src/autotile.ts'
+import {surface,terrainMask} from './src/autotile.ts'
 import town from './public/maps/bramblevale.json' with {type:'json'}
 import route from './public/maps/route1.json' with {type:'json'}
 import coast from './public/maps/saltwick.json' with {type:'json'}
@@ -12,7 +12,7 @@ for(const [y,row] of map.terrain.entries())for(let x=0;x<row.length;x++){
  const cell=surface(map.terrain,x,y)
  before+=row[x]==='#'?1:4
  after+=1+cell.edges.length
- assert(cell.frame>=100&&cell.frame<116)
+ assert(cell.frame>=100&&cell.frame<(cell.atlas==="banks"?127:116))
  assert.equal(new Set(cell.edges.map(e=>e.dx+','+e.dy)).size,cell.edges.length)
 }
 assert(after<before/2)
@@ -26,3 +26,22 @@ assert.equal(props.bridge.plane,'decks')
 assert.equal(props.oak.solidWidth,1)
 assert.equal(props.oak.width,3)
 console.log('Connected overworld ground sprites',before,'to',after)
+const masks=new Set()
+for(let bits=0;bits<256;bits++){
+ const connected=Array.from({length:8},(_,i)=>Boolean(bits&(1<<i)))
+ const mask=terrainMask(connected)
+ masks.add(mask)
+ for(const code of ['=','w']){
+   const [n,ne,e,se,s,sw,w,nw]=connected.map(c=>c?code:'.')
+   const patch=[nw+n+ne,w+code+e,sw+s+se]
+   const cell=surface(patch,1,1)
+   assert(cell.edges.every(edge=>['trailTop','trailSide','trail','horizontal','vertical','pondBend'].includes(edge.corner)))
+   if(mask===255)assert.equal(cell.edges.length,0)
+ }
+}
+assert.equal(masks.size,47)
+assert.equal(surface(['ww.','w..','...'],1,1).edges[0].corner,'inlet')
+assert.equal(surface(['==.','=..','...'],1,1).edges[0].corner,'junction')
+assert.equal(surface(['......'],0,0).frame,surface(['......'],3,0).frame)
+assert.equal(surface(['.','.','.','.'],0,3).flipY,false)
+console.log('47 neighbour masks, path junctions, pond inlets and upright grass passed')

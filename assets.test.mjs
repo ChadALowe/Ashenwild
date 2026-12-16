@@ -4,6 +4,7 @@ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['-
 try{
  const p=await browser.newPage({hasTouch:true,viewport:{width:844,height:390}})
  const errors=[]
+ p.on('console',m=>{if(/missing (frame|texture)|frame .* not found|texture .* not found/i.test(m.text()))errors.push(m.text())})
  p.on('pageerror',e=>errors.push(e.message))
  p.on('response',r=>{if(!r.ok())errors.push(r.url())})
  await p.addInitScript(()=>localStorage.setItem('ashenwild.starter','1'))
@@ -17,5 +18,14 @@ try{
  await p.tap('#start')
  await p.waitForTimeout(500)
  await p.screenshot({path:'assets.png'})
+ assert(files.some(([name])=>name==='banks.webp'))
+ for(const label of ['Shoreline','Water','Cobbles','Trail','Grass']){
+   await p.tap('[data-key=L]')
+   await p.locator('#caption').filter({hasText:label}).waitFor()
+   await p.waitForTimeout(150)
+ }
+ await p.tap('[data-key=B]')
+ await p.locator('#caption').waitFor({state:'hidden'})
  assert.deepEqual(errors,[])
+ console.log('Terrain viewer passed')
 }finally{await browser.close()}

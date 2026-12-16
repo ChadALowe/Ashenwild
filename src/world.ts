@@ -9,24 +9,23 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
   const layers=mapLayers(scene)
   const {root:world,actors}=layers
   const atlas=scene.textures.get('ground')
-  const curves=scene.textures.get('curves')
+  const curves=scene.textures.get('banks')
   curves.add('pond',0,0,627,627,627)
   // Source offsets follow the generated sheet's four rounded patches.
-  const origins=[[795,170],[170,170],[0,0],[170,797]]
-  for(const m of [0,1,3]){
-    const [x,y]=origins[m]
-    curves.add('preview'+m,0,x,y,288,288)
-    for(let j=0;j<2;j++)for(let i=0;i<2;i++)
-      curves.add(100+m*4+j*2+i,0,x+i*144,y+j*144,144,144)
-  }
+  const origins=[[780,158],[122,122],[122,746]]
+  origins.forEach(([x,y],m)=>{
+    curves.add('preview'+[0,1,3][m],0,x,y,384,384)
+    for(let j=0;j<3;j++)for(let i=0;i<3;i++)
+      curves.add(100+m*9+j*3+i,0,x+i*128,y+j*128,128,128)
+  })
   atlas.add(66,0,25,652,576,576)
   for(let j=0;j<4;j++)for(let i=0;i<4;i++)
     atlas.add(100+j*4+i,0,25+i*144,652+j*144,144,144)
   const corners:Record<string,number[]>={
-    trail:[62,62],junction:[687,62],pondBend:[62,689],inlet:[679,679],
-    vertical:[62,882],horizontal:[254,689]
+    trail:[37,37],junction:[667,38],pondBend:[37,663],inlet:[660,660],
+    vertical:[37,866],horizontal:[242,663],trailSide:[37,222],trailTop:[148,37]
   }
-  for(const [name,[x,y]] of Object.entries(corners))curves.add(name,0,x,y,108,108)
+  for(const [name,[x,y]] of Object.entries(corners))curves.add(name,0,x,y,112,112)
   const span=6
   const columns=Math.ceil(map.terrain[0].length/span)
   const chunks=new Map<number,{base:Phaser.GameObjects.Container,edges:Phaser.GameObjects.Container}>()
@@ -44,7 +43,7 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
     chunk.base.add(scene.add.image(cx,cy,cell.atlas,cell.frame)
       .setDisplaySize(tile,tile).setFlip(cell.flipX,cell.flipY))
     for(const {dx,dy,corner} of cell.edges){
-      chunk.edges.add(scene.add.image(cx+dx*tile/4,cy+dy*tile/4,'curves',corner)
+      chunk.edges.add(scene.add.image(cx+dx*tile/4,cy+dy*tile/4,'banks',corner)
         .setDisplaySize(tile/2,tile/2).setFlip(dx>0,dy>0))
     }
   }))

@@ -87,7 +87,7 @@ class Valley extends Phaser.Scene {
     this.load.image('coast','./art/coast.webp')
     this.load.json("north" ,"./maps/route1.json")
     this.load.json("rooms","./maps/rooms.json")
-    for(const key of ['sunset','people','terrain','ground','curves','details',"inside","forest"])
+    for(const key of ['sunset','people','terrain','ground','banks','details',"inside","forest"])
       this.load.image(key,'./art/'+key+'.webp')
   }
   create(){
@@ -408,8 +408,8 @@ class Valley extends Phaser.Scene {
         if(inspecting){
           if(index<8)sample.setTexture("terrain",index)
           else if(index===10)sample.setTexture("ground",66)
-          else if(index<12)sample.setTexture("curves","preview"+(index-8))
-          else sample.setTexture('curves','pond')
+          else if(index<12)sample.setTexture("banks","preview"+(index-8))
+          else sample.setTexture('banks','pond')
           sample.setScale(this.scale.height*.44/sample.width)
         }else{
           const {facing,frame,arrived}=walker.advance(hero,tile,clear,heading(),down('B'),delta,

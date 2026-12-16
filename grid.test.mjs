@@ -16,7 +16,7 @@ assert.equal(quarter('w','.','w','.'),'vertical')
 assert.equal(quarter('.','=','=','='),'junction')
 assert.equal(quarter('.','=','=','.'),'fill')
 assert.equal(quarter('=','.','.','.'),'bend')
-assert.equal(quarter('=','#','.','.'),'fill')
+assert.equal(quarter('=','#','.','.'),'horizontal')
 assert(original.free(26,17))
 for(const row of [13,14]){
   for(let x=8*tile;x<15*tile;x++)assert(original.clear(x,(row+.5)*tile))
