@@ -1,14 +1,44 @@
 export const tile=64
-// Atlas index, display width in cells, solid footprint width and height.
-export const props:Record<string,number[]>={
-  arena:[53,5,5,4],beacon:[50,5,3,4],lodge:[51,5,5,4],fish:[52,5,5,4],
-  cave:[40,7,7,6],cliff:[41,5,5,4],rune:[42,2,1,1],elder:[43,5,3,2],
-  fir:[44,4,1,1],gold:[45,4,1,1],caps:[46,1,0,0],wild:[47,1,0,0],log:[48,3,3,1],
-  fence:[16,1,1,1],sign:[17,1,1,1],lamp:[18,2,1,1],rock:[19,1,1,1],
-  grass:[20,1,0,0],daisy:[21,1,0,0],sunflower:[22,1,0,0],bluebell:[23,1,0,0],
-  bridge:[24,5,0,0],lotus:[25,1,0,0],reeds:[26,1,0,0],barrel:[27,1,1,1],ripple:[28,1,0,0],
-  home:[0,5,5,4],clinic:[1,5,5,4],mill:[2,5,5,4],shop:[3,5,5,4],
-  oak:[4,3,1,1],pine:[5,3,1,1],berries:[6,1,1,1],flowers:[7,1,0,0]
+// Atlas, frame, width × height in cells, solid footprint and render layer.
+type Plane='actors'|'decor'|'decks'|'effects'|'foreground'
+function prop(atlas:string,frame:string|number,width:number,height:number,solidWidth:number,solidHeight:number,plane:Plane='actors'){
+  return {atlas,frame,width,height,solidWidth,solidHeight,plane}
+}
+export const props:Record<string,ReturnType<typeof prop>>={
+  arena:prop('arena',53,5,5,5,4),
+  beacon:prop('coast',50,5,5,3,4),
+  lodge:prop('coast',51,5,5,5,4),
+  fish:prop('coast',52,5,5,5,4),
+  cave:prop('forest',40,7,7,7,6),
+  cliff:prop('forest',41,5,5,5,4),
+  rune:prop('forest',42,2,2,1,1),
+  elder:prop('forest',43,5,5,3,2),
+  fir:prop('forest',44,4,4,1,1),
+  gold:prop('forest',45,4,4,1,1),
+  caps:prop('forest',46,1,1,0,0,'decor'),
+  wild:prop('forest',47,1,1,0,0),
+  log:prop('forest',48,3,3,3,1),
+  fence:prop('details','railFence',1,1,1,1),
+  sign:prop('details',17,1,1,1,1),
+  lamp:prop('details',18,2,2,1,1),
+  rock:prop('details',19,1,1,1,1),
+  grass:prop('details',20,1,1,0,0),
+  daisy:prop('details',21,1,1,0,0,'decor'),
+  sunflower:prop('details',22,1,1,0,0,'decor'),
+  bluebell:prop('details',23,1,1,0,0,'decor'),
+  bridge:prop('details','deck',5,3,0,0,'decks'),
+  lotus:prop('details',25,1,1,0,0,'decor'),
+  reeds:prop('details',26,1,1,0,0),
+  barrel:prop('details',27,1,1,1,1),
+  ripple:prop('traveler',12,1,1,0,0,'effects'),
+  home:prop('terrain',0,5,5,5,4),
+  clinic:prop('terrain',1,5,5,5,4),
+  mill:prop('terrain',2,5,5,5,4),
+  shop:prop('terrain',3,5,5,5,4),
+  oak:prop('terrain',4,3,3,1,1),
+  pine:prop('terrain',5,3,3,1,1),
+  berries:prop('terrain',6,1,1,1,1),
+  flowers:prop('terrain',7,1,1,0,0,'decor'),
 }
 export type Village={
   terrain:string[],spawn:[number,number],objects:[string,number,number][],
@@ -23,10 +53,12 @@ export function grid(map:Village){
   })
   // Deck overrides water only. Other solid objects still take precedence.
   for(const [kind,x,y] of map.objects)if(kind==="bridge"){
-    for(let i=x-2;i<=x+2;i++)for(let j=y;j<=y+1;j++)solid.delete(i+","+j)
+    const radius=Math.floor(props.bridge.width/2)
+    for(let i=x-radius;i<=x+radius;i++)for(let j=y;j<=y+1;j++)solid.delete(i+","+j)
   }
   for(const [kind,x,y] of map.objects){
-    const [,,w,h]=props[kind]
+    if(!Object.hasOwn(props,kind))throw Error('Unknown prop '+kind+' at '+x+','+y)
+    const {solidWidth:w,solidHeight:h}=props[kind]
     for(let i=0;i<w;i++)for(let j=0;j<h;j++)solid.add([x+i-Math.floor(w/2),y-j].join(','))
   }
   for(const [,x,y] of map.npcs)solid.add(x+','+y)

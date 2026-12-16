@@ -1,13 +1,13 @@
 import {villagers} from './villagers'
-import {quarter} from "./autotile"
+import {mapLayers} from './layers'
+import {surface} from "./autotile"
 import type Phaser from 'phaser'
 import {grid,props,tile,type Village} from './grid'
 
 export function buildWorld(scene:Phaser.Scene,map:Village){
   const bounds=grid({...map,npcs:[]})
-  const world=scene.add.container()
-  const actors=scene.add.container()
-  const shore:Phaser.GameObjects.Image[]=[]
+  const layers=mapLayers(scene)
+  const {root:world,actors}=layers
   const atlas=scene.textures.get('ground')
   const curves=scene.textures.get('curves')
   curves.add('pond',0,0,627,627,627)
@@ -16,8 +16,8 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
   for(const m of [0,1,3]){
     const [x,y]=origins[m]
     curves.add('preview'+m,0,x,y,288,288)
-    for(let j=0;j<3;j++)for(let i=0;i<3;i++)
-      curves.add(100+m*9+j*3+i,0,x+i*96,y+j*96,96,96)
+    for(let j=0;j<2;j++)for(let i=0;i<2;i++)
+      curves.add(100+m*4+j*2+i,0,x+i*144,y+j*144,144,144)
   }
   atlas.add(66,0,25,652,576,576)
   for(let j=0;j<4;j++)for(let i=0;i<4;i++)
@@ -27,39 +27,25 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
     vertical:[62,882],horizontal:[254,689]
   }
   for(const [name,[x,y]] of Object.entries(corners))curves.add(name,0,x,y,108,108)
-  const pattern=(i:number,n:number)=>i%(2*n)<n?i%n: n-1-i%n
-  function at(x:number,y:number){
-    const row=map.terrain[Math.max(0,Math.min(y,map.terrain.length-1))]
-    return row[Math.max(0,Math.min(x,row.length-1))].replace('~','w')
-  }
-  const chunks=new Map<number,Phaser.GameObjects.Container>()
+  const span=6
+  const columns=Math.ceil(map.terrain[0].length/span)
+  const chunks=new Map<number,{base:Phaser.GameObjects.Container,edges:Phaser.GameObjects.Container}>()
   map.terrain.forEach((row,y)=>[...row].forEach((_,x)=>{
-    const id=Math.floor(y/6)*1000+Math.floor(x/6)
-    if(!chunks.has(id)){
-      const chunk=scene.add.container()
+    const id=Math.floor(y/span)*columns+Math.floor(x/span)
+    let chunk=chunks.get(id)
+    if(!chunk){
+      chunk={base:scene.add.container(),edges:scene.add.container()}
+      layers.ground.add(chunk.base)
+      layers.edges.add(chunk.edges)
       chunks.set(id,chunk)
-      world.add(chunk)
     }
-    const ground=chunks.get(id)!
-    const code=at(x,y)
-    if(code==='#'){
-      ground.add(scene.add.image((x+.5)*tile,(y+.5)*tile,'ground',100+pattern(y,4)*4+pattern(x,4))
-        .setDisplaySize(tile,tile).setFlip(!!(x&4),!!(y&4)))
-      return
-    }
-    const material='.=#w'.indexOf(code)
-    // Assemble quarters once, retaining a single collision cell.
-    for(const dx of [-1,1])for(const dy of [-1,1]){
-      const type=quarter(code,at(x+dx,y),at(x,y+dy),at(x+dx,y+dy))
-      const u=2*x+(dx+1)/2,v=2*y+(dy+1)/2
-      const fill=type==='fill'
-      const frame=fill?100+material*9+pattern(v,3)*3+pattern(u,3):
-        type==='bend'?(code==='w'?'pondBend':'trail'):type
-      const part=scene.add.image((u+.5)*tile/2,(v+.5)*tile/2,'curves',frame)
-        .setDisplaySize(tile/2,tile/2)
-        .setFlip(fill?u%6>=3:dx>0,fill?v%6>=3:dy>0)
-      ground.add(part)
-      if(!fill&&(code==='w'||type==='inlet'))shore.push(part)
+    const cell=surface(map.terrain,x,y)
+    const cx=(x+.5)*tile,cy=(y+.5)*tile
+    chunk.base.add(scene.add.image(cx,cy,cell.atlas,cell.frame)
+      .setDisplaySize(tile,tile).setFlip(cell.flipX,cell.flipY))
+    for(const {dx,dy,corner} of cell.edges){
+      chunk.edges.add(scene.add.image(cx+dx*tile/4,cy+dy*tile/4,'curves',corner)
+        .setDisplaySize(tile/2,tile/2).setFlip(dx>0,dy>0))
     }
   }))
   const arena=scene.textures.get('arena')
@@ -83,30 +69,25 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
   const grass:{sprite:Phaser.GameObjects.Image,rest:number}[]=[]
   const reduced=matchMedia("(prefers-reduced-motion: reduce)")
   const ripples:Phaser.GameObjects.Image[]=[]
-  const floor=scene.add.container()
-  world.add([floor,actors])
+  const trees:Phaser.GameObjects.Image[]=[]
+  const rails:Phaser.GameObjects.Image[]=[]
   for(const [kind,x,y] of map.objects){
-    const [frame,size]=props[kind]
+    const {frame,atlas,width,height,plane}=props[kind]
     const cx=(x+.5)*tile
     if(kind==='bridge'){
-      floor.add(scene.add.image(cx,(y+1)*tile,'details','deck').setDisplaySize(5*tile,3*tile))
-      actors.add(scene.add.image(cx,(y+2.5)*tile,'details','rail')
-        .setOrigin(.5,1).setDisplaySize(5*tile,3*tile*52/184))
+      layers.decks.add(scene.add.image(cx,(y+1)*tile,atlas,frame).setDisplaySize(width*tile,height*tile))
+      const rail=scene.add.image(cx,(y+2.5)*tile,'details','rail')
+        .setOrigin(.5,1).setDisplaySize(width*tile,height*tile*52/184)
+      rails.push(rail)
+      layers.foreground.add(rail)
       continue
     }
-    const sprite=scene.add.image(cx,(y+1)*tile,frame===53?'arena':frame>=50?'coast':frame>=40?'forest':frame>=16?'details':'terrain',
-      kind==='fence'?'railFence':frame).setOrigin(.5,1)
-      .setDisplaySize(size*tile,kind==='fence'?tile*.8:size*tile)
-    if(kind==='ripple'){
-      sprite.setTexture('traveler',12).setDisplaySize(tile*1.4,tile*1.1)
-      ripples.push(sprite)
-    }
-    if(kind==='wild'||kind==='grass'){
-      if(kind==='wild')sprite.setDisplaySize(tile*1.16,tile*1.05)
-      grass.push({sprite,rest:sprite.scaleY})
-    }
-    if(['caps','ripple','flowers','daisy','sunflower','bluebell','lotus'].includes(kind))floor.add(sprite)
-    else actors.add(sprite)
+    const sprite=scene.add.image(cx,(y+1)*tile,atlas,frame)
+      .setOrigin(.5,1).setDisplaySize(width*tile,height*tile)
+    if(['oak','pine','fir','gold','elder'].includes(kind))trees.push(sprite)
+    if(kind==='ripple')ripples.push(sprite)
+    if(kind==='wild'||kind==='grass')grass.push({sprite,rest:sprite.scaleY})
+    layers[plane].add(sprite)
   }
   const residents=villagers(scene,actors,map)
   function clear(x:number,y:number){
@@ -118,10 +99,10 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
   reset()
   function animate(clock:number,dt:number){
     if(dt>0&&!reduced.matches)residents.update(dt,hero,bounds.free)
-    const span=tile*6*world.scaleX
+    const size=tile*span*world.scaleX
     for(const [id,chunk] of chunks){
-      const x=world.x+(id%1000)*span,y=world.y+Math.floor(id/1000)*span
-      chunk.visible=x>-span-48&&y>-span-48&&x<scene.scale.width+48&&y<scene.scale.height+48
+      const x=world.x+(id%columns)*size,y=world.y+Math.floor(id/columns)*size
+      chunk.base.visible=chunk.edges.visible=x>-size-48&&y>-size-48&&x<scene.scale.width+48&&y<scene.scale.height+48
     }
     if(reduced.matches)clock=0
     for(const {sprite:s,rest} of grass){
@@ -136,8 +117,18 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
       const phase=(clock+i*619)%2300
       s.setFrame(12+Math.min(3,Math.floor(phase/330))).setAlpha(Math.max(0,1-phase/1400))
     })
-    actors.sort('y')
-    shore.forEach(s=>s.setAlpha(.98+.02*Math.cos(clock/420)))
+    layers.sort(hero)
+    for(const tree of trees){
+      const behind=tree.y-hero.y
+      const covered=behind>0&&behind<tree.displayHeight-.15*tile&&Math.abs(tree.x-hero.x)<tree.displayWidth*.43
+      if(covered||tree.alpha<1){
+        const target=covered?.43:1
+        const step=reduced.matches||!dt?1:dt/165
+        tree.alpha+=Math.max(-step,Math.min(step,target-tree.alpha))
+      }
+    }
+    // The deck includes its rail. Repeat it above walkers only on the bridge.
+    for(const rail of rails)rail.visible=hero.y<rail.y&&hero.y>=rail.y-3*tile&&Math.abs(hero.x-rail.x)<3*tile
   }
   return {...bounds,clear,world,hero,reset,animate}
 }

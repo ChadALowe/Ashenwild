@@ -1,3 +1,4 @@
+import {mapLayers,follow} from './layers'
 import type Phaser from 'phaser'
 import {tile as t} from './grid'
 type MapData={vault?:boolean,spawn?:[number,number],terrain:string[],objects:[string,number,number][]}
@@ -14,7 +15,9 @@ const sprites:Record<string,[number,number,string]>={
  sentinel:[23,4,'Geodread']
 }
 export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,desert=false){
- const layer=scene.add.container().setVisible(false)
+ const layers=mapLayers(scene)
+ const {root:layer,actors}=layers
+ layer.setVisible(false)
  const vault=map.vault
  const bossKey=vault?'sphinx':'sentinel'
  const doors=new Map<string,Phaser.GameObjects.Image>()
@@ -59,10 +62,8 @@ export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,des
    const floor=scene.add.image((x+.5)*t,(y+.5)*t,desert?'dunes':road?'ground':'ash',base+width*phase(y)+phase(x))
    if(vault)floor.setTint(cell==='#'?0x352d49:cell==='~'?0x63efff:0xaf9ace)
    if(road)floor.setTint(0xc3947a)
-   layer.add(floor.setDisplaySize(t,t).setFlip(mirror(x),mirror(y)))
+   layers.ground.add(floor.setDisplaySize(t,t).setFlip(mirror(x),mirror(y)))
  }))
- const actors=scene.add.container()
- layer.add(actors)
  const points:{x:number,y:number,label:string,kind:string}[]=[]
  let boss:Phaser.GameObjects.Image|undefined
  for(const [kind,x,y] of map.objects){
@@ -96,11 +97,8 @@ export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,des
    })
  }
  function layout(w:number,h:number){
-   const s=Math.ceil(Math.max(w/map.terrain[0].length,h/10,w/23))
-   layer.setScale(s/t)
-   const axis=(n:number,v:number,total:number)=>Math.round(Math.min(0,Math.max(n-total*s,n/2-v*s/t)))
-   layer.setPosition(axis(w,actor.x,map.terrain[0].length),axis(h,actor.y,map.terrain.length))
-   actors.sort('y')
+   follow(layer,actor,w,h,map.terrain[0].length,map.terrain.length)
+   layers.sort(actor)
    boss?.setVisible(!flags.has(bossKey))
    doors.forEach((art,key)=>art.setVisible(!flags.has(key)))
  }

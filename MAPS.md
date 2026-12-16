@@ -17,7 +17,11 @@ Run npm ci and npm run dev with Node 24. Run node grid.test.mjs for the original
 
 Ground uses 64 × 64 world units per cell. The renderer reads each corner's two side neighbours and one diagonal. It picks quarter sprites from curves.png for bends, inlets and junctions. The plaza uses whole cobblestone cells from ground.png. Both ~ and w denote water. Use a strip of grass between water and paths. Keep paths two or more cells wide where possible. Quarter sprites affect appearance only. Water blocks the whole cell.
 
-Flowers and shrubs occupy one cell, trees three by three, and buildings five by five. Solid areas can be smaller than the artwork.
+The prop catalogue in `src/grid.ts` defines atlas, frame, display width and height, collision width and height, and render layer. Both dimensions use whole cells. A three-cell oak blocks only its trunk. Keep tree anchors on the row containing the trunk. Trees fade when they cover the player.
+
+The shared layer stack in `src/layers.ts` draws ground, terrain edges, decorations, water effects, bridge decks, depth-sorted actors and foreground details in that order. Buildings and trees share the actor layer so the player can pass behind them. Use decor for flowers and foreground only for objects that must cover characters. Tall grass bends during play.
+
+The overworld uses one base sprite per cell. The engine adds quarter sprites only for transitions and culls base and edge layers in matching six-cell chunks. The camera uses even pixel sizes so half tiles stay aligned. Run `node layers.test.mjs` for sprite counts and dimensions. With the game on port 5173 run `node seams.test.mjs` to check Canvas and WebGL at eight viewport sizes.
 
 The details.png sheet supplies the village props and four ripple frames. Place a bridge at the centre column of the first walkable row. Its five-column deck opens two rows of water for crossing. Keep both ends clear of solid props. Fences, signs, lamps, rocks and barrels block movement. Grass and flowers remain passable. Place lotus, reeds and ripple objects on water.
 
@@ -31,9 +35,9 @@ public/data/monsters.json defines species, types, stats, moves and evolution tar
 
 ## Whisperwood battles
 
-Head north from the square and walk through dark grass beside Route 1. Entering a grass cell rolls a 27% encounter chance. After a battle the next three grass steps are safe. Tap an action, or use arrow keys with Z to confirm and X to return. The player acts first. Physical and special moves use different attack and defence stats. Leaf Lash, Splash Jet, Ember and Seed Toss have introductory type advantages.
+Head north from the square and walk through dark grass beside Route 1. Entering a grass cell rolls a 27% encounter chance. After a battle the next three grass steps are safe. Tap an action, or use arrow keys with Z to confirm and X to return. Move priority and speed determine who acts first. Physical and special moves use different attack and defence stats. Leaf Lash, Splash Jet, Ember and Seed Toss have introductory type advantages.
 
-Each capture attempt spends one prism. The displayed odds increase as wild HP falls. A failed attempt or a switch gives the wild monster a turn. Flee always works. A seventh capture goes into storage. Defeat restores the team and returns you to the village. Speak to Nessa inside the green-roofed apothecary to heal.
+Each capture attempt spends one prism. The displayed odds increase as wild HP falls. A failed attempt or a switch gives the wild monster a turn. Failed escape attempts improve the next attempt. A seventh capture goes into storage. Defeat restores the team and returns you to the village. Speak to Nessa inside the green-roofed apothecary to heal.
 
 Select → Party shows HP and changes the lead outside battle. Species, HP, level, order and XP persist in localStorage in the selected slot. Position and pending battles reset on reload. Run node battle.test.mjs against the dev server for controlled encounters using a temporary map and browser profile.
 

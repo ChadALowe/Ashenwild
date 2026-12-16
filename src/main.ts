@@ -1,3 +1,4 @@
+import {follow} from './layers'
 import {journal,atBridge} from './story'
 import {Walker,isDirection} from './walking'
 import {setupAtlas} from './atlas'
@@ -348,7 +349,7 @@ class Valley extends Phaser.Scene {
       room.layout(w,h)
       this.scale.updateBounds()
       sky.setPosition(w/2,h/2).setScale(Math.max(w/1672,h/941))
-      world.setScale(Math.ceil(32*Math.max(w/width,h/height,h/(tile*10),w/(tile*23)))/32)
+      follow(world,outside,w,h,width/tile,height/tile)
       sample.setPosition(w/2,h/2)
     }
     resize()
@@ -431,10 +432,8 @@ class Valley extends Phaser.Scene {
       }
       const {width:w,height:h}=this.scale
       if(cave.active){cave.layout(w,h);return}
-      if(room.active)return
-      const clamp=Phaser.Math.Clamp
-      world.setPosition(Math.round(clamp(w/2-hero.x*world.scaleX,w-width*world.scaleX,0)),
-                        Math.round(clamp(h/2-hero.y*world.scaleY,h-height*world.scaleY,0)))
+      if(room.active){room.sort();return}
+      follow(world,hero,w,h,width/tile,height/tile)
       animate(clock,paused()||lines.length||inspecting?0:delta)
     })
   }
