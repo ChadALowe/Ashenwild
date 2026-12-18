@@ -1,6 +1,6 @@
 import {mapLayers,follow} from './layers'
 import type Phaser from 'phaser'
-import {tile as t} from './grid'
+import {tile as t,props} from './grid'
 type MapData={vault?:boolean,spawn?:[number,number],terrain:string[],objects:[string,number,number][]}
 const sprites:Record<string,[number,number,string]>={
  sun1:[0,2,'Sun of the horizon'],moon1:[1,2,'Moon of the horizon'],
@@ -68,8 +68,8 @@ export function cindercrest(scene:Phaser.Scene,map:MapData,flags:Set<string>,des
  let boss:Phaser.GameObjects.Image|undefined
  for(const [kind,x,y] of map.objects){
    if(kind==='lamp'||kind==='barrel'){
-     const size=kind==='lamp'?2:1
-     actors.add(scene.add.image((x+.5)*t,(y+1)*t,'details',kind==='lamp'?18:27).setOrigin(.5,1).setDisplaySize(size*t,size*t))
+     const {atlas,frame,width,height}=props[kind]
+     actors.add(scene.add.image((x+.5)*t,(y+1)*t,atlas,frame).setOrigin(.5,1).setDisplaySize(width*t,height*t))
      blocked.add(x+','+y)
      continue
    }

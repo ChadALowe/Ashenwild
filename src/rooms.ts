@@ -16,7 +16,7 @@ export function interactions(map:Village,rooms:Record<string,Room>){
    return {x,y,label,lines}
  })
  for(const [kind,x,y] of map.objects){
-   const room=rooms[kind==='shop'&&y===18?'bakery':kind]
+   const room=rooms[kind]
    if(room)targets.push({room,x,y:y+1,label:'Enter '+room.name})
    if(kind==='sign')targets.push({x,y,label:'Signpost',lines:[x<20?'West Mill across the bridge. Bakery to the south.':'North to Whisperwood. East to Orchard Market.']})
  }

@@ -25,7 +25,7 @@ The overworld uses one base sprite per cell. The engine adds quarter sprites onl
 
 The details.png sheet supplies the village props and four ripple frames. Place a bridge at the centre column of the first walkable row. Its five-column deck opens two rows of water for crossing. Keep both ends clear of solid props. Fences, signs, lamps, rocks and barrels block movement. Grass and flowers remain passable. Place lotus, reeds and ripple objects on water.
 
-Interiors use rooms.json. Each item is [sprite ID, column, bottom row] on a 13-column grid. The mill, cottage, apothecary, eastern market and western bakery use the same inside.png atlas. The bakery uses the shop exterior in row 18. The A button opens a nearby door, advances dialogue or reads a sign. B dismisses dialogue. L and R browse the art viewer.
+Interiors use rooms.json. Each item is [sprite ID, column, bottom row] on a 13-column grid. The mill, cottage, apothecary, eastern market and western bakery use the same inside.png atlas. Use the bakery and shop object keys for Bridge Bakery and Orchard Market. Each has its own entrance and exterior independent of its coordinates. The A button opens a nearby door, advances dialogue or reads a sign. B dismisses dialogue. L and R browse the art viewer.
 
 Route 1 lives in public/maps/route1.json. Its rows join the north edge of Bramblevale. Keep both maps the same width and align the road between columns 21 and 23. Each zone uses [left, top, width, height] in local cells. The zone adds walkable wild grass and enables the tall grass indicator. Press A at Echo Cave to enter. Run node route.test.mjs against the dev server to test travel and the cave interaction. Run node rooms.test.mjs for the five village interiors.
 
@@ -94,3 +94,9 @@ Solara shares the Sunfall grid east of column 26. Follow row 20 east from spawn.
 ## Regional overview
 
 Edit public/maps/world.json to change the world map. Each letter represents a terrain tile. Use w for water, g for grass, d for sand, v for volcanic rock and p for paths. Each site uses [label, sprite frame, column, row, directions]. Coordinates start at zero. Keep site ordering consistent with the current-region lookup in src/main.ts. Frames 0–7 in sources/originals/landmarks.png are sites and frame 8 is the player pin. The overview is schematic and does not define player collision.
+
+## Village artwork
+
+Run `node pack-village.mjs` with Node 24 and ImageMagick to pack the generated hamlet and wayside sheets in `sources/originals`. Source crop rectangles are in the packer. Frame dimensions come from the prop catalogue at 32 artwork pixels per 64 world units. The build uses `public/art/village.webp` and its Phaser JSON atlas. Keep both files together.
+
+Place one fence object per cell. A section with another section to its right uses the open-ended fenceRun frame so neighbouring sections share posts. The mill's door sits 42% across its frame because the wheel extends to the right. Its collision footprint stays centred on the entrance.

@@ -19,7 +19,7 @@ try{
  await p.waitForTimeout(500)
  await p.screenshot({path:'assets.png'})
  assert(files.some(([name])=>name==='banks.webp'))
- for(const label of ['Shoreline','Water','Cobbles','Trail','Grass']){
+ for(const label of ['Shoreline','Water','Cobbles','Trail','Grass','Wildflowers','Berries','Pine','Oak','Bakery','Market','West Mill','Apothecary','Cottage']){
    await p.tap('[data-key=L]')
    await p.locator('#caption').filter({hasText:label}).waitFor()
    await p.waitForTimeout(150)

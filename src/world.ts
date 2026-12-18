@@ -64,7 +64,7 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
   }
   details.add('deck',0,13,703,294,184)
   details.add('rail',0,13,835,294,52)
-  details.add('railFence',0,20,80,274,220)
+  const fences=new Set(map.objects.filter(([kind])=>kind==='fence').map(([,x,y])=>x+','+y))
   const grass:{sprite:Phaser.GameObjects.Image,rest:number}[]=[]
   const reduced=matchMedia("(prefers-reduced-motion: reduce)")
   const ripples:Phaser.GameObjects.Image[]=[]
@@ -81,8 +81,9 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
       layers.foreground.add(rail)
       continue
     }
-    const sprite=scene.add.image(cx,(y+1)*tile,atlas,frame)
-      .setOrigin(.5,1).setDisplaySize(width*tile,height*tile)
+    const join=kind==='fence'&&fences.has((x+1)+','+y)
+    const sprite=scene.add.image(cx,(y+1)*tile,atlas,join?'fenceRun':frame)
+      .setOrigin(kind==='mill'?.42:.5,1).setDisplaySize(width*tile,height*tile)
     if(['oak','pine','fir','gold','elder'].includes(kind))trees.push(sprite)
     if(kind==='ripple')ripples.push(sprite)
     if(kind==='wild'||kind==='grass')grass.push({sprite,rest:sprite.scaleY})

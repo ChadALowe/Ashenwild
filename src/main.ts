@@ -87,7 +87,8 @@ class Valley extends Phaser.Scene {
     this.load.image('coast','./art/coast.webp')
     this.load.json("north" ,"./maps/route1.json")
     this.load.json("rooms","./maps/rooms.json")
-    for(const key of ['sunset','people','terrain','ground','banks','details',"inside","forest"])
+    this.load.atlas('village','./art/village.webp','./art/village.json')
+    for(const key of ['sunset','people','ground','banks','details',"inside","forest"])
       this.load.image(key,'./art/'+key+'.webp')
   }
   create(){
@@ -105,7 +106,6 @@ class Valley extends Phaser.Scene {
       traveler.add(n,0,x-106,baseline-296,212,296)
     }
     for(let n=0;n<4;n++)traveler.add(12+n,0,[22,327,631,938][n],951,304,270)
-    const tiles=this.textures.get('terrain')
     for(let i=0;i<16;i++){
       const col=i%4,row=Math.floor(i/4)
       const cx=[185,483,779,1075][col]
@@ -113,8 +113,6 @@ class Valley extends Phaser.Scene {
       const width=row===3?282:220
       const height=row===3?329:290
       people.add(i,0,cx-width/2,bottom-height,width,height)
-      const size=row<2?312:248
-      tiles.add(i,0,157+313*col-size/2,[0,314,648,959][row],size,size)
     }
     const village=this.cache.json.get("map"),north=this.cache.json.get("north")
     const {map,offset,inGrass}=connect(village,north)
@@ -183,9 +181,10 @@ class Valley extends Phaser.Scene {
     })
     const target=():ReturnType<typeof nearby>=>cave.active?nearby(cave.targets,cave.actor):room.active?nearby(room.targets,room.actor):bridgeTarget()??nearby(targets,outside)??shoreline()
     const sky=this.add.image(0,0,'sunset')
-    const sample=this.add.image(0,0,'terrain',0).setVisible(false)
+    const exhibits=['home','clinic','mill','shop','bakery','oak','pine','berries','flowers']
+    const sample=this.add.image(0,0,'village','home').setVisible(false)
     const caption=el('caption')
-    const names=['Cottage','Apothecary','Windmill','Market','Oak','Pine','Berries','Wildflowers','Grass','Trail','Cobbles','Water','Shoreline']
+    const names=['Cottage','Apothecary','West Mill','Market','Bakery','Oak','Pine','Berries','Wildflowers','Grass','Trail','Cobbles','Water','Shoreline']
     let inspecting=false,index=0,face=0,clock=0
     const inspect=(open:boolean)=>{
       inspecting=open
@@ -406,9 +405,9 @@ class Valley extends Phaser.Scene {
       if(!paused()&&!lines.length&&!cast){
         clock+=delta
         if(inspecting){
-          if(index<8)sample.setTexture("terrain",index)
-          else if(index===10)sample.setTexture("ground",66)
-          else if(index<12)sample.setTexture("banks","preview"+(index-8))
+          if(index<exhibits.length)sample.setTexture("village",exhibits[index])
+          else if(index===11)sample.setTexture("ground",66)
+          else if(index<13)sample.setTexture("banks","preview"+(index-9))
           else sample.setTexture('banks','pond')
           sample.setScale(this.scale.height*.44/sample.width)
         }else{

@@ -45,3 +45,21 @@ assert.equal(surface(['==.','=..','...'],1,1).edges[0].corner,'junction')
 assert.equal(surface(['......'],0,0).frame,surface(['......'],3,0).frame)
 assert.equal(surface(['.','.','.','.'],0,3).flipY,false)
 console.log('47 neighbour masks, path junctions, pond inlets and upright grass passed')
+
+import village from './public/art/village.json' with {type:'json'}
+const frames=Object.values(village.frames).map(entry=>entry.frame)
+for(const [key,p] of Object.entries(props)){
+ if(p.atlas!=='village')continue
+ const rect=village.frames[p.frame].frame
+ assert.equal(rect.w,p.width*32,key)
+ assert.equal(rect.h,p.height*32,key)
+}
+assert.equal(village.frames.fenceRun.frame.w,village.frames.fence.frame.w)
+assert.notEqual(props.bakery.frame,props.shop.frame)
+for(const [i,a] of frames.entries()){
+ assert(a.x+a.w<=512&&a.y+a.h<=512)
+ for(const b of frames.slice(i+1)){
+  assert(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y)
+ }
+}
+console.log(frames.length,'village frames fit the grid without overlaps')
