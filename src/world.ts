@@ -1,3 +1,4 @@
+import {elevation} from './elevation'
 import {villagers} from './villagers'
 import {mapLayers} from './layers'
 import {surface} from "./autotile"
@@ -5,6 +6,7 @@ import type Phaser from 'phaser'
 import {grid,props,tile,type Village} from './grid'
 
 export function buildWorld(scene:Phaser.Scene,map:Village){
+  const terrain=elevation(map.objects)
   const bounds=grid({...map,npcs:[]})
   const layers=mapLayers(scene)
   const {root:world,actors}=layers
@@ -69,10 +71,21 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)")
   const ripples:Phaser.GameObjects.Image[]=[]
   const trees:Phaser.GameObjects.Image[]=[]
+  const spans:{deck:Phaser.GameObjects.Image,rail:Phaser.GameObjects.Image}[]=[]
   const rails:Phaser.GameObjects.Image[]=[]
   for(const [kind,x,y] of map.objects){
     const {frame,atlas,width,height,plane}=props[kind]
     const cx=(x+.5)*tile
+    if(kind==='skybridge'){
+      // The deck frame includes transparent margins. Seat the end posts on
+      // the banks and put the walker's foot position between the two rails.
+      const deckWidth=(width+.65)*tile
+      const deck=scene.add.image(cx,(y+.35)*tile,atlas,frame).setDisplaySize(deckWidth,height*tile)
+      const rail=scene.add.image(cx,(y+1.35)*tile,'details','rail').setOrigin(.5,1).setDisplaySize(deckWidth,height*tile*52/184)
+      layers.foreground.add([deck,rail])
+      spans.push({deck,rail})
+      continue
+    }
     if(kind==='bridge'){
       layers.decks.add(scene.add.image(cx,(y+1)*tile,atlas,frame).setDisplaySize(width*tile,height*tile))
       const rail=scene.add.image(cx,(y+2.5)*tile,'details','rail')
@@ -97,7 +110,15 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
   actors.add(hero)
   const reset=()=>hero.setPosition((map.spawn[0]+.5)*tile,(map.spawn[1]+.5)*tile)
   reset()
-  function animate(clock:number,dt:number){
+  function animate(clock:number,dt:number,raised:boolean,lift:number){
+    hero.setOrigin(.5,1+(reduced.matches?0:lift*tile*.8/hero.displayHeight))
+    for(const {deck,rail} of spans){
+      const parent=raised?layers.decks:layers.foreground
+      if(deck.parentContainer!==parent)parent.add(deck)
+      const below=!raised&&Math.abs(hero.x-deck.x)<3*tile&&Math.abs(hero.y-deck.y-.5*tile)<1.8*tile
+      deck.setAlpha(below?.35:1)
+      rail.setVisible(raised)
+    }
     if(dt>0&&!reduced.matches)residents.update(dt,hero,bounds.free)
     const size=tile*span*world.scaleX
     for(const [id,chunk] of chunks){
@@ -130,5 +151,5 @@ export function buildWorld(scene:Phaser.Scene,map:Village){
     // The deck includes its rail. Repeat it above walkers only on the bridge.
     for(const rail of rails)rail.visible=hero.y<rail.y&&hero.y>=rail.y-3*tile&&Math.abs(hero.x-rail.x)<3*tile
   }
-  return {...bounds,clear,world,hero,reset,animate}
+  return {...bounds,terrain,clear,world,hero,reset,animate}
 }

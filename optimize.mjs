@@ -9,6 +9,7 @@ const encode=(name,...input)=>execFileSync('convert',[
 ])
 for(const file of readdirSync(source)){
  if(['hamlet.png','wayside.png'].includes(file))continue
+ if(file==='terraces.png'){encode('terraces',source+'/'+file,'-crop','984x578+51+82','+repage','-resize','160x96!');continue}
  if(file==='villagers.png'){encode('villagers',source+'/'+file,'-resize','384x384');continue}
  if(!file.endsWith('.png')||file==='edges.png')continue
  const name=file.slice(0,-4)

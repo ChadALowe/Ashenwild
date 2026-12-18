@@ -1,3 +1,4 @@
+import type {StepRule} from './elevation'
 const vectors={Up:[0,-1],Right:[1,0],Down:[0,1],Left:[-1,0]} as const
 export type Direction=keyof typeof vectors
 export const isDirection=(key:string):key is Direction=>Object.hasOwn(vectors,key)
@@ -6,11 +7,18 @@ type Point={x:number,y:number}
 // Distance is committed one cell at a time. Only the latest turn is buffered.
 export class Walker {
   private queued?:Direction
-  private stride?:{x:number,y:number,dx:number,dy:number,elapsed:number,duration:number}
+  private stride?:{x:number,y:number,dx:number,dy:number,elapsed:number,duration:number,jump:boolean}
   private foot=0
   private turnDelay=0
   private continuous=false
   private carry=0
+  raised=false
+  get lift(){
+    const s=this.stride
+    if(!s?.jump)return 0
+    const t=s.elapsed/s.duration
+    return 4*t*(1-t)
+  }
   get moving(){return !!this.stride}
   tap(direction:Direction){this.queued=direction}
   clearInput(){
@@ -18,7 +26,7 @@ export class Walker {
     this.continuous=false
     this.turnDelay=this.carry=0
   }
-  advance(actor:Point,size:number,clear:(x:number,y:number)=>boolean,held:Direction|undefined,run:boolean,delta:number,current:Direction){
+  advance(actor:Point,size:number,clear:(x:number,y:number)=>boolean,held:Direction|undefined,run:boolean,delta:number,current:Direction,rule?:StepRule){
     let facing:Direction|undefined
     let elapsed=Math.min(delta,64)
     if(!this.stride){
@@ -42,11 +50,15 @@ export class Walker {
       }
       const [dx,dy]=vectors[facing]
       const {x,y}=actor
-      if(!clear(x+dx*size,y+dy*size)){
+      const step=rule?rule(Math.floor(x/size),Math.floor(y/size),dx,dy,this.raised):{}
+      const distance=step?.distance??1
+      if(!step||!clear(x+dx*size*distance,y+dy*size*distance)){
         this.clearInput()
         return {facing,frame:1,arrived:false}
       }
-      this.stride={x,y,dx,dy,elapsed:this.carry,duration:1000*(run?8:16)/60}
+      this.raised=step.raised??false
+      const duration=step.jump?360:1000*(run?8:16)/60*(step.pace??1)
+      this.stride={x,y,dx:dx*distance,dy:dy*distance,elapsed:this.carry,duration,jump:!!step.jump}
       this.foot=this.foot===0?2:0
     }
     const s=this.stride

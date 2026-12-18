@@ -565,7 +565,7 @@ export function battles(db:Species[],sound:()=>void,returnHome:()=>void){
    if(flag==='homecoming')wallet.coins+=500
    if(flag==='sunfall'){wallet.coins+=150;wallet.prisms+=5}
    if(flag==='license')wallet.coins+=120
-   if(flag==='forge'||flag==='chest')wallet.prisms+=3
+   if(flag==='supplies'||flag==='forge'||flag==='chest')wallet.prisms+=3
    if(flag==='cache')wallet.potions+=2
    if(flag==="beacon")wallet.prisms+=5
    if(flag==="fern")wallet.coins+=100

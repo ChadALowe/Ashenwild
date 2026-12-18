@@ -100,3 +100,11 @@ Edit public/maps/world.json to change the world map. Each letter represents a te
 Run `node pack-village.mjs` with Node 24 and ImageMagick to pack the generated hamlet and wayside sheets in `sources/originals`. Source crop rectangles are in the packer. Frame dimensions come from the prop catalogue at 32 artwork pixels per 64 world units. The build uses `public/art/village.webp` and its Phaser JSON atlas. Keep both files together.
 
 Place one fence object per cell. A section with another section to its right uses the open-ended fenceRun frame so neighbouring sections share posts. The mill's door sits 42% across its frame because the wheel extends to the right. Its collision footprint stays centred on the entrance.
+
+## Whisperwood High Walk
+
+The Route 1 objects `terrace` and `skybridge` define two walkable heights. Terrace coordinates mark the central stair at the bottom of a 5 × 3 section. The top two rows are raised. The other four bottom cells are cliff faces. Walking south onto a face commits to a two-cell hop only if the landing cell is free. Leave a clear row below the cliff. Stairs allow vertical movement in either direction and take 35% longer per step.
+
+A skybridge spans five columns centred on its coordinate. Match the ends to the raised rows of two terraces. Keep the north and south approaches clear for ground travel. The crossing uses the incoming height to distinguish the routes. A raised walker cannot step over a rail. The ground route continues under the deck. The normal pond bridge remains a single-level water crossing.
+
+Run `node elevation.test.mjs` to check both levels at three frame rates. With a build on localhost port 5173, `node crossing.test.mjs` checks the approach from the west staircase and the one-time supply reward.

@@ -26,6 +26,9 @@ export const props:Record<string,ReturnType<typeof prop>>={
   daisy:prop('village','daisy',1,1,0,0,'decor'),
   sunflower:prop('village','sunflower',1,1,0,0,'decor'),
   bluebell:prop('village','bluebell',1,1,0,0,'decor'),
+  terrace:prop('terraces','__BASE',5,3,0,0,'decor'),
+  skybridge:prop('details','deck',5,2,0,0,'decks'),
+  supplies:prop('village','barrel',1,1,1,1),
   bridge:prop('details','deck',5,3,0,0,'decks'),
   lotus:prop('details',25,1,1,0,0,'decor'),
   reeds:prop('details',26,1,1,0,0),
@@ -58,6 +61,7 @@ export function grid(map:Village){
     for(let i=x-radius;i<=x+radius;i++)for(let j=y;j<=y+1;j++)solid.delete(i+","+j)
   }
   for(const [kind,x,y] of map.objects){
+    if(kind==='terrace')for(const dx of [-2,-1,1,2])solid.add((x+dx)+','+y)
     if(!Object.hasOwn(props,kind))throw Error('Unknown prop '+kind+' at '+x+','+y)
     const {solidWidth:w,solidHeight:h}=props[kind]
     for(let i=0;i<w;i++)for(let j=0;j<h;j++)solid.add([x+i-Math.floor(w/2),y-j].join(','))
